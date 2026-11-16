@@ -49,6 +49,7 @@ Achievements="*res://source/globals/global scripts/Achievements.gd"
 AchievementPopUp="*res://source/globals/global scenes/achievement_popUp.tscn"
 MobileInput="*uid://crwqscwiv6tol"
 Fps="*res://source/globals/global scenes/DebugText.tscn"
+DiscordRPCLoader="*uid://v6xh0o0ilscp"
 
 [display]
 
@@ -66,7 +67,7 @@ project/assembly_name="Another FNF engine made in Godot"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/atlas_sprite/plugin.cfg", "res://addons/sparrow_sprite/plugin.cfg")
+enabled=PackedStringArray("res://addons/atlas_sprite/plugin.cfg", "res://addons/discord-rpc-gd/plugin.cfg", "res://addons/sparrow_sprite/plugin.cfg")
 
 [file_customization]
 
