@@ -32,7 +32,7 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO, radius, 0.0, PI*2, point_count, circle_color, 8.0, true);
 		
 		if progress > 0.0:
-			draw_arc(Vector2.ZERO, radius, -PI / 2.0, (-PI / 2.0) + PI*2 * progress, point_count, Color.AQUA, 8.0, true);
+			draw_arc(Vector2.ZERO, radius, -PI / 2.0, (-PI / 2.0) + PI*2 * progress, point_count, progress_color, 8.0, true);
 			
 	else:
 		draw_circle(Vector2.ZERO, radius, circle_color, true, -1.0, true);
@@ -45,5 +45,5 @@ func _draw() -> void:
 				var angle = lerpf(-PI / 2.0, (-PI / 2.0) + PI*2 * progress, float(i) / point_count);
 				points.append(Vector2(cos(angle) * radius, sin(angle) * radius));
 				
-			draw_colored_polygon(points, Color.AQUA);
+			draw_colored_polygon(points, progress_color);
 			

@@ -44,7 +44,6 @@ ScreenShot="*res://source/globals/global scenes/screenShot.tscn"
 Volume="*res://source/globals/global scenes/volume.tscn"
 MusicManager="*res://source/globals/global scripts/Music_Manager.gd"
 Discord="*res://source/globals/global scripts/Discord.gd"
-DiscordRPCLoader="*res://addons/discord-rpc-gd/nodes/discord_autoload.gd"
 HighScore="*res://source/globals/global scripts/HighScore.gd"
 Achievements="*res://source/globals/global scripts/Achievements.gd"
 AchievementPopUp="*res://source/globals/global scenes/achievement_popUp.tscn"
@@ -67,7 +66,7 @@ project/assembly_name="Another FNF engine made in Godot"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/atlas_sprite/plugin.cfg", "res://addons/discord-rpc-gd/plugin.cfg", "res://addons/sparrow_sprite/plugin.cfg")
+enabled=PackedStringArray("res://addons/atlas_sprite/plugin.cfg", "res://addons/sparrow_sprite/plugin.cfg")
 
 [file_customization]
 

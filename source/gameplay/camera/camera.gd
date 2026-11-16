@@ -36,12 +36,10 @@ func convert_fnf_event(event):
 	
 	var strumTime = float(event.get("strumTime", event.get("t", 0.0)));
 	var duration = float(value.get("duration", 0.0));
-	var easing = str(value.get("ease", "linear"));
-	var ease_dir = str(value.get("easeDir", "InOut"));
 	
 	var duration_ms = Conductor.beats_to_ms(duration);
 	
-	var easing_name = CamTween.get_ease_name(easing, ease_dir);
+	var easing_name = CamTween.get_ease_name(str(value.get("ease", "linear")), str(value.get("easeDir", "InOut")));
 	
 	match event.get("e", ""):
 		"FocusCamera":
@@ -145,8 +143,7 @@ func _process(delta: float) -> void:
 	process_zoom_events();
 	
 	if (!SongData.is_in_cutscene && !Global.is_on_video) or useDefaultZoomEvent:
-		var t = 1.0 - exp(-8.0 * delta);
-		zoom = zoom.lerp(Vector2.ONE * SongData.stageZoom, t);
+		zoom = zoom.lerp(Vector2.ONE * SongData.stageZoom, 1.0 - exp(-8.0 * delta));
 		
 		for character in [main_scene.dad, main_scene.gf, main_scene.bf]:
 			if is_instance_valid(character) && character.cam_follow_pos:

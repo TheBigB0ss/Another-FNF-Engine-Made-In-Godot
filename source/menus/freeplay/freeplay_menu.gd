@@ -36,8 +36,6 @@ func _ready() -> void:
 	
 	Discord.update_discord_info("freeplay menu", "Is in menus");
 	
-	$Control.visible = !Global.is_on_mobile;
-	
 	weeks = Global.get_folder("assets/data/weeks data/%s"%[SongData.week_folder_path]);
 	
 	for i in weeks:
@@ -75,9 +73,9 @@ func _ready() -> void:
 	song_stuff.position.y = 350.0 - coolOffset * cur_song;
 	icons_stuff.position.y = 350.0 - coolOffset * cur_song;
 	
-	$bg.modulate = get_current_bg_color();
+	$bg.modulate = get_bgColor();
 	
-	var chance = randi_range(0, 1000) <= 2;
+	var chance = randf_range(0.0, 6767) == 6.7;
 	for i in songs.size():
 		song_stuff.get_child(i).wave = chance;
 		song_stuff.get_child(i).rainbow = chance;
@@ -123,7 +121,7 @@ func _process(delta):
 	song_stuff.position.y = lerp(float(song_stuff.position.y), float(350-coolOffset*cur_song), 1.0 - exp(-12.0 * delta));
 	icons_stuff.position.y = lerp(float(icons_stuff.position.y), float(350-coolOffset*cur_song), 1.0 - exp(-12.0 * delta));
 	
-	$bg.modulate = $bg.modulate.lerp(get_current_bg_color(), 1.0 - exp(-6.0 * delta));
+	$bg.modulate = $bg.modulate.lerp(get_bgColor(), 1.0 - exp(-6.0 * delta));
 	
 	var diff_id = cur_diff if cur_diff <= diffs.size() - 1 else 0;
 	var diff_name = diffs[diff_id].to_lower();
@@ -143,29 +141,7 @@ func _input(ev):
 	if !ev is InputEventKey:
 		return;
 		
-	if !ev.pressed or ev.echo or !Global.can_use_menus:
-		return;
-		
-	if ev.keycode == GlobalOptions.get_key("escape"):
-		Global.changeScene("menus/main_menu/MainMenu", true, false)
-		
-	elif ev.keycode == GlobalOptions.get_key("ui_down"):
-		if !noSpam:
-			change_song(1);
-			
-	elif ev.keycode == GlobalOptions.get_key("ui_up"):
-		if !noSpam:
-			change_song(-1);
-			
-	elif ev.keycode == GlobalOptions.get_key("ui_left"):
-		if !noSpam:
-			changeDiff(-1);
-			
-	elif ev.keycode == GlobalOptions.get_key("ui_right"):
-		if !noSpam:
-			changeDiff(1);
-			
-	elif ev.keycode == GlobalOptions.get_key("enter") or ev.keycode == KEY_KP_ENTER:
+	if ev.pressed && !ev.echo && Global.can_use_menus && ev.keycode == GlobalOptions.get_key("enter") or ev.keycode == KEY_KP_ENTER:
 		if SongData.chart_dont_exist && $warning.visible:
 			$warning.visible = false;
 			noSpam = false;
@@ -174,6 +150,24 @@ func _input(ev):
 			noSpam = true;
 			go_to_song(songs[cur_song], get_current_diff());
 			
+	if !ev.pressed or ev.echo or !Global.can_use_menus or noSpam:
+		return;
+		
+	if ev.keycode == GlobalOptions.get_key("escape"):
+		Global.changeScene("menus/main_menu/MainMenu", true, false)
+		
+	elif ev.keycode == GlobalOptions.get_key("ui_down"):
+		change_song(1);
+		
+	elif ev.keycode == GlobalOptions.get_key("ui_up"):
+		change_song(-1);
+		
+	elif ev.keycode == GlobalOptions.get_key("ui_left"):
+		changeDiff(-1);
+		
+	elif ev.keycode == GlobalOptions.get_key("ui_right"):
+		changeDiff(1);
+		
 	elif ev.keycode == KEY_SPACE:
 		var diff = get_current_diff();
 		var suffix = "-remix" if diff == "remix" else "";
@@ -259,7 +253,7 @@ func update_score() -> void:
 	rank = HighScore.get_rank(song, diff_path);
 	percent = HighScore.get_percent(song, diff_path);
 	
-func get_current_bg_color():
+func get_bgColor():
 	if bg_colors.is_empty():
 		return Color.WHITE;
 		
@@ -282,3 +276,4 @@ func get_current_diff():
 		return "normal";
 		
 	return diffs[wrapi(cur_diff, 0, diffs.size())];
+	

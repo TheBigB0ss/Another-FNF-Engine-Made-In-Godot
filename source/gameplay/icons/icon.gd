@@ -2,6 +2,7 @@ class_name Icon extends Node2D
 
 @export var enable = true;
 @export var flip_h = false;
+@export var flip_v = false;
 
 var cur_iconAnim = "";
 
@@ -19,11 +20,17 @@ var is_animated = false;
 var icon_sprite:Sprite2D;
 var icon_animated:SparrowSprite;
 
-func init_icon(parent, path, is_opponent, animated, icon_position):
+var health = 50.0;
+var player = false;
+var healthBar = null;
+
+func init_icon(parent, path, is_opponent, animated, icon_position, isPlayer = false, iconHealthBar = null):
 	var new_icon = Icon.new();
 	new_icon.is_animated = animated;
 	new_icon.position = icon_position;
 	new_icon.flip_h = !is_opponent;
+	new_icon.player = isPlayer;
+	new_icon.healthBar = iconHealthBar;
 	
 	if animated:
 		new_icon.icon_frames = "assets/images/icons/animated/%s/%s"%[path, path];
@@ -41,10 +48,16 @@ func _ready() -> void:
 	
 	Conductor.new_beat.connect(beat_hit);
 	
+	if enable:
+		update_icon_position(health);
+		
 func _process(delta: float) -> void:
 	if !enable:
 		return;
 		
+	set_icon_anim();
+	update_icon_position(health);
+	
 	if GlobalOptions.updated_icon != "disabled":
 		match GlobalOptions.updated_icon:
 			"kade icon":
@@ -132,6 +145,7 @@ func reload_icon(icon, playIconAnim = ""):
 		add_child(icon_sprite);
 		
 	icon_sprite.flip_h = flip_h;
+	icon_sprite.flip_v = flip_v;
 	icon_sprite.texture = load("res://assets/images/icons/icon-%s.png"%[icon]);
 	set_icon_hframes();
 	
@@ -150,6 +164,7 @@ func reload_animated_icon(playIconAnim = ""):
 		add_child(icon_animated);
 		
 	icon_animated.flip_h = flip_h;
+	icon_animated.flip_v = flip_v;
 	icon_animated.texture = load("res://%s.png"%[icon_frames]);
 	icon_animated.data_path = "res://%s.xml"%[icon_frames];
 	
@@ -179,6 +194,35 @@ func get_icon_animation(anim):
 			return iconPosesList[i];
 			
 	return "";
+	
+func set_icon_anim():
+	if is_animated:
+		if icon_animated == null or icon_animated.texture == null:
+			return;
+	else:
+		if icon_sprite == null or icon_sprite.texture == null:
+			return;
+			
+	var playerAnim = "idle";
+	var opponentAnim = "idle";
+	
+	if health <= 15:
+		playerAnim = "lose";
+		opponentAnim = "win";
+	elif health >= 80:
+		playerAnim = "win";
+		opponentAnim = "lose";
+		
+	play_icon_anim(playerAnim if player else opponentAnim);
+	
+func update_icon_position(curHealth = health):
+	if healthBar == null:
+		return;
+		
+	var healthPosition = remap(curHealth, healthBar.min_value, healthBar.max_value, healthBar.global_position.x + healthBar.size.x, healthBar.global_position.x);
+	var iconOffset = get_rect().size.x * 0.5 - 20;
+	
+	position.x = healthPosition + (iconOffset if player else -iconOffset);
 	
 func get_icon_color():
 	if !icon_sprite.texture or is_animated:

@@ -120,6 +120,7 @@ func loadJson(new_song, difficulty = "", new_chart = null):
 	playerNotes.clear();
 	opponentNotes.clear();
 	songSections.clear();
+	songEvents.clear();
 	
 	characters.clear();
 	camera_data.clear();

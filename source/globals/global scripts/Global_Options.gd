@@ -19,6 +19,7 @@ var isUsingBot = false;
 var playMissSound = true;
 var playNoteHitSound = false;
 var showMsText = false;
+var antialiasing = true;
 
 var debugTextMode = "simple";
 var updated_pause_music = "pause song";
@@ -105,6 +106,8 @@ func _ready():
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if GlobalOptions.full_screen else DisplayServer.WINDOW_MODE_WINDOWED);
 		
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if GlobalOptions.vsync else DisplayServer.VSYNC_DISABLED);
+	
+	Engine.get_main_loop().root.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR if antialiasing else Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST;
 	
 func update_vsync(toggle):
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if toggle else DisplayServer.VSYNC_DISABLED);
@@ -197,6 +200,8 @@ func change_bool_opt(opt_name, category):
 			update_windowMode(value);
 		"vsync":
 			update_vsync(value);
+		"antialiasing":
+			Engine.get_main_loop().root.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR if antialiasing else Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST;
 			
 func change_int_opt(opt_name, category, change, min_value, max_value):
 	optionList[category][opt_name] += change;
@@ -235,6 +240,10 @@ func set_options():
 			"use shader": {
 				"value": optionList["graphics"]["use shader"],
 				"description": "disable shaders?"
+			},
+			"antialiasing": {
+				"value": optionList["graphics"]["antialiasing"],
+				"description": "disable antialiasing (recommended for better performance)"
 			},
 			"fullscreen": {
 				"value": optionList["graphics"]["fullscreen"],
@@ -439,6 +448,7 @@ func apply_changes():
 	uncap_fps = optionList["graphics"]["uncap fps"];
 	full_screen = optionList["graphics"]["fullscreen"];
 	use_shader = optionList["graphics"]["use shader"];
+	antialiasing = optionList["graphics"]["antialiasing"];
 	debugTextMode = optionList["graphics"]["debug text mode"];
 	
 	hide_hud = optionList["visual"]["hide hud"];
@@ -483,6 +493,7 @@ func get_option_list():
 			"fullscreen": false,
 			"low quality": false,
 			"use shader": true,
+			"antialiasing": true,
 			"debug text mode": "simple"
 		},
 		"gameplay": {

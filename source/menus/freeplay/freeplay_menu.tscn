@@ -59,33 +59,6 @@ ACCURACY:"
 label_settings = SubResource("LabelSettings_i3c0a")
 metadata/_edit_use_anchors_ = true
 
-[node name="Control" type="Control" parent="." unique_id=1875437788]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-metadata/_edit_use_anchors_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Control" unique_id=45730292]
-layout_mode = 0
-offset_top = 702.0
-offset_right = 1280.0
-offset_bottom = 720.0
-color = Color(0, 0, 0, 0.403922)
-
-[node name="Label" type="Label" parent="Control" unique_id=758440968]
-layout_mode = 0
-offset_left = 425.0
-offset_top = 700.0
-offset_right = 11641.0
-offset_bottom = 1281.0
-scale = Vector2(0.035, 0.035)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_in7ae")
-theme_override_font_sizes/font_size = 660
-text = "press SPACE to play song INST"
-horizontal_alignment = 1
-
 [node name="warning" type="Control" parent="." unique_id=598745301]
 visible = false
 layout_mode = 3

@@ -71,11 +71,11 @@ func _process(delta):
 	
 	if Global.can_use_menus and Input.is_action_just_pressed("ui_accept"):
 		if !is_paused:
-			is_paused = true
-			_choice_pause_opts()
+			is_paused = true;
+			_choice_pause_opts();
 			
 	if Input.is_action_just_released("ui_accept"):
-		is_paused = false
+		is_paused = false;
 		
 	if opts[cur_option] == "SKIP TIME":
 		var selected = options_grp.get_child(cur_option);
@@ -126,6 +126,7 @@ func _choice_pause_opts():
 			can_use = false;
 			
 		"RESTART":
+			get_tree().paused = true;
 			stop_song();
 			
 			SongData.restartSong = true;
@@ -170,6 +171,7 @@ func _choice_pause_opts():
 			main_scene.updateScoreText();
 			
 		"EXIT TO MENU":
+			get_tree().paused = true;
 			stop_song();
 			
 			SongData.restartSong = false;
@@ -177,13 +179,12 @@ func _choice_pause_opts():
 			SongData.isOnChartMode = false;
 			SongData.death_count = 0;
 			
-			get_tree().paused = false;
-			
 			MusicManager._play_song("freakyMenu", "music", true);
 			
 			Global.changeScene("/menus/story_mode/storyMode" if SongData.isStoryMode else "/menus/freeplay/freeplay_menu");
 			
 		"EXIT CHART MODE":
+			get_tree().paused = true;
 			stop_song();
 			
 			SongData.restartSong = true;

@@ -8,8 +8,10 @@ var tileSize = 32;
 
 var tiles = 0;
 
-@export var node = Node2D
-@export var camera = Camera2D;
+@export var node:Node2D
+@export var camera:Camera2D;
+
+@export var minimap_size = Vector2(80, 500)
 
 func _ready():
 	queue_redraw();
@@ -24,7 +26,7 @@ func _redraw_grid(new_tile):
 	
 func _draw():
 	if camera == null:
-		return
+		return;
 		
 	var viewport_size = get_viewport_rect().size;
 	
@@ -36,8 +38,13 @@ func _draw():
 	
 	for i in range(int(start_y / GRID_SIZE), int(end_y / GRID_SIZE) + 1):
 		var y = i * GRID_SIZE;
+		
+		if y + GRID_SIZE < start_y || y > end_y:
+			continue;
+			
 		for j in range(tiles):
 			var color = Color(0.12,0.12,0.12);
+			
 			if (i + j) % 2 == 0:
 				color = Color(0.20,0.20,0.20);
 				
@@ -69,3 +76,4 @@ func mouse_inside_grid():
 func get_side():
 	var column = int(get_local_mouse_position().x / GRID_SIZE);
 	return int(column / 4);
+	

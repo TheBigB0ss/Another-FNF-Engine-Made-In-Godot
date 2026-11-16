@@ -2,87 +2,114 @@
 	"AnimatedIcon": false,
 	"FlipX": false,
 	"FlipY": false,
-	"HealthBarColor": "#00e8ffff",
+	"HealthBarColor": "#7bd6f6ff",
 	"HealthIcon": "bf-pixel",
-	"LoopAnim": false,
 	"Poses": [
 		{
 			"Anim": "idle dance",
+			"Anim Time": 5.0,
 			"Name": "BF IDLE instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singLeft",
+			"Anim Time": 5.0,
 			"Name": "BF LEFT NOTE instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singDown",
+			"Anim Time": 5.0,
 			"Name": "BF DOWN NOTE instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singUp",
+			"Anim Time": 5.0,
 			"Name": "BF UP NOTE instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singRight",
+			"Anim Time": 5.0,
 			"Name": "BF RIGHT NOTE instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singLeft MISS",
+			"Anim Time": 5.0,
 			"Name": "BF LEFT MISS instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singDown MISS",
+			"Anim Time": 5.0,
 			"Name": "BF DOWN MISS instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singUp MISS",
+			"Anim Time": 5.0,
 			"Name": "BF UP MISS instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singRight MISS",
+			"Anim Time": 5.0,
 			"Name": "BF RIGHT MISS instance 1",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		}
 	],
-	"anim time": 5.0,
+	"anim type": 3.0,
+	"camera follow pos": false,
 	"cameraPos": [
-		-260.0,
-		-40.0
+		-190.0,
+		0.0
 	],
 	"isPlayer": true,
 	"scale": [

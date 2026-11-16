@@ -15,7 +15,7 @@ font = ExtResource("3_12ubm")
 script = ExtResource("1_g3fsc")
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=357058538]
-position = Vector2(648, 365)
+position = Vector2(640, 360)
 texture = ExtResource("2_gnd2s")
 
 [node name="options" type="Node2D" parent="." unique_id=189224050]
@@ -58,9 +58,8 @@ color = Color(0, 0, 0, 0.470588)
 script = ExtResource("4_0exu3")
 
 [node name="ColorRect" type="ColorRect" parent="reset" unique_id=1423191949]
-offset_left = 5.0
 offset_top = 659.0
-offset_right = 1280.01
+offset_right = 1280.065
 offset_bottom = 720.0
 color = Color(0, 0, 0, 0.415686)
 metadata/_edit_use_anchors_ = true
@@ -68,6 +67,8 @@ metadata/_edit_use_anchors_ = true
 [node name="reset_bar" type="Node2D" parent="reset" unique_id=516527768]
 position = Vector2(1231, 612)
 script = ExtResource("5_21d2q")
+circle_color = Color(0.9411765, 0.972549, 1, 0)
+progress_color = Color(1, 1, 1, 1)
 
 [node name="reset_text" type="Node2D" parent="reset" unique_id=391528260]
 position = Vector2(658, 690)

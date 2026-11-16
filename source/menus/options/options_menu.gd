@@ -33,7 +33,7 @@ const mobile_forbidden_options = {
 		"middle scroll",
 		"r to restart"
 	]
-}
+};
 
 func reloadText():
 	options = GlobalOptions.set_options();
@@ -43,7 +43,7 @@ func reloadText():
 		
 		for i in mobile_forbidden_options.keys():
 			for j in mobile_forbidden_options[i]:
-				options[i].erase(j)
+				options[i].erase(j);
 				
 		options["clear data"] = {};
 		

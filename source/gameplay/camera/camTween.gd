@@ -182,13 +182,20 @@ func get_ease_name(easing, ease_dir):
 	if easing == "linear":
 		return "linear";
 		
+	for suffix in ["inout", "in", "out"]:
+		if easing.ends_with(suffix):
+			easing = easing.trim_suffix(suffix);
+			break;
+			
 	match ease_dir:
 		"in":
 			return easing + "In";
+			
 		"out":
 			return easing + "Out";
+			
 		"inout":
 			return easing + "InOut";
 			
-	return "linear";
+	return easing + "InOut";
 	

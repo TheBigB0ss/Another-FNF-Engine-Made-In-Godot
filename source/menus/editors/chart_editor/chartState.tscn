@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://cmr180oaja7g7" path="res://assets/images/editors/chart_editor/forward.png" id="11_48go5"]
 [ext_resource type="Script" uid="uid://cvh168tg37tji" path="res://source/menus/editors/chart_editor/chartWindow.gd" id="11_xob0g"]
 [ext_resource type="Texture2D" uid="uid://bdrowk7vc6nh4" path="res://assets/images/editors/chart_editor/backwards.png" id="12_6rgof"]
+[ext_resource type="Script" uid="uid://2krgul1g42qd" path="res://source/menus/editors/chart_editor/minimap.gd" id="16_eeujy"]
+[ext_resource type="Script" uid="uid://b6yq7ufdeqybn" path="res://source/menus/editors/cam_editor/selectionBox.gd" id="17_ucusq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xob0g"]
 font = ExtResource("7_aeui8")
@@ -78,6 +80,11 @@ scale = Vector2(0.398, 0.365)
 script = ExtResource("5_orogo")
 enable = false
 metadata/_custom_type_script = "uid://l08oojy4jhie"
+
+[node name="SelectionBox" type="Node2D" parent="grid_objs" unique_id=549946373]
+z_index = 30
+script = ExtResource("17_ucusq")
+metadata/_custom_type_script = "uid://b6yq7ufdeqybn"
 
 [node name="chart_UI" type="CanvasLayer" parent="." unique_id=682108031]
 layer = 3
@@ -689,7 +696,7 @@ scale = Vector2(0.63, 0.63)
 export_name = null
 export_fps = null
 export_loop = null
-frame = 7
+frame = 2
 fps = 16.0
 anims_data = {
 "down": {
@@ -729,7 +736,15 @@ scale = Vector2(0.805, 0.805)
 export_name = null
 export_fps = null
 export_loop = null
-frame = 7
+
+[node name="minimap" type="Control" parent="chart_UI" unique_id=572628906]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1205.0
+offset_top = 100.0
+offset_right = 1286.0
+offset_bottom = 632.0
+script = ExtResource("16_eeujy")
 
 [node name="chart_inst" type="AudioStreamPlayer" parent="." unique_id=164621937]
 

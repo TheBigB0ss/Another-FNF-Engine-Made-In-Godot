@@ -20,7 +20,7 @@ var noteAnim = "purple";
 
 var note_type = "default";
 var note_skin = "notes";
-var note_strum = "StrumlineNotes";
+var note_strum = "note-strumline";
 var note_lines = "NOTE_hold_assets";
 
 var isPlayer = false;
@@ -140,7 +140,7 @@ func get_note_texture(path):
 func reload_note():
 	note_type = "default";
 	note_skin = "notes";
-	note_strum = "StrumlineNotes";
+	note_strum = "note-strumline";
 	note_lines = "NOTE_hold_assets";
 	fileType = "res";
 	
@@ -159,9 +159,9 @@ func reload_note():
 	if !SongData.isPixelStage && (type == "note" or type == ""):
 		match noteAnim:
 			"green":
-				noteLine.position.x = 2.5
+				noteLine.position.x = 2.5;
 			"blue":
-				noteLine.position.x = -1.5
+				noteLine.position.x = -1.5;
 				
 	var base_path = "res://assets/images/arrows/%s/%s.%s";
 	note.sprite_frames = get_note_texture(base_path%[note_type, note_skin, fileType]);
@@ -276,7 +276,7 @@ func _process(delta: float) -> void:
 			miss_note();
 			
 func play_note_anim(anim):
-	strumNote.play(str(note_dir, " ", anim));
+	strumNote.play(str(anim, note_dir.substr(0, 1).to_upper(), note_dir.substr(1, len(note_dir))));
 	
 var pressed_emit = false;
 func pressed(character = null):

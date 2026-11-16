@@ -96,6 +96,7 @@ func _on_fade_anim_animation_finished(anim_name):
 		"fade_in":
 			Global.update_cursor("default");
 			fade_anim.play("fade_out");
+			get_tree().paused = false;
 		"fade_out":
 			await get_tree().create_timer(0.1).timeout;
 			

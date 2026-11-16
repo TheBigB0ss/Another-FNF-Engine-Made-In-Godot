@@ -4,9 +4,12 @@
 [ext_resource type="Script" uid="uid://cwqsukj2rj26" path="res://source/menus/editors/cam_editor/time_line.gd" id="2_0isqf"]
 [ext_resource type="Script" uid="uid://b6yq7ufdeqybn" path="res://source/menus/editors/cam_editor/selectionBox.gd" id="3_fngmo"]
 [ext_resource type="Script" uid="uid://cu8lyy2uggjbe" path="res://source/menus/editors/cam_editor/cross.gd" id="3_golg8"]
-[ext_resource type="Texture2D" uid="uid://butl2egj5i38n" path="res://assets/images/hud/timeBar.png" id="4_ihme6"]
-[ext_resource type="Texture2D" uid="uid://b23ynj36pxt2r" path="res://assets/images/editors/offset_ui/ui_pointer.png" id="5_eify0"]
+[ext_resource type="Script" uid="uid://cxnxdubcf6kb2" path="res://source/menus/editors/cam_editor/cam_tab.gd" id="6_7mtbq"]
+[ext_resource type="Script" uid="uid://bbfxkbn26igir" path="res://source/menus/editors/chart_editor/slider.gd" id="6_jb50r"]
 [ext_resource type="Script" uid="uid://bylq1p6vnb3qd" path="res://source/gameplay/events/EventLoader.gd" id="7_eify0"]
+[ext_resource type="FontFile" uid="uid://csh7nfehf3sav" path="res://assets/fonts/Symtext.ttf" id="7_jb50r"]
+[ext_resource type="Script" uid="uid://dlamifmro7yxd" path="res://source/menus/editors/cam_editor/preview.gd" id="8_7mtbq"]
+[ext_resource type="Script" uid="uid://cvh168tg37tji" path="res://source/menus/editors/chart_editor/chartWindow.gd" id="8_vk6t6"]
 
 [node name="CamEditor" type="Node2D" unique_id=21430647]
 script = ExtResource("1_e3503")
@@ -21,8 +24,12 @@ size = Vector2i(515, 180)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1570823973]
 layer = 3
 
-[node name="timeLine" type="Node2D" parent="CanvasLayer" unique_id=265043170]
-position = Vector2(0, 650)
+[node name="timeLine" type="Control" parent="CanvasLayer" unique_id=1312979482]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 570.0
+offset_right = 1280.1
+offset_bottom = 720.0
 script = ExtResource("2_0isqf")
 
 [node name="cam_events" type="Node2D" parent="CanvasLayer/timeLine" unique_id=119420539]
@@ -30,218 +37,6 @@ position = Vector2(0, -650)
 
 [node name="zoom_events" type="Node2D" parent="CanvasLayer/timeLine" unique_id=713586250]
 position = Vector2(0, -650)
-
-[node name="selectionBox" type="Node2D" parent="CanvasLayer" unique_id=976537749]
-script = ExtResource("3_fngmo")
-
-[node name="TabContainer" type="TabContainer" parent="CanvasLayer" unique_id=2072994399]
-offset_left = 881.0
-offset_top = 19.0
-offset_right = 1275.0
-offset_bottom = 224.0
-current_tab = 0
-
-[node name="general" type="TabBar" parent="CanvasLayer/TabContainer" unique_id=91621802]
-layout_mode = 2
-metadata/_tab_index = 0
-
-[node name="song_name" type="LineEdit" parent="CanvasLayer/TabContainer/general" unique_id=957730770]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 2.0
-offset_top = 26.0
-offset_right = 186.0
-offset_bottom = 57.0
-scale = Vector2(1.03, 1)
-
-[node name="song_name_text" type="Label" parent="CanvasLayer/TabContainer/general" unique_id=1687208023]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 3.0
-offset_right = 43.0
-offset_bottom = 26.0
-text = "song:"
-
-[node name="save_json" type="Button" parent="CanvasLayer/TabContainer/general" unique_id=868784764]
-layout_mode = 0
-offset_left = 289.0
-offset_top = 26.0
-offset_right = 383.0
-offset_bottom = 57.0
-text = "save events"
-
-[node name="load_song" type="Button" parent="CanvasLayer/TabContainer/general" unique_id=1326711001]
-layout_mode = 0
-offset_left = 289.0
-offset_top = 66.0
-offset_right = 388.0
-offset_bottom = 97.0
-text = "load song"
-
-[node name="default_cam" type="CheckBox" parent="CanvasLayer/TabContainer/general" unique_id=481813246]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 2.0
-offset_top = 60.0
-offset_right = 264.0
-offset_bottom = 91.0
-button_pressed = true
-text = "keep default camera changes?"
-
-[node name="default_zoom" type="CheckBox" parent="CanvasLayer/TabContainer/general" unique_id=510121072]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 2.0
-offset_top = 88.0
-offset_right = 264.0
-offset_bottom = 119.0
-button_pressed = true
-text = "keep default zoom changes?"
-
-[node name="cam_settings" type="TabBar" parent="CanvasLayer/TabContainer" unique_id=1578358511]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 1
-
-[node name="x_value" type="SpinBox" parent="CanvasLayer/TabContainer/cam_settings" unique_id=266643749]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 69.0
-offset_top = 4.0
-offset_right = 155.5
-offset_bottom = 35.0
-max_value = 1280.0
-
-[node name="x_value_text" type="Label" parent="CanvasLayer/TabContainer/cam_settings" unique_id=874113751]
-layout_mode = 0
-offset_left = 6.0000005
-offset_top = 8.0
-offset_right = 66.0
-offset_bottom = 31.0
-text = "x target"
-
-[node name="y_value" type="SpinBox" parent="CanvasLayer/TabContainer/cam_settings" unique_id=1509374974]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 69.0
-offset_top = 42.0
-offset_right = 155.5
-offset_bottom = 73.0
-max_value = 720.0
-
-[node name="y_value_text" type="Label" parent="CanvasLayer/TabContainer/cam_settings" unique_id=109970308]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 46.0
-offset_right = 66.0
-offset_bottom = 69.0
-text = "y target"
-
-[node name="duration" type="SpinBox" parent="CanvasLayer/TabContainer/cam_settings" unique_id=1581679353]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 74.0
-offset_top = 87.0
-offset_right = 160.5
-offset_bottom = 118.0
-max_value = 9999.0
-value = 500.0
-
-[node name="duration_text" type="Label" parent="CanvasLayer/TabContainer/cam_settings" unique_id=1381894320]
-layout_mode = 0
-offset_left = 5.0000005
-offset_top = 88.0
-offset_right = 73.0
-offset_bottom = 111.0
-text = "duration"
-
-[node name="ease_options" type="OptionButton" parent="CanvasLayer/TabContainer/cam_settings" unique_id=1765616187]
-layout_mode = 0
-offset_left = 44.0
-offset_top = 127.0
-offset_right = 76.0
-offset_bottom = 147.0
-
-[node name="ease_text" type="Label" parent="CanvasLayer/TabContainer/cam_settings" unique_id=554927633]
-layout_mode = 0
-offset_left = 5.0
-offset_top = 127.0
-offset_right = 65.0
-offset_bottom = 150.0
-text = "ease"
-
-[node name="zoom_settings" type="TabBar" parent="CanvasLayer/TabContainer" unique_id=1157374643]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 2
-
-[node name="duration_text" type="Label" parent="CanvasLayer/TabContainer/zoom_settings" unique_id=308924409]
-layout_mode = 0
-offset_left = 5.0
-offset_top = 53.0
-offset_right = 73.0
-offset_bottom = 76.0
-text = "duration"
-
-[node name="zoomDuration" type="SpinBox" parent="CanvasLayer/TabContainer/zoom_settings" unique_id=690877148]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 74.0
-offset_top = 49.0
-offset_right = 160.5
-offset_bottom = 80.0
-min_value = 100.0
-max_value = 9999.0
-value = 100.0
-
-[node name="zoomValue_text" type="Label" parent="CanvasLayer/TabContainer/zoom_settings" unique_id=1706072220]
-layout_mode = 0
-offset_left = 6.0
-offset_top = 11.0
-offset_right = 66.0
-offset_bottom = 34.0
-text = "zoom value"
-
-[node name="zoomValue" type="SpinBox" parent="CanvasLayer/TabContainer/zoom_settings" unique_id=1670499836]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 97.0
-offset_top = 8.0
-offset_right = 183.5
-offset_bottom = 39.0
-max_value = 999.0
-step = 0.1
-value = 1.0
-
-[node name="ease_options" type="OptionButton" parent="CanvasLayer/TabContainer/zoom_settings" unique_id=984212538]
-layout_mode = 0
-offset_left = 43.0
-offset_top = 91.0
-offset_right = 75.0
-offset_bottom = 111.0
-
-[node name="ease_text" type="Label" parent="CanvasLayer/TabContainer/zoom_settings" unique_id=1858966531]
-layout_mode = 0
-offset_left = 5.0
-offset_top = 92.0
-offset_right = 65.0
-offset_bottom = 115.0
-text = "ease"
-
-[node name="help" type="TabBar" parent="CanvasLayer/TabContainer" unique_id=371347554]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 3
-
-[node name="info" type="Label" parent="CanvasLayer/TabContainer/help" unique_id=876173650]
-layout_mode = 0
-offset_left = 1.9999995
-offset_right = 508.0
-offset_bottom = 75.0
-scale = Vector2(0.755, 0.755)
-text = "- Shift + LB Mouse: drag camera cross
-
-- arrow keys: change camera offset"
 
 [node name="infos" type="Control" parent="CanvasLayer" unique_id=164180357]
 layout_mode = 3
@@ -251,38 +46,373 @@ offset_top = -516.0
 offset_right = 994.0
 offset_bottom = -476.0
 
-[node name="box" type="PanelContainer" parent="CanvasLayer/infos" unique_id=239954152]
-layout_mode = 0
-offset_left = -26.0
-offset_top = 745.0
-offset_right = 321.0
-offset_bottom = 833.0
-
-[node name="timeBar" type="TextureProgressBar" parent="CanvasLayer/infos" unique_id=986365121]
-layout_mode = 0
-offset_left = -24.950012
-offset_top = 806.9999
-offset_right = 375.05
-offset_bottom = 825.9999
-scale = Vector2(0.85, 0.85)
-max_value = 1.0
-texture_under = ExtResource("4_ihme6")
-texture_progress = ExtResource("4_ihme6")
-tint_under = Color(0, 0, 0, 1)
-
 [node name="timeText" type="Label" parent="CanvasLayer/infos" unique_id=115444298]
 layout_mode = 0
-offset_left = -24.0
-offset_top = 752.0
-offset_right = 46.0
-offset_bottom = 775.0
-text = "0:00/0:00"
+offset_left = -954.0
+offset_top = 1205.0
+offset_right = 326.0
+offset_bottom = 1236.0
+text = "  Section: %s      Step: %s      Beat: %s                                                                                                                                                   %s        BPM: %s"
 
-[node name="songPointer" type="Sprite2D" parent="CanvasLayer/infos" unique_id=2084655893]
-texture_filter = 1
-position = Vector2(-18.950012, 795)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("5_eify0")
+[node name="topBar" type="ColorRect" parent="CanvasLayer/infos" unique_id=959262052]
+layout_mode = 0
+offset_left = -954.0
+offset_top = 516.0
+offset_right = 326.0
+offset_bottom = 616.0
+color = Color(0.21720988, 0.21720988, 0.21720988, 1)
+
+[node name="BarSlider" type="Control" parent="CanvasLayer/infos" unique_id=1123664273]
+anchors_preset = 0
+offset_left = -450.0
+offset_top = 1212.0
+offset_right = -450.0
+offset_bottom = 1212.0
+scale = Vector2(0.62, 0.62)
+script = ExtResource("6_jb50r")
+metadata/_custom_type_script = "uid://bbfxkbn26igir"
+
+[node name="selectionBox" type="Node2D" parent="CanvasLayer" unique_id=976537749]
+script = ExtResource("3_fngmo")
+
+[node name="camTab" type="Control" parent="CanvasLayer" unique_id=1579033290 node_paths=PackedStringArray("mainScene")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 52.0
+offset_top = 35.0
+offset_right = 92.0
+offset_bottom = 75.0
+script = ExtResource("6_7mtbq")
+mainScene = NodePath("../..")
+
+[node name="file" type="MenuButton" parent="CanvasLayer/camTab" unique_id=121710954]
+layout_mode = 0
+offset_left = -54.0
+offset_top = 28.0
+offset_right = -6.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("7_jb50r")
+text = "file"
+
+[node name="help" type="MenuButton" parent="CanvasLayer/camTab" unique_id=1798314778]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 28.0
+offset_right = 48.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("7_jb50r")
+text = "help"
+
+[node name="zoom" type="MenuButton" parent="CanvasLayer/camTab" unique_id=1653856302]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 28.0
+offset_right = 113.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("7_jb50r")
+text = "zoom"
+
+[node name="camera" type="MenuButton" parent="CanvasLayer/camTab" unique_id=1111273803]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 28.0
+offset_right = 195.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("7_jb50r")
+text = "camera"
+
+[node name="timeline" type="MenuButton" parent="CanvasLayer/camTab" unique_id=1158485470]
+layout_mode = 0
+offset_left = 193.0
+offset_top = 28.0
+offset_right = 293.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("7_jb50r")
+text = "time line"
+
+[node name="helpWindow" type="Window" parent="CanvasLayer/camTab" unique_id=1804905450]
+oversampling_override = 1.0
+title = "Help"
+initial_position = 2
+size = Vector2i(380, 343)
+visible = false
+exclusive = true
+script = ExtResource("8_vk6t6")
+metadata/_custom_type_script = "uid://cvh168tg37tji"
+
+[node name="info" type="RichTextLabel" parent="CanvasLayer/camTab/helpWindow" unique_id=157473120]
+offset_left = 5.0000005
+offset_top = 4.000001
+offset_right = 493.5
+offset_bottom = 448.175
+scale = Vector2(0.755, 0.755)
+text = "Time Line Controls:
+Left Click: Add a camera or zoom event.
+
+Left Click + Drag: Select multiple events.
+
+Delete: Remove selected events.
+
+Mouse Wheel: Navigate through the timeline.
+
+Click on an Event: Select an event for editing.
+
+Events:
+Camera Event: Set the target X/Y position and transition duration.
+
+Zoom Event: Set the target zoom level and transition duration.
+
+Duration: Determines how long the transition lasts.
+
+Easing: Controls the transition animation style.
+
+Zero Duration: Instantly applies the target value.
+
+Editor Controls:
+Default Camera: Enable or disable automatic character camera positioning.
+
+Default Zoom: Enable or disable automatic stage zoom.
+
+Save Events: Export camera and zoom events to a JSON file.
+
+Reload Song: Reload the selected song and its camera data.
+
+Right click: Set new camera position."
+
+[node name="songWindow" type="Window" parent="CanvasLayer/camTab" unique_id=40643969]
+oversampling_override = 1.0
+initial_position = 2
+size = Vector2i(306, 53)
+visible = false
+exclusive = true
+script = ExtResource("8_vk6t6")
+metadata/_custom_type_script = "uid://cvh168tg37tji"
+
+[node name="song_name" type="LineEdit" parent="CanvasLayer/camTab/songWindow" unique_id=957730770]
+unique_name_in_owner = true
+offset_left = 4.0
+offset_top = 12.0
+offset_right = 188.0
+offset_bottom = 43.0
+scale = Vector2(1.03, 1)
+placeholder_text = "song name here"
+
+[node name="save_json" type="Button" parent="CanvasLayer/camTab/songWindow" unique_id=868784764]
+visible = false
+offset_left = -3.0
+offset_top = 276.0
+offset_right = 96.0
+offset_bottom = 307.0
+text = "save events"
+
+[node name="load_song" type="Button" parent="CanvasLayer/camTab/songWindow" unique_id=1326711001]
+offset_left = 200.0
+offset_top = 12.0
+offset_right = 299.0
+offset_bottom = 43.0
+text = "load song"
+
+[node name="default_cam" type="CheckBox" parent="CanvasLayer/camTab/songWindow" unique_id=481813246]
+unique_name_in_owner = true
+visible = false
+offset_left = -6.0
+offset_top = 214.0
+offset_right = 256.0
+offset_bottom = 245.0
+button_pressed = true
+text = "keep default camera changes?"
+
+[node name="default_zoom" type="CheckBox" parent="CanvasLayer/camTab/songWindow" unique_id=510121072]
+unique_name_in_owner = true
+visible = false
+offset_left = -6.0
+offset_top = 242.0
+offset_right = 256.0
+offset_bottom = 273.0
+button_pressed = true
+text = "keep default zoom changes?"
+
+[node name="zoomWindow" type="Window" parent="CanvasLayer/camTab" unique_id=513789661]
+oversampling_override = 1.0
+title = "zoom settings"
+initial_position = 2
+size = Vector2i(371, 321)
+visible = false
+exclusive = true
+script = ExtResource("8_vk6t6")
+metadata/_custom_type_script = "uid://cvh168tg37tji"
+
+[node name="duration_text" type="Label" parent="CanvasLayer/camTab/zoomWindow" unique_id=308924409]
+offset_left = 214.0
+offset_top = 7.0
+offset_right = 282.0
+offset_bottom = 30.0
+text = "duration"
+
+[node name="zoomDuration" type="SpinBox" parent="CanvasLayer/camTab/zoomWindow" unique_id=690877148]
+unique_name_in_owner = true
+offset_left = 283.0
+offset_top = 3.0
+offset_right = 369.5
+offset_bottom = 34.0
+max_value = 9999.0
+
+[node name="zoomValue_text" type="Label" parent="CanvasLayer/camTab/zoomWindow" unique_id=1706072220]
+offset_left = 3.0
+offset_top = 7.0
+offset_right = 92.0
+offset_bottom = 30.0
+text = "zoom level"
+
+[node name="zoomValue" type="SpinBox" parent="CanvasLayer/camTab/zoomWindow" unique_id=1670499836]
+unique_name_in_owner = true
+offset_left = 94.0
+offset_top = 4.0
+offset_right = 180.5
+offset_bottom = 35.0
+max_value = 999.0
+step = 0.1
+value = 1.0
+
+[node name="ease_options" type="OptionButton" parent="CanvasLayer/camTab/zoomWindow" unique_id=984212538]
+offset_left = 80.0
+offset_top = 49.0
+offset_right = 120.0
+offset_bottom = 69.0
+
+[node name="ease_text" type="Label" parent="CanvasLayer/camTab/zoomWindow" unique_id=1858966531]
+offset_left = 3.0
+offset_top = 52.0
+offset_right = 77.0
+offset_bottom = 75.0
+text = "ease type"
+
+[node name="ease_dir_options" type="OptionButton" parent="CanvasLayer/camTab/zoomWindow" unique_id=562095444]
+offset_left = 298.0
+offset_top = 49.0
+offset_right = 338.0
+offset_bottom = 69.0
+
+[node name="ease_dir_text" type="Label" parent="CanvasLayer/camTab/zoomWindow" unique_id=1703024874]
+offset_left = 187.0
+offset_top = 52.0
+offset_right = 296.0
+offset_bottom = 75.0
+text = "ease direction"
+
+[node name="preview" type="Control" parent="CanvasLayer/camTab/zoomWindow" unique_id=1343744525]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 95.0
+offset_right = 368.0
+offset_bottom = 318.0
+script = ExtResource("8_7mtbq")
+metadata/_custom_type_script = "uid://dlamifmro7yxd"
+
+[node name="cameraWindow" type="Window" parent="CanvasLayer/camTab" unique_id=83375654]
+oversampling_override = 1.0
+title = "camera settings"
+initial_position = 2
+size = Vector2i(377, 350)
+visible = false
+exclusive = true
+script = ExtResource("8_vk6t6")
+metadata/_custom_type_script = "uid://cvh168tg37tji"
+
+[node name="x_value" type="SpinBox" parent="CanvasLayer/camTab/cameraWindow" unique_id=266643749]
+unique_name_in_owner = true
+offset_left = 68.0
+offset_top = 2.0
+offset_right = 154.5
+offset_bottom = 33.0
+max_value = 1280.0
+
+[node name="x_value_text" type="Label" parent="CanvasLayer/camTab/cameraWindow" unique_id=874113751]
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 65.0
+offset_bottom = 29.0
+text = "x target"
+
+[node name="y_value" type="SpinBox" parent="CanvasLayer/camTab/cameraWindow" unique_id=1509374974]
+unique_name_in_owner = true
+offset_left = 68.0
+offset_top = 40.0
+offset_right = 154.5
+offset_bottom = 71.0
+max_value = 720.0
+
+[node name="y_value_text" type="Label" parent="CanvasLayer/camTab/cameraWindow" unique_id=109970308]
+offset_left = 5.0
+offset_top = 44.0
+offset_right = 65.0
+offset_bottom = 67.0
+text = "y target"
+
+[node name="duration" type="SpinBox" parent="CanvasLayer/camTab/cameraWindow" unique_id=1581679353]
+unique_name_in_owner = true
+offset_left = 282.0
+offset_top = 2.0
+offset_right = 368.5
+offset_bottom = 33.0
+max_value = 9999.0
+
+[node name="duration_text" type="Label" parent="CanvasLayer/camTab/cameraWindow" unique_id=1381894320]
+offset_left = 214.0
+offset_top = 6.0
+offset_right = 282.0
+offset_bottom = 29.0
+text = "duration"
+
+[node name="ease_options" type="OptionButton" parent="CanvasLayer/camTab/cameraWindow" unique_id=1765616187]
+offset_left = 80.0
+offset_top = 89.0
+offset_right = 120.0
+offset_bottom = 109.0
+
+[node name="ease_text" type="Label" parent="CanvasLayer/camTab/cameraWindow" unique_id=554927633]
+offset_left = 4.0
+offset_top = 89.0
+offset_right = 78.0
+offset_bottom = 112.0
+text = "ease type"
+
+[node name="ease_dir_options" type="OptionButton" parent="CanvasLayer/camTab/cameraWindow" unique_id=632609611]
+offset_left = 304.0
+offset_top = 89.0
+offset_right = 344.0
+offset_bottom = 109.0
+
+[node name="ease_dir_text" type="Label" parent="CanvasLayer/camTab/cameraWindow" unique_id=1768820919]
+offset_left = 193.0
+offset_top = 89.0
+offset_right = 302.0
+offset_bottom = 112.0
+text = "ease direction"
+
+[node name="position" type="OptionButton" parent="CanvasLayer/camTab/cameraWindow" unique_id=1869314493]
+offset_left = 280.0
+offset_top = 41.0
+offset_right = 320.0
+offset_bottom = 61.0
+
+[node name="position_text" type="Label" parent="CanvasLayer/camTab/cameraWindow" unique_id=1435348294]
+offset_left = 215.0
+offset_top = 45.0
+offset_right = 324.0
+offset_bottom = 68.0
+text = "position"
+
+[node name="preview" type="Control" parent="CanvasLayer/camTab/cameraWindow" unique_id=1099338550]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 122.0
+offset_right = 369.0
+offset_bottom = 343.0
+script = ExtResource("8_7mtbq")
+metadata/_custom_type_script = "uid://dlamifmro7yxd"
 
 [node name="cross" type="Node2D" parent="." unique_id=1483728098]
 z_index = 15
@@ -303,5 +433,5 @@ scene = NodePath("..")
 metadata/_custom_type_script = "uid://bylq1p6vnb3qd"
 
 [connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
-[connection signal="pressed" from="CanvasLayer/TabContainer/general/save_json" to="." method="_on_save_json_pressed"]
-[connection signal="pressed" from="CanvasLayer/TabContainer/general/load_song" to="." method="_on_load_song_pressed"]
+[connection signal="pressed" from="CanvasLayer/camTab/songWindow/save_json" to="." method="_on_save_json_pressed"]
+[connection signal="pressed" from="CanvasLayer/camTab/songWindow/load_song" to="." method="_on_load_song_pressed"]

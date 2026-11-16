@@ -40,7 +40,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jf731")
 }],
-"loop": true,
+"loop": 1,
 "name": &"blue hold end",
 "speed": 5.0
 }, {
@@ -48,7 +48,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gnjrg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"blue hold piece",
 "speed": 5.0
 }, {
@@ -56,7 +56,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3ncnm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"green hold end",
 "speed": 5.0
 }, {
@@ -64,7 +64,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1o4rg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"green hold piece",
 "speed": 5.0
 }, {
@@ -72,7 +72,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5xtt2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"purple hold end",
 "speed": 5.0
 }, {
@@ -80,7 +80,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ejt27")
 }],
-"loop": true,
+"loop": 1,
 "name": &"purple hold piece",
 "speed": 5.0
 }, {
@@ -88,7 +88,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vaqon")
 }],
-"loop": true,
+"loop": 1,
 "name": &"red hold end",
 "speed": 5.0
 }, {
@@ -96,7 +96,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xwdrl")
 }],
-"loop": true,
+"loop": 1,
 "name": &"red hold piece",
 "speed": 5.0
 }]

@@ -47,6 +47,8 @@ func update_line():
 	sustainLine.add_point(Vector2.ZERO);
 	sustainLine.add_point(Vector2(0.0, line_length));
 	
+	queue_redraw();
+	
 var textures_cache = {};
 func get_texture(tex:Texture2D, rotated = true):
 	if !is_instance_valid(tex):
@@ -96,7 +98,7 @@ func _draw() -> void:
 			noteEndTex.get_size().x, 
 			noteEndHeight
 		)
-	)
+	);
 	
 func _process(_delta: float) -> void:
 	queue_redraw();

@@ -86,8 +86,12 @@ var achievements_map = {};
 
 @onready var eventLoader = $EventLoader;
 
+var strumsOriginalPosition = Vector2.ZERO;
+
 func _ready():
 	Conductor.reset();
+	
+	strumsOriginalPosition = $strums.position
 	
 	var gameplay_data = Global.load_json("assets/data/gameplay_data");
 	achievements_map = gameplay_data["achievements_map"];
@@ -118,7 +122,6 @@ func _ready():
 	Achievements.connect("end_achievement", finishSong);
 	
 	Conductor.connect("new_step", step_hit);
-	Conductor.connect("new_beat", beat_hit);
 	
 	Global.connect("end_dialogue", startCountdown);
 	Global.connect("end_cutscene", startCountdown);
@@ -161,8 +164,8 @@ func _ready():
 	healthBar.tint_under = Color("#ff000f") if GlobalOptions.updated_hud == "classic hud" else dad.healthBar_Color;
 	healthBar.tint_progress = Color("#00ff06") if GlobalOptions.updated_hud == "classic hud" else bf.healthBar_Color;
 	
-	iconP1 = iconP1.init_icon(iconGrp, bf.curIcon, false, bf.animatedIcon, Vector2(710, 645));
-	iconP2 = iconP2.init_icon(iconGrp, dad.curIcon, true, dad.animatedIcon, Vector2(610, 645));
+	iconP1 = iconP1.init_icon(iconGrp, bf.curIcon, false, bf.animatedIcon, Vector2(710, 645), true, healthBar);
+	iconP2 = iconP2.init_icon(iconGrp, dad.curIcon, true, dad.animatedIcon, Vector2(610, 645), false, healthBar);
 	
 	sectionCamera.init_cam();
 	
@@ -203,6 +206,7 @@ func _ready():
 		hud.add_child(newSongCard);
 		hud.move_child(newSongCard, 8);
 		
+	curHealth = health;
 	
 func start_dialogue():
 	SongData.is_in_cutscene = true;
@@ -240,18 +244,12 @@ func _process(delta: float) -> void:
 	curHealth = lerp(curHealth, float(health), 1.0 - exp(-15.0 * delta));
 	healthBar.value = curHealth;
 	
-	var healthPosition = remap(curHealth, healthBar.min_value, healthBar.max_value, healthBar.global_position.x + healthBar.size.x, healthBar.global_position.x);
+	iconP1.health = curHealth;
+	iconP2.health = curHealth;
 	
-	var p1Offset = iconP1.get_rect().size.x * 0.5 - 20;
-	var p2Offset = iconP2.get_rect().size.x * 0.5 - 20;
-	
-	iconP1.position.x = lerp(iconP1.position.x, healthPosition+p1Offset, 1.0 - exp(-20.0 * delta));
-	iconP2.position.x = lerp(iconP2.position.x, healthPosition-p2Offset, 1.0 - exp(-20.0 * delta));
-	
-
-	#if !DisplayServer.window_is_focused() && can_pause:
-		#pause();
-
+	if !DisplayServer.window_is_focused() && can_pause && !Global.is_on_mobile:
+		pause();
+		
 	if !start_song:
 		return;
 		
@@ -328,23 +326,8 @@ func _process(delta: float) -> void:
 			finished_song = true;
 			
 	checkPlayerDead();
-	set_icon_anim();
 	
 	Discord.update_discord_info("Playstate", str(discord_songName, " ",  timeText.text), "Another FNF Engine Made In Godot", Conductor.getSongTime/1000);
-	
-func set_icon_anim():
-	var iconP1_Anim = "idle";
-	var iconP2_Anim = "idle";
-	
-	if health <= 15:
-		iconP1_Anim = "lose";
-		iconP2_Anim = "win";
-	elif health >= 80:
-		iconP1_Anim = "win";
-		iconP2_Anim = "lose";
-		
-	iconP1.play_icon_anim(iconP1_Anim);
-	iconP2.play_icon_anim(iconP2_Anim);
 	
 var ratingColors = {
 	"Sick": Color.CYAN,
@@ -768,7 +751,7 @@ func updateScoreText():
 		scoreText.text = "BOTPLAY ON. SCORE WON'T BE SAVED";
 		return;
 		
-	scoreText.text = ('Score: %s / Misses: %s / Rating: %s (%s) / Rank: %s'%[int(score), int(misses), ratingName, str(accuracyPercent, "%"), rankName]) if GlobalOptions.updated_hud == "new hud" else ('Score: %s'%[int(score)]);
+	scoreText.text = ('Score: %s    Misses: %s    Rating: %s (%s)    Rank: %s'%[int(score), int(misses), ratingName, str(accuracyPercent, "%"), rankName]) if GlobalOptions.updated_hud == "new hud" else ('Score: %s'%[int(score)]);
 	
 	if GlobalOptions.show_ratingLabel:
 		var base_text = "Total Hits: %s\nSicks: %s\nGoods: %s\nBads: %s\nShits: %s"%[int(totalHits), int(sicks), int(goods), int(bads), int(shits)];
@@ -777,7 +760,7 @@ func updateScoreText():
 			ratingText.text += "\nMisses: %s\nRank: %s"%[int(misses), rankName];
 			
 func setTimePos(time):
-	time = max(0, time);
+	time = max(0.0, time);
 	
 	if SongData.needVoice:
 		voices.play(time/1000);
@@ -823,16 +806,13 @@ func setup_hud():
 			playerStrum.position.x -= 80;
 			
 		scoreText.text = "Score: %s"%[int(score)];
-		scoreText.position = Vector2(620, 90 if GlobalOptions.down_scroll else 680);
-		scoreText.scale = Vector2.ONE * 0.03;
+		scoreText.position = Vector2(510, 90 if GlobalOptions.down_scroll else 680);
+		scoreText.scale = Vector2.ONE * 0.045;
 		
 func step_hit(_step):
 	if SongData.songSections[Conductor.curSection]["changeBPM"]:
 		Conductor.changeBpm(SongData.songSections[Conductor.curSection]["bpm"]);
 		
-func beat_hit(_beat):
-	pass;
-	
 func set_note(note:Note, isOpponent):
 	if !isOpponent:
 		note.notePressed.connect(pressedNote);

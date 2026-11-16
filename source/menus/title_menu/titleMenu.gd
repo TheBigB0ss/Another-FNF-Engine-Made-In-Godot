@@ -6,12 +6,10 @@ var no_spam = false;
 var coolOffset = 0;
 
 @onready var gf = $'tiltle stuff/Gf';
-@onready var logo = $'tiltle stuff/logo';
 @onready var new_logo = $'tiltle stuff/new logo';
 @onready var enterText = $'tiltle stuff/title';
 @onready var newGroundsLogo = $'tiltle stuff/NG Logo';
 @onready var alphabets = $'alphabet_grp';
-@onready var bambi = $"tiltle stuff/bnamb";
 
 var hasSkippedIntro = false;
 var gfDanceLeft = false;
@@ -42,8 +40,7 @@ func _process(delta):
 	Conductor.getSongTime += delta*1000;
 	
 func show_guys():
-	bambi.visible = (randi_range(0, 5000) <= 5) && (datetime.month == 12 && datetime.day == 25);
-	gf.visible = !bambi.visible;
+	gf.visible = true;
 	new_logo.show();
 	enterText.show();
 	
@@ -115,7 +112,6 @@ func beat_hit(beat):
 	gfDanceLeft = !gfDanceLeft;
 	new_logo.scale = Vector2(0.35, 0.35);
 	gf.play("dance_right" if gfDanceLeft else "dance_left");
-	logo.play("logo bumpin");
 	
 	if !hasSkippedIntro && !Global.finished_intro:
 		match beat:

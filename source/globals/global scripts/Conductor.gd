@@ -168,6 +168,14 @@ func get_section(time):
 	
 	return clamp(new_curSection, 0, SongData.songSections.size() - 1);
 	
+func get_section_bpm(sec):
+	var newBpm = SongData.songBpm;
+	for i in range(sec):
+		if SongData.songSections[i]["changeBPM"]:
+			newBpm = SongData.songSections[i]["bpm"];
+			
+	return newBpm;
+	
 func beats_to_ms(beats):
 	return beats * crochet;
 	
@@ -184,4 +192,19 @@ func set_rating(ms):
 			return ["Sick", "Good", "Bad"][i];
 			
 	return "Shit";
+	
+func section_start_time(sec = curSection):
+	var newPos = 0.0;
+	var newBpm = SongData.songBpm;
+	
+	for i in sec:
+		if SongData.songSections[i]["changeBPM"]:
+			newBpm = SongData.songSections[i]["bpm"];
+			
+		var newCrochet = (60.0 / newBpm) * 1000.0;
+		var newStepCrochet = newCrochet / 4.0;
+		
+		newPos += SongData.songSections[i]["lengthInSteps"] * newStepCrochet;
+		
+	return newPos;
 	

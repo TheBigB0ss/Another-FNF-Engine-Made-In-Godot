@@ -70,6 +70,7 @@ var og_scale = Vector2(0.45, 0.45);
 var target_scale = Vector2(0.50, 0.50);
 
 var scroll_ball_scale = Vector2.ZERO;
+var target_position = Vector2.ZERO;
 func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return;
@@ -101,6 +102,15 @@ func _process(delta: float) -> void:
 	else:
 		scroll_ball.position.y = percent * texture_bar.size.x;
 		
+	#if !isVertical:
+		#target_position.x = percent * texture_bar.size.x
+	#else:
+		#target_position.y = percent * texture_bar.size.x
+	#scroll_ball.position = scroll_ball.position.lerp(
+		#target_position,
+		#1.0 - exp(-12.0 * delta)
+	#)
+	
 	texture_bar.value = value;
 	
 	scroll_ball.scale = lerp(scroll_ball.scale, scroll_ball_scale, 1.0 - exp(-12.0 * delta));

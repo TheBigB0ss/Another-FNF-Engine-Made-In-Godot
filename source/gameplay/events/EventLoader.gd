@@ -41,6 +41,11 @@ func reload_events() -> void:
 	array_events_notes.sort_custom(func(a, b): return a[0] < b[0]);
 	
 func _process(_delta: float) -> void:
+	if current_lyric == null:
+		var strPath = "res://assets/songs/%s/chart/subtitles/song-lyrics.srt" % SongData.song
+		if DirAccess.open("res://").file_exists(strPath.trim_prefix("res://")):
+			set_lyric();
+			
 	while event_index < array_events_notes.size():
 		var event = array_events_notes[event_index];
 		
@@ -105,12 +110,12 @@ func trigger_event(event_name, value1, value2):
 		"set lyric":
 			set_lyric(str(value1), str(value2));
 			
-func set_lyric(text, steps_text) :
+func set_lyric(text = "", steps_text = []):
 	if is_instance_valid(current_lyric):
 		current_lyric.queue_free();
 		current_lyric = null;
 		
-	if text.is_empty() or !is_instance_valid(main_scene):
+	if !is_instance_valid(main_scene):
 		return
 		
 	var steps = [];
@@ -122,9 +127,13 @@ func set_lyric(text, steps_text) :
 	var lyric = Lyric.new();
 	lyric.position = Vector2(350.0, 515.0);
 	lyric.set_size(Vector2(600.0, 100.0));
-	lyric.set_new_text(text, steps);
-	
 	main_scene.hud.add_child(lyric);
+	
+	if !lyric.isSrtText:
+		lyric.set_new_text(text, steps);
+	else:
+		lyric.load_lyrics();
+		
 	current_lyric = lyric;
 	
 func remove_character(character) -> void:
@@ -136,7 +145,6 @@ func remove_character(character) -> void:
 		
 	character.queue_free();
 	
-
 func changeChar(id, newCharacter) -> void:
 	if !is_instance_valid(main_scene):
 		return;

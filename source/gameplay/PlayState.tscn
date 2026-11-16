@@ -28,14 +28,14 @@ load_path = "res://.godot/imported/timeBar.png-e22e0b4a8031b78496400e527f997ffd.
 
 [sub_resource type="LabelSettings" id="LabelSettings_08ga8"]
 font = ExtResource("2_ygq3c")
-font_size = 690
+font_size = 505
 shadow_size = 100
 shadow_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ghwrx"]
 resource_local_to_scene = true
 font = ExtResource("2_ygq3c")
-font_size = 505
+font_size = 372
 shadow_size = 105
 shadow_color = Color(0, 0, 0, 1)
 
@@ -47,7 +47,7 @@ shadow_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_pxn5x"]
 font = ExtResource("2_ygq3c")
-font_size = 41
+font_size = 29
 shadow_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_g4v7s"]
@@ -131,36 +131,38 @@ texture_under = SubResource("CompressedTexture2D_4fsh2")
 texture_progress = SubResource("CompressedTexture2D_4fsh2")
 
 [node name="timeBar" type="TextureProgressBar" parent="hud/Hud_Layer" unique_id=1821427129]
-offset_left = 430.0
-offset_top = 15.0
-offset_right = 830.0
-offset_bottom = 34.0
+offset_left = 462.00003
+offset_top = 17.0
+offset_right = 862.0
+offset_bottom = 36.0
+scale = Vector2(0.84, 0.84)
 max_value = 0.0
 step = 0.01
 texture_under = SubResource("CompressedTexture2D_pxn5x")
 texture_progress = SubResource("CompressedTexture2D_pxn5x")
-tint_under = Color(0.12662369, 0.12662369, 0.12662369, 1)
+tint_under = Color(0.0885599, 0.08855992, 0.08855987, 1)
 
 [node name="icons" type="Node2D" parent="hud/Hud_Layer" unique_id=1671112722]
 
 [node name="timeLabel" type="Label" parent="hud/Hud_Layer" unique_id=1238761713]
 texture_filter = 1
-offset_left = 429.99997
-offset_top = 6.0
-offset_right = 8593.566
-offset_bottom = 613.0
+offset_left = 430.99997
+offset_top = 12.0
+offset_right = 8553.749
+offset_bottom = 456.0
 scale = Vector2(0.0489982, 0.0487552)
+text = "0:00/0:00"
 label_settings = SubResource("LabelSettings_08ga8")
 horizontal_alignment = 1
 
 [node name="scoreLabel" type="Label" parent="hud/Hud_Layer" unique_id=1862258188]
 texture_filter = 1
-offset_left = 263.0
-offset_top = 667.0
-offset_right = 16834.0
-offset_bottom = 1111.0
+offset_left = 327.0
+offset_top = 663.0
+offset_right = 14715.0
+offset_bottom = 1009.0
 scale = Vector2(0.045, 0.045)
-text = "Score: ??? / Misses: ??? / Rating: ??? (0.0) / Rank: ???"
+text = "Score: 100000    Misses: 000    Rating: ??? (100.00)     Rank: SFC"
 label_settings = SubResource("LabelSettings_ghwrx")
 horizontal_alignment = 1
 
@@ -187,8 +189,8 @@ position = Vector2(644, 332)
 texture_filter = 1
 offset_left = 8.0
 offset_top = 279.0
-offset_right = 272.0
-offset_bottom = 476.0
+offset_right = 195.0
+offset_bottom = 421.0
 scale = Vector2(0.69, 0.741)
 text = "Total Hits:
 Sicks:

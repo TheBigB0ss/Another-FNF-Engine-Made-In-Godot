@@ -3,11 +3,11 @@ class_name ExtraStrum extends Node2D
 var notes = ["left", "down", "up", "right"];
 var strumArray = [];
 @export var noteOffset = 105;
-@export var strumScale = Vector2(1,1);
+@export var strumScale = Vector2.ONE;
 @export var note_data = {
 	"Texture Folder": "default",
 	"Note Texture": "notes",
-	"Strum Texture": "StrumlineNotes",
+	"Strum Texture": "note-strumline",
 	"Note Line Texture": "NOTE_hold_assets"
 };
 

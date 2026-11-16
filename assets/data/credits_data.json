@@ -59,17 +59,6 @@
 		},
 		{
 			"team": "Another FNF Engine made in Godot",
-			"name": "pheSpriter",
-			"role": "bg artist",
-			"icon": "pheSpriter",
-			"social midia": {
-				"twitter": "https://x.com/PheSpriter",
-				"youtube": "https://www.youtube.com/channel/UCC9cfw9YglbzsbZZGUFHTOA"
-			},
-			"bg_color": "#635990ff"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
 			"name": "Yubo",
 			"role": "volume bar artist and icon artist",
 			"icon": "yubo",
@@ -77,16 +66,6 @@
 				"twitter": "https://x.com/_YuBiNhu"
 			},
 			"bg_color": "#00d3ff"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
-			"name": "smwaart",
-			"role": "bg artist",
-			"icon": "smwaart",
-			"social midia": {
-				"twitter": "https://x.com/smwaart",
-			},
-			"bg_color": "#122578ff"
 		},
 		{
 			"team": "Another FNF Engine made in Godot",
@@ -98,17 +77,6 @@
 				"twitter": "https://x.com/Tales_4rt"
 			},
 			"bg_color": "#ffc700"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
-			"name": "Dort",
-			"role": "composer",
-			"icon": "dort",
-			"social midia": {
-				"youtube": "https://www.youtube.com/channel/UC_wnA-BeNENV6bQ14Z1h7Wg",
-				"twitter": "https://x.com/SillyAkaDort"
-			},
-			"bg_color": "#00ff75"
 		},
 		{
 			"team": "Another FNF Engine made in Godot",
@@ -144,27 +112,6 @@
 		},
 		{
 			"team": "Another FNF Engine made in Godot",
-			"name": "Amitzy",
-			"role": "artist",
-			"icon": "amiicon",
-			"social midia": {
-				"twitter": "https://x.com/amitzy_anims"
-			},
-			"bg_color": "#ff2859"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
-			"name": "Start",
-			"role": "composer",
-			"icon": "start",
-			"social midia": {
-				"youtube": "https://www.youtube.com/channel/UCR7TR0jTzcgFlt36aSajoUQ",
-				"twitter": "https://x.com/StartGamer221"
-			},
-			"bg_color": "#00ff40"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
 			"name": "Yupam",
 			"role": "Pause song 1 Composer",
 			"icon": "yupam",
@@ -176,27 +123,6 @@
 		},
 		{
 			"team": "Another FNF Engine made in Godot",
-			"name": "dog malvado",
-			"role": "bg artist",
-			"icon": "malvido",
-			"social midia": {
-				"youtube": "https://www.youtube.com/@dawgmalvido",
-				"twitter": "https://x.com/dawgpmalvido"
-			},
-			"bg_color": "#AF66CF"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
-			"name": "Axel",
-			"role": "icon artist",
-			"icon": "Axel",
-			"social midia": {
-				"twitter": "https://x.com/Axeltor0"
-			},
-			"bg_color": "#ff39f4"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
 			"name": "Fao8",
 			"role": "note splash artist",
 			"icon": "Farofa8",
@@ -204,36 +130,6 @@
 				"twitter": "https://x.com/Farofa8_"
 			},
 			"bg_color": "#76e06e"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
-			"name": "M4ccros",
-			"role": "composer",
-			"icon": "M4ccros",
-			"social midia": {
-				"twitter": "https://x.com/CauaMattoslol"
-			},
-			"bg_color": "#b900ff"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
-			"name": "Octavio",
-			"role": "charter",
-			"icon": "octavio",
-			"social midia": {
-				"twitter": "https://x.com/octavio12n"
-			},
-			"bg_color": "#a400ff"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
-			"name": "Jacc",
-			"role": "artist",
-			"icon": "Jacc",
-			"social midia": {
-				"twitter": "https://x.com/JackGD9"
-			},
-			"bg_color": "#b900ff"
 		},
 		{
 			"team": "FNF Crew",

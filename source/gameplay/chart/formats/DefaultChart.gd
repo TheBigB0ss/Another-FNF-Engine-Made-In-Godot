@@ -40,7 +40,7 @@ static func _convert_note(note_data: Array) -> Array:
 		note_data[3] if note_data.size() > 3 else "",
 		note_data[4] if note_data.size() > 4 else null,
 		note_data[5] if note_data.size() > 5 else null
-	]
+	];
 	
 static func load_events(song_chart, events_path):
 	if !song_chart.get("events", []).is_empty():
