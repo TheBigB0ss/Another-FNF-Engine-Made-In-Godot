@@ -13,13 +13,16 @@ func _play_song(to_load, path, loop, volume = 0.0):
 	play(0.0);
 	
 func _process(_delta: float) -> void:
-	if !playing && !music_loop:
+	if !playing || !music_loop:
+		return;
+		
+	if stream == null:
 		return;
 		
 	var songPos = get_playback_position();
 	var songTime = stream.get_length();
 	
-	if floor(songPos) >= floor(songTime):
+	if songTime > 0.0 && songPos >= songTime:
 		play(0.0);
 		
 func _stop_music():

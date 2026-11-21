@@ -56,7 +56,7 @@ func _ready() -> void:
 		strumNode.add_child(strumNote);
 		strumArray.append(strumNote);
 		
-		strumNote.strumNote.play(notes[i] + " static");
+		strumNote.strumNote.play(str("static", notes[i].substr(0, 1).to_upper(), notes[i].substr(1, len(notes[i]))));
 		
 	notesAppears();
 	

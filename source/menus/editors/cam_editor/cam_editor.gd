@@ -170,6 +170,8 @@ func reload_scene(song_name):
 	
 	camera_events.clear();
 	zoom_events.clear();
+	
+	SongData.song = song_name.to_lower();
 	SongData.loadJson(song_name, "");
 	
 	SongData.loadStageJson(SongData.stage);

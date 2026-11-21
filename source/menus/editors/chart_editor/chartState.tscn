@@ -696,7 +696,7 @@ scale = Vector2(0.63, 0.63)
 export_name = null
 export_fps = null
 export_loop = null
-frame = 2
+frame = 3
 fps = 16.0
 anims_data = {
 "down": {
@@ -736,6 +736,7 @@ scale = Vector2(0.805, 0.805)
 export_name = null
 export_fps = null
 export_loop = null
+frame = 3
 
 [node name="minimap" type="Control" parent="chart_UI" unique_id=572628906]
 layout_mode = 3

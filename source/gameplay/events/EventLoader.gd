@@ -40,10 +40,13 @@ func reload_events() -> void:
 		
 	array_events_notes.sort_custom(func(a, b): return a[0] < b[0]);
 	
+var checked_lyrics = false;
 func _process(_delta: float) -> void:
-	if current_lyric == null:
-		var strPath = "res://assets/songs/%s/chart/subtitles/song-lyrics.srt" % SongData.song
-		if DirAccess.open("res://").file_exists(strPath.trim_prefix("res://")):
+	if !checked_lyrics:
+		checked_lyrics = true;
+		
+		var path = "res://assets/songs/%s/chart/subtitles/song-lyrics.srt" % SongData.song
+		if DirAccess.open("res://").file_exists(path.trim_prefix("res://")):
 			set_lyric();
 			
 	while event_index < array_events_notes.size():
@@ -109,6 +112,9 @@ func trigger_event(event_name, value1, value2):
 				
 		"set lyric":
 			set_lyric(str(value1), str(value2));
+			
+		"change song bpm":
+			Conductor.changeBpm(str(value1).to_int());
 			
 func set_lyric(text = "", steps_text = []):
 	if is_instance_valid(current_lyric):

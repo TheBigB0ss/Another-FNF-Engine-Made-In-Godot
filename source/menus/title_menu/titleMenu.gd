@@ -7,7 +7,8 @@ var coolOffset = 0;
 
 @onready var gf = $'tiltle stuff/Gf';
 @onready var new_logo = $'tiltle stuff/new logo';
-@onready var enterText = $'tiltle stuff/title';
+@onready var enterText = $"tiltle stuff/enterText";
+@onready var touchText = $"tiltle stuff/touchText";
 @onready var newGroundsLogo = $'tiltle stuff/NG Logo';
 @onready var alphabets = $'alphabet_grp';
 
@@ -31,8 +32,11 @@ func _ready():
 		show_guys();
 		Flash.flashAppears(1.3);
 		
-	enterText.play("Press Enter to Begin");
-	
+	if !Global.is_on_mobile:
+		enterText.play("Idle");
+	else:
+		touchText.play("Idle");
+		
 	random_text_arr = [getTxt()];
 	
 func _process(delta):
@@ -42,12 +46,17 @@ func _process(delta):
 func show_guys():
 	gf.visible = true;
 	new_logo.show();
-	enterText.show();
 	
+	if !Global.is_on_mobile:
+		enterText.show();
+	else:
+		touchText.show();
+		
 func hide_guys():
 	gf.hide();
 	new_logo.hide();
 	enterText.hide();
+	touchText.hide();
 	
 func _input(ev):
 	if Global.finished_intro:
@@ -56,7 +65,11 @@ func _input(ev):
 	if hasSkippedIntro && !no_spam:
 		if ev is InputEventKey && ev.pressed && (ev.keycode in [KEY_ENTER] || ev.keycode in [KEY_KP_ENTER]):
 			no_spam = true;
-			enterText.play("ENTER PRESSED");
+			if !Global.is_on_mobile:
+				enterText.play("Confirm");
+			else:
+				touchText.play("Confirm");
+				
 			Sound.playAudio('confirmMenu');
 			Global.finished_intro = true;
 			

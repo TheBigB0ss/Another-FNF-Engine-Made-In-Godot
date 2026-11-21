@@ -377,4 +377,3 @@ func swap_sing_anims(pos1, pos2):
 		pos1: pos2,
 		pos2: pos1
 	}.get(curNoteAnim, curNoteAnim);
-	

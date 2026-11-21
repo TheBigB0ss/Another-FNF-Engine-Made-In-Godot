@@ -64,6 +64,7 @@ var events = {
 	"flash": "Value1 = flash speed\nValue2 = flash color (in hexa code)",
 	"change song pitch": "Value 1 = new song pitch\nValue2 = instant change? (true or false)",
 	"change song speed": "Value 1 = new song speed\nValue2 = instant change? (true or false)",
+	"change song bpm": "Value 1 = new bpm",
 	"set lyric": "Value 1 = Your Lyric Text \n(use :: if you want to split the text)\nValue 2 = steps (example: 10, 20, 30, 40...)"
 };
 
@@ -279,7 +280,7 @@ func _input(ev):
 							
 				selected_notes.clear();
 				SongData.reload_section();
-				load_section();
+				refresh_sections();
 				
 			KEY_Q:
 				if !curselected_note.is_empty():
@@ -346,8 +347,16 @@ func change_selected_sustain(change):
 	curselected_note[2] = change;
 	%note_sustain_lenght.value = change;
 	
-	load_section();
-	
+	for note in arrayNotes:
+		if !is_instance_valid(note):
+			continue;
+			
+		if int(note.noteData) % 4 == int(curselected_note[1]):
+			if is_equal_approx(note.strumTime + Conductor.section_start_time(curSection), float(curselected_note[0])):
+				note.sustainLength = change;
+				spawn_sustain(note);
+				return;
+				
 func mouse_inside(spr):
 	var frame_texture = spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
 	var sprite_rect = Rect2(-frame_texture.get_size() * spr.scale / 2.0, frame_texture.get_size() * spr.scale)
@@ -680,6 +689,8 @@ func play_song():
 	
 var loadSec = {};
 var sectionStartTime = 0.0;
+var sectionLoaded = false;
+
 func load_section():
 	if SongData.songSections.is_empty():
 		return;
@@ -692,8 +703,9 @@ func load_section():
 	
 	var newStartTime = Conductor.section_start_time(curSection);
 	
-	reload_section(sectionStartTime, newStartTime);
-	
+	if sectionLoaded:
+		reload_section(sectionStartTime, newStartTime);
+		
 	sectionStartTime = newStartTime;
 	
 	if SongData.songSections[curSection]["gfSection"]:
@@ -715,6 +727,17 @@ func load_section():
 		if !loadSec.has(sec):
 			load_new_section(sec);
 			
+	sectionLoaded = true;
+	
+func refresh_sections():
+	var sections = loadSec.keys().duplicate()
+	
+	for i in sections:
+		unload_section(i);
+		
+	for i in sections:
+		load_new_section(i);
+		
 func reload_section(end, start):
 	var timeDiference = end - start;
 	
@@ -841,6 +864,7 @@ func spawn_sustain(note:Note):
 	if !is_instance_valid(note.noteLine):
 		return;
 		
+	note.noteLine.length = note.sustainLength;
 	var line = note.noteLine.sustainLine;
 	
 	if !is_instance_valid(line):
@@ -866,7 +890,7 @@ func add_event_note(strumtime, noteData):
 	SongData.songEvents.append(new_note);
 	curselected_event = new_note;
 	SongData.reload_section();
-	load_section();
+	refresh_sections();
 	
 func add_note(strumtime, noteData, _sustain, type):
 	var note_strumtime = number_to_time(strumtime) + Conductor.section_start_time(curSection);
@@ -889,7 +913,7 @@ func add_note(strumtime, noteData, _sustain, type):
 	%note_sustain_lenght.value = curselected_note[2];
 	
 	SongData.reload_section();
-	load_section();
+	refresh_sections();
 	
 func delete_note(noteData, note):
 	if note == curselected_note:
@@ -898,7 +922,7 @@ func delete_note(noteData, note):
 	SongData.get_note_array(noteData).erase(note);
 	
 	SongData.reload_section();
-	load_section();
+	refresh_sections();
 	
 func delete_event_note(note):
 	if note == curselected_event:
@@ -907,9 +931,16 @@ func delete_event_note(note):
 	SongData.songEvents.erase(note);
 	
 	SongData.reload_section();
-	load_section();
+	refresh_sections();
 	
 func loadJson(song, difficulty = "", new_chart = null):
+	for sec in loadSec.keys().duplicate():
+		unload_section(sec);
+		
+	sectionLoaded = false;
+	sectionStartTime = 0.0;
+	curSection = 0;
+	
 	var difficultyPath = ("res://assets/songs/%s/chart/%s.json"%[song, song]) if difficulty == "" or difficulty == "normal" else ("res://assets/songs/%s/chart/%s-%s.json"%[song, song, difficulty]);
 	if !FileAccess.file_exists(difficultyPath):
 		return
@@ -1062,7 +1093,7 @@ func paste_section():
 		noteArray.append(note);
 		
 	SongData.reload_section();
-	load_section();
+	refresh_sections();
 	
 func set_audio():
 	VocalManager.load_audio(%song_name.text.to_lower(), %song_difficulty.text.to_lower(), inst, voices);
@@ -1103,7 +1134,7 @@ func _on_new_bpm_value_changed(value):
 	
 func _on_clear_section_pressed() -> void:
 	SongData.clear_section(curSection);
-	load_section();
+	refresh_sections();
 	
 func _on_add_section_pressed() -> void:
 	add_null_section();
@@ -1143,17 +1174,15 @@ func _on_note_sustain_lenght_value_changed(value: float) -> void:
 		
 	curselected_note[2] = value;
 	
-	for note in selected_notes:
+	for note in arrayNotes:
 		if !is_instance_valid(note):
 			continue;
 			
-		var lane = int(note.noteData);
-		
-		for i in SongData.get_note_array(lane):
-			if i == curselected_note:
+		if int(note.noteData) % 4 == int(curselected_note[1]):
+			if is_equal_approx(note.strumTime + Conductor.section_start_time(curSection), float(curselected_note[0])):
 				note.sustainLength = value;
 				spawn_sustain(note);
-				break;
+				return;
 				
 func _on_remove_event_pressed() -> void:
 	var selected_id = notesEvents.get_selected();

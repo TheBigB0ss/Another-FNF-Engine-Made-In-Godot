@@ -125,6 +125,8 @@ func loadJson(new_song, difficulty = "", new_chart = null):
 	characters.clear();
 	camera_data.clear();
 	
+	song = new_song.to_lower();
+	
 	var difficultyPath = ("res://assets/songs/%s/chart/%s.json"%[new_song, new_song]) if difficulty == "" or difficulty == "normal" else ("res://assets/songs/%s/chart/%s-%s.json"%[new_song, new_song, difficulty]);
 	var eventsPath = "res://assets/songs/%s/chart/events.json"%[new_song];
 	

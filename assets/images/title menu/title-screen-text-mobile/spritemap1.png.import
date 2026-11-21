@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c74ui8v6ubduk"
-path="res://.godot/imported/titleEnter.png-690a83cfca482e2e4829c5ab2ee42f88.ctex"
+uid="uid://c8fxq2ldtd72u"
+path="res://.godot/imported/spritemap1.png-adf71a571dfa722e264ecaba22d2c06f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/title menu/titleEnter.png"
-dest_files=["res://.godot/imported/titleEnter.png-690a83cfca482e2e4829c5ab2ee42f88.ctex"]
+source_file="res://assets/images/title menu/title-screen-text-mobile/spritemap1.png"
+dest_files=["res://.godot/imported/spritemap1.png-adf71a571dfa722e264ecaba22d2c06f.ctex"]
 
 [params]
 

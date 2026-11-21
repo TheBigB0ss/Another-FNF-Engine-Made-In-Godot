@@ -5,7 +5,7 @@
 [ext_resource type="SpriteFrames" uid="uid://bq82f0i5if5d2" path="res://assets/images/title menu/gfDanceTitle.res" id="2_xpfjh"]
 [ext_resource type="Texture2D" uid="uid://ccj3ms8w2db3p" path="res://assets/images/title menu/newgrounds_logo.png" id="5_xpfjh"]
 [ext_resource type="Texture2D" uid="uid://cimgau63behy0" path="res://assets/images/title menu/logo.png" id="6_8d6bu"]
-[ext_resource type="Texture2D" uid="uid://c74ui8v6ubduk" path="res://assets/images/title menu/titleEnter.png" id="6_xp1tq"]
+[ext_resource type="Script" uid="uid://b34ctedtr57xe" path="res://addons/atlas_sprite/AtlasSprite.gd" id="6_xpfjh"]
 
 [node name="TitleMenu" type="Node2D" unique_id=158830257]
 script = ExtResource("1_cn02s")
@@ -36,7 +36,6 @@ texture = ExtResource("6_8d6bu")
 [node name="title" type="Node2D" parent="tiltle stuff" unique_id=1379422857]
 position = Vector2(839, 652)
 script = ExtResource("2_8d6bu")
-texture = ExtResource("6_xp1tq")
 data_path = "res://assets/images/title menu/titleEnter.xml"
 frame = 28
 anims_data = {
@@ -51,6 +50,62 @@ anims_data = {
 }
 animation = 1
 metadata/_custom_type_script = "uid://dk0iqkss82o73"
+
+[node name="enterText" type="Node2D" parent="tiltle stuff" unique_id=1851926535]
+visible = false
+position = Vector2(861, 668)
+script = ExtResource("6_xpfjh")
+path = "res://assets/images/title menu/title-screen-text"
+frame = 40
+loop = true
+limit = 44.0
+anim_looped = {
+"": true,
+"Confirm": true,
+"Idle": true
+}
+visible_symbols = {
+"ENTER PRESSED": true,
+"FRAME 1": true,
+"FRAME 2": true,
+"Press Enter to Begin": true,
+"_bta_asi_0": true,
+"_bta_asi_1": true,
+"_bta_asi_2": true,
+"_bta_asi_3": true,
+"confirm overblown": true,
+"confirm underblown": true
+}
+animation = 1
+metadata/_custom_type_script = "uid://b34ctedtr57xe"
+
+[node name="touchText" type="Node2D" parent="tiltle stuff" unique_id=2100650579]
+visible = false
+position = Vector2(806, 668)
+script = ExtResource("6_xpfjh")
+path = "res://assets/images/title menu/title-screen-text-mobile"
+frame = 15
+loop = true
+limit = 44.0
+anim_looped = {
+"": false,
+"Confirm": true,
+"Idle": true
+}
+visible_symbols = {
+"ENTER PRESSED": true,
+"FRAME 1": true,
+"FRAME 2": true,
+"Press Enter to Begin": true,
+"_bta_asi_0": true,
+"_bta_asi_1": true,
+"_bta_asi_2": true,
+"_bta_asi_3": true,
+"confirm overblown": true,
+"confirm underblown": true
+}
+animation = 1
+metadata/_custom_type_script = "uid://b34ctedtr57xe"
 
 [node name="alphabet_grp" type="Node2D" parent="." unique_id=1532981354]
 position = Vector2(60, 130)

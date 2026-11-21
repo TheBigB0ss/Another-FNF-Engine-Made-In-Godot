@@ -159,7 +159,7 @@ func _process(delta):
 			
 			Sound.playAudio("clickText");
 			
-			if !cur_dialogue > dialogue_array.size()-1:
+			if cur_dialogue < dialogue_array.size():
 				update_text(dialogue_array[cur_dialogue], characters_array[cur_dialogue], characters_spr_array[cur_dialogue]);
 			else:
 				start_song();
