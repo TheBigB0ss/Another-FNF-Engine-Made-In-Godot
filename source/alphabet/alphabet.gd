@@ -7,13 +7,15 @@ var lettersData = {
 	"Default": [],
 	"Waving": [],
 	"Shaking": [],
-	"Rainbow": []
+	"Rainbow": [],
+	"Alpha": []
 };
 
 var alphabet_variables = {
 	"is shaking": false,
 	"is waving": false,
-	"rainbow text": false
+	"rainbow text": false,
+	"alpha": 1.0
 };
 
 var letters = [];
@@ -51,21 +53,23 @@ var visible_characters:
 		_clear_word();
 		do_a_word();
 		
-func _ready() -> void:
-	if lettersData.is_empty():
-		lettersData = {
-			"Default": [],
-			"Waving": [],
-			"Shaking": [],
-			"Rainbow": []
-		};
-		
-	if alphabet_variables.is_empty():
-		alphabet_variables = {
-			"is shaking": false,
-			"is waving": false,
-			"rainbow text": false
-		};
+func _init():
+	lettersData = {
+		"Default": [],
+		"Waving": [],
+		"Shaking": [],
+		"Rainbow": [],
+		"Alpha": []
+	}
+
+	alphabet_variables = {
+		"is shaking": false,
+		"is waving": false,
+		"rainbow text": false,
+		"alpha": 1.0
+	}
+
+	letters = []
 		
 func _creat_word(text = ""):
 	coolText = text.to_upper();
@@ -74,21 +78,32 @@ func _creat_word(text = ""):
 	_clear_word();
 	do_a_word();
 	
-func detect_command(command, variable):
+func detect_command(command, variable, value = null):
+	if !enable_commands:
+		return false;
+		
 	var tag = "[%s]"%[command];
 	var end_tag = "[/%s]"%[command];
 	
-	var tag_word = "".join(wordArray.slice(letter_index, letter_index + tag.length()));
-	var end_tag_word = "".join(wordArray.slice(letter_index, letter_index + end_tag.length()));
+	var tag_end = wordArray.find("]", letter_index);
+	if tag_end == -1:
+		return false;
+		
+	var tag_word = "".join(wordArray.slice(letter_index, tag_end + 1));
 	
-	if tag_word == tag && enable_commands:
-		letter_index += tag.length();
-		alphabet_variables[variable] = true;
+	if tag_word == tag:
+		alphabet_variables[variable] = 1.0 if variable == "alpha" else (true if value == null else value)
+		letter_index += tag_word.length();
 		return true;
 		
-	if end_tag_word == end_tag && enable_commands:
-		letter_index += end_tag.length();
-		alphabet_variables[variable] = false;
+	if tag_word.begins_with("[%s=" % command):
+		alphabet_variables[variable] = clampf(float(tag_word.substr(command.length() + 2, tag_word.length() - command.length() - 3)), 0.0, 1.0);
+		letter_index += tag_word.length();
+		return true;
+		
+	if tag_word == end_tag:
+		alphabet_variables[variable] = 1.0 if variable == "alpha" else (false if value == null else value)
+		letter_index += tag_word.length();
 		return true;
 		
 	return false;
@@ -102,9 +117,6 @@ func do_a_word():
 	
 	letter_index = 0;
 	
-	alphabet_variables["is shaking"] = false;
-	alphabet_variables["is waving"] = false;
-	
 	while letter_index < wordArray.size():
 		if detect_command("SHAKING", "is shaking"):
 			continue;
@@ -115,6 +127,9 @@ func do_a_word():
 		if detect_command("RAINBOW", "rainbow text"):
 			continue;
 			
+		if detect_command("ALPHA", "alpha"):
+			continue;
+			
 		if letter_index+1 < wordArray.size():
 			if wordArray[letter_index] == "\\" && wordArray[letter_index+1] == "N":
 				lettersData["Default"].append("\\n");
@@ -122,6 +137,7 @@ func do_a_word():
 				lettersData["Shaking"].append(alphabet_variables["is shaking"]);
 				lettersData["Waving"].append(alphabet_variables["is waving"]);
 				lettersData["Rainbow"].append(alphabet_variables["rainbow text"]);
+				lettersData["Alpha"].append(alphabet_variables["alpha"]);
 				
 				letter_index += 2;
 				
@@ -137,6 +153,7 @@ func do_a_word():
 				lettersData["Shaking"].append(alphabet_variables["is shaking"]);
 				lettersData["Waving"].append(alphabet_variables["is waving"]);
 				lettersData["Rainbow"].append(alphabet_variables["rainbow text"]);
+				lettersData["Alpha"].append(alphabet_variables["alpha"]);
 				
 				letter_index = symbol_end + 1;
 				
@@ -150,6 +167,7 @@ func do_a_word():
 		lettersData["Shaking"].append(alphabet_variables["is shaking"]);
 		lettersData["Waving"].append(alphabet_variables["is waving"]);
 		lettersData["Rainbow"].append(alphabet_variables["rainbow text"]);
+		lettersData["Alpha"].append(alphabet_variables["alpha"]);
 		
 		letter_index += 1;
 		
@@ -263,7 +281,8 @@ func _create_a_letter(letter, isCentredLetter):
 			
 		new_word.set_meta("shaking", lettersData["Shaking"][i]);
 		new_word.set_meta("waving", lettersData["Waving"][i]);
-		new_word.set_meta("rainbow", lettersData["Rainbow"][i])
+		new_word.set_meta("rainbow", lettersData["Rainbow"][i]);
+		new_word.set_meta("alpha", lettersData["Alpha"][i]);
 		
 		add_child(new_word);
 		
@@ -283,7 +302,6 @@ func _process(delta: float) -> void:
 			
 		elif wave or letter.get_meta("waving", false):
 			letter.offset = Vector2(0.0, sin(waveTimer * waveSpeed - i * 0.5) * waveIntensity);
-			
 		else:
 			letter.offset = Vector2.ZERO;
 			
@@ -293,6 +311,8 @@ func _process(delta: float) -> void:
 		else:
 			letter.modulate = Color.WHITE;
 			
+		letter.modulate.a = letter.get_meta("alpha", 1.0);
+		
 func _clear_word():
 	letters.clear();
 	

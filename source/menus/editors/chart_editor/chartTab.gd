@@ -7,25 +7,10 @@ extends Control
 @onready var chartTab = $chart;
 @onready var previewTab = $preview;
 
+var current_snap_index = 1;
+
 func onFilePress(id):
 	match id:
-		0:
-			Conductor.reset();
-			Conductor.changeBpm(SongData.songBpm);
-			
-			mainScene.loadJson(%song_name.text, %song_difficulty.text);
-			mainScene.set_audio();
-			
-			%Bpm.value = SongData.songBpm;
-			%is_pixel_stage.button_pressed = SongData.isPixelStage;
-			%song_speed.value = SongData.songSpeed;
-			
-			mainScene.changeSection(0);
-			Conductor.getSongTime = Conductor.section_start_time();
-			mainScene.update_hud_position();
-			
-			mainScene.is_playing = false;
-			mainScene.load_section();
 		1:
 			mainScene.cool_file_save.popup_centered();
 		2:
@@ -46,8 +31,12 @@ func onHelpPress(id):
 			%player_sound_hit.button_pressed = !%player_sound_hit.button_pressed;
 		4:
 			%opponent_sound_hit.button_pressed = !%opponent_sound_hit.button_pressed;
+		5:
+			mainScene.undo();
+		6:
+			mainScene.redo();
 			
-	if id != 0:
+	if id > 0 && id <= 4:
 		var buttons = [
 			%mute_inst,
 			%mute_vocals,
@@ -91,7 +80,31 @@ func _ready():
 		i.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
 		i.add_theme_font_size_override("font_size", 16);
 		
-	fileTab.get_popup().add_item("open file", 0);
+	var songs_menu = PopupMenu.new();
+	songs_menu.name = "SongsMenu";
+	songs_menu.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
+	songs_menu.add_theme_font_size_override("font_size", 16);
+	
+	fileTab.get_popup().add_child(songs_menu);
+	
+	var songs = get_song_charts();
+	
+	for i in songs:
+		var difficulties_menu = PopupMenu.new();
+		difficulties_menu.name = i + "Difficulties";
+		difficulties_menu.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
+		difficulties_menu.add_theme_font_size_override("font_size", 16);
+		
+		songs_menu.add_child(difficulties_menu);
+		
+		for difficulty in songs[i]:
+			difficulties_menu.add_item(difficulty.capitalize() if difficulty != "" else "Normal");
+			
+		difficulties_menu.id_pressed.connect(func(id): open_song(i, songs[i][id]));
+		songs_menu.add_submenu_item(i.capitalize(), difficulties_menu.name);
+		
+	fileTab.get_popup().add_submenu_item("Open Song", songs_menu.name, 0)
+	
 	fileTab.get_popup().add_item("save file", 1);
 	fileTab.get_popup().add_item("save events", 2);
 	
@@ -104,26 +117,48 @@ func _ready():
 	
 	helpTab.get_popup().add_check_item("play sound when player hits", 3);
 	helpTab.get_popup().add_check_item("play sound when opponents hits", 4);
+	helpTab.get_popup().add_separator();
+	
+	helpTab.get_popup().add_item("Undo                         Ctrl + Z", 5);
+	helpTab.get_popup().add_item("Redo                         Ctrl + Y", 6);
 	
 	chartTab.get_popup().add_item("metadata", 0);
 	chartTab.get_popup().add_item("section", 1);
 	chartTab.get_popup().add_item("notes", 2);
 	chartTab.get_popup().add_item("events", 3);
 	
-	#var chart_popup = chartTab.get_popup();
+	var chart_popup = chartTab.get_popup();
 	
-	#var snap_menu = PopupMenu.new();
-	#snap_menu.name = "SnapMenu";
+	var snap_menu = PopupMenu.new();
+	snap_menu.name = "SnapMenu";
+	snap_menu.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
+	snap_menu.add_theme_font_size_override("font_size", 16);
 	
-	#snap_menu.add_check_item("1/4", 0);
-	#snap_menu.add_check_item("1/8", 1);
-	#snap_menu.add_check_item("1/16", 2);
-	#snap_menu.add_check_item("1/32", 3);
+	var snap_options = [
+		"NONE",
+		"4th",
+		"8th",
+		"12th",
+		"16th",
+		"20th",
+		"24th",
+		"32nd",
+		"48th",
+		"64th",
+		"96th",
+		"192nd"
+	];
 	
-	#chart_popup.add_child(snap_menu);
-	#chart_popup.add_submenu_item("Snap", "SnapMenu", 4);
+	for i in range(snap_options.size()):
+		snap_menu.add_radio_check_item(snap_options[i], i);
+		
+	chart_popup.add_child(snap_menu);
+	chart_popup.add_submenu_item("Snap", "SnapMenu", 4);
 	
-	#snap_menu.id_pressed.connect(onSnapPress);
+	snap_menu.set_item_checked(current_snap_index, true);
+	mainScene.snap = snap_values[current_snap_index];
+	
+	snap_menu.id_pressed.connect(onSnapPress);
 	
 	previewTab.get_popup().add_check_item("opponent preview", 0);
 	previewTab.get_popup().add_check_item("player preview", 1);
@@ -133,27 +168,73 @@ func _ready():
 	chartTab.get_popup().id_pressed.connect(onChartPress);
 	previewTab.get_popup().id_pressed.connect(onPreviewPress);
 	
-var old_song_text = "";
-var old_diff_text = "";
-func _process(_delta: float) -> void:
-	var song_text = %song_name.text;
-	var diff_text = %song_difficulty.text;
-	
-	if old_song_text == song_text && old_diff_text == diff_text:
-		return;
-		
-	var display_diff = diff_text if diff_text != "" else "normal";
-	
-	fileTab.get_popup().set_item_text(0, "open file: %s/%s" % [song_text, display_diff]);
-	
-	old_song_text = song_text;
-	old_diff_text = diff_text;
-	
+var snap_values = [0, 4, 8, 12, 16, 20, 24, 32, 48, 64, 96, 192];
+
 func onSnapPress(id):
-	mainScene.snap = [1, 2, 4, 8][id];
+	current_snap_index = id;
+	mainScene.snap = snap_values[id];
 	
 	var snap_menu = chartTab.get_popup().get_node("SnapMenu");
 	
-	for i in range(4):
+	for i in range(snap_values.size()):
 		snap_menu.set_item_checked(i, i == id);
 		
+func get_song_charts():
+	var songs = {};
+	var dir = DirAccess.open("res://assets/songs/");
+	
+	if dir == null:
+		return songs;
+		
+	for song in dir.get_directories():
+		var chart_path = "res://assets/songs/%s/chart/"%[song];
+		var chart_dir = DirAccess.open(chart_path);
+		
+		if chart_dir == null:
+			continue;
+			
+		var difficulties = [];
+		
+		for file in chart_dir.get_files():
+			if !file.ends_with(".json"):
+				continue;
+				
+			if file.ends_with("-events.json"):
+				continue;
+				
+			var chart_name = file.trim_suffix(".json");
+			
+			if chart_name == song:
+				difficulties.append("");
+				
+			elif chart_name.begins_with(song + "-"):
+				difficulties.append(chart_name.trim_prefix(song + "-"));
+				
+		if !difficulties.is_empty():
+			songs[song] = difficulties;
+			
+	return songs;
+	
+func open_song(song, difficulty = ""):
+	var path = "res://assets/songs/%s/chart/%s"%[song, song];
+	
+	if difficulty != "" && difficulty.to_lower() != "normal":
+		path += "-" + difficulty.to_lower();
+		
+	path += ".json";
+	
+	if !FileAccess.file_exists(path):
+		return;
+		
+	Conductor.getSongTime = Conductor.section_start_time(0);
+	
+	mainScene.is_playing = false;
+	
+	mainScene.loadJson(song, difficulty);
+	mainScene.set_audio(song, difficulty);
+	
+	mainScene.changeSection(0);
+	
+	mainScene.update_hud_position();
+	mainScene.grid.queue_redraw();
+	

@@ -32,6 +32,12 @@ font_size = 505
 shadow_size = 100
 shadow_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_3ypwt"]
+font = ExtResource("2_ygq3c")
+font_size = 780
+shadow_size = 70
+shadow_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_ghwrx"]
 resource_local_to_scene = true
 font = ExtResource("2_ygq3c")
@@ -39,16 +45,12 @@ font_size = 372
 shadow_size = 105
 shadow_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_3ypwt"]
-font = ExtResource("2_ygq3c")
-font_size = 780
-shadow_size = 70
-shadow_color = Color(0, 0, 0, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_pxn5x"]
 font = ExtResource("2_ygq3c")
 font_size = 29
+shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.07, 0.03)
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_g4v7s"]
 
@@ -100,14 +102,15 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Strum_Layer" type="CanvasLayer" parent="strums" unique_id=2037664863]
 layer = 2
+offset = Vector2(620, 350)
+transform = Transform2D(1, 0, 0, 1, 620, 350)
 
 [node name="Player Notes" type="Node2D" parent="strums/Strum_Layer" unique_id=1701820447]
-position = Vector2(840, 95)
+position = Vector2(219, -255)
 script = ExtResource("5_hjbjt")
-note_data = null
 
 [node name="Opponent Notes" type="Node2D" parent="strums/Strum_Layer" unique_id=1741890682]
-position = Vector2(110, 95)
+position = Vector2(-510, -255)
 script = ExtResource("6_o40cs")
 
 [node name="Splashes" type="Node2D" parent="strums/Strum_Layer" unique_id=965221595]
@@ -118,12 +121,14 @@ anchors_preset = 0
 
 [node name="Hud_Layer" type="CanvasLayer" parent="hud" unique_id=1266649310]
 layer = 2
+offset = Vector2(620, 350)
+transform = Transform2D(1, 0, 0, 1, 620, 350)
 
 [node name="healthBar" type="TextureProgressBar" parent="hud/Hud_Layer" unique_id=1262312385]
-offset_left = 345.0
-offset_top = 637.0
-offset_right = 946.0
-offset_bottom = 656.0
+offset_left = -275.0
+offset_top = 290.0
+offset_right = 326.0
+offset_bottom = 309.0
 step = 0.01
 value = 50.0
 fill_mode = 1
@@ -131,10 +136,10 @@ texture_under = SubResource("CompressedTexture2D_4fsh2")
 texture_progress = SubResource("CompressedTexture2D_4fsh2")
 
 [node name="timeBar" type="TextureProgressBar" parent="hud/Hud_Layer" unique_id=1821427129]
-offset_left = 462.00003
-offset_top = 17.0
-offset_right = 862.0
-offset_bottom = 36.0
+offset_left = -160.0
+offset_top = -335.0
+offset_right = 240.0
+offset_bottom = -316.0
 scale = Vector2(0.84, 0.84)
 max_value = 0.0
 step = 0.01
@@ -142,55 +147,55 @@ texture_under = SubResource("CompressedTexture2D_pxn5x")
 texture_progress = SubResource("CompressedTexture2D_pxn5x")
 tint_under = Color(0.0885599, 0.08855992, 0.08855987, 1)
 
-[node name="icons" type="Node2D" parent="hud/Hud_Layer" unique_id=1671112722]
-
 [node name="timeLabel" type="Label" parent="hud/Hud_Layer" unique_id=1238761713]
 texture_filter = 1
-offset_left = 430.99997
-offset_top = 12.0
-offset_right = 8553.749
-offset_bottom = 456.0
+offset_left = -180.0
+offset_top = -340.0
+offset_right = 7942.749
+offset_bottom = 104.0
 scale = Vector2(0.0489982, 0.0487552)
 text = "0:00/0:00"
 label_settings = SubResource("LabelSettings_08ga8")
 horizontal_alignment = 1
 
-[node name="scoreLabel" type="Label" parent="hud/Hud_Layer" unique_id=1862258188]
-texture_filter = 1
-offset_left = 327.0
-offset_top = 663.0
-offset_right = 14715.0
-offset_bottom = 1009.0
-scale = Vector2(0.045, 0.045)
-text = "Score: 100000    Misses: 000    Rating: ??? (100.00)     Rank: SFC"
-label_settings = SubResource("LabelSettings_ghwrx")
-horizontal_alignment = 1
-
 [node name="botplayLabel" type="Label" parent="hud/Hud_Layer" unique_id=1540411430]
 modulate = Color(1, 1, 1, 0)
 texture_filter = 1
-offset_left = 504.0
-offset_top = 171.0
-offset_right = 5531.0
-offset_bottom = 857.0
+offset_left = -115.99994
+offset_top = -178.99997
+offset_right = 4911.0
+offset_bottom = 507.00003
 scale = Vector2(0.05, 0.05)
 text = "-[BOTPLAY]-"
 label_settings = SubResource("LabelSettings_3ypwt")
 horizontal_alignment = 1
 
+[node name="icons" type="Node2D" parent="hud/Hud_Layer" unique_id=1671112722]
+
 [node name="LyricGrp" type="Node2D" parent="hud/Hud_Layer" unique_id=431414764]
-position = Vector2(440, 466)
+position = Vector2(0, 120)
+
+[node name="scoreLabel" type="Label" parent="hud/Hud_Layer" unique_id=1862258188]
+texture_filter = 1
+offset_left = -295.0
+offset_top = 315.0
+offset_right = 14093.0
+offset_bottom = 661.0
+scale = Vector2(0.045, 0.045)
+text = "Score: 100000    Misses: 000    Rating: ??? (100.00)     Rank: SFC"
+label_settings = SubResource("LabelSettings_ghwrx")
+horizontal_alignment = 1
 
 [node name="countdown" type="Sprite2D" parent="hud/Hud_Layer" unique_id=57895017]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(644, 332)
+position = Vector2(24, -18)
 
 [node name="ratingLabel" type="Label" parent="hud/Hud_Layer" unique_id=124688561]
 texture_filter = 1
-offset_left = 8.0
-offset_top = 279.0
-offset_right = 195.0
-offset_bottom = 421.0
+offset_left = -611.99994
+offset_top = -70.99997
+offset_right = -424.99994
+offset_bottom = 71.00003
 scale = Vector2(0.69, 0.741)
 text = "Total Hits:
 Sicks:

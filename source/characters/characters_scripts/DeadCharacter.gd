@@ -40,8 +40,7 @@ func init_json(char_json_path):
 func _ready():
 	is_animated_sprite = character is AnimatedSprite2D;
 	
-	curCharacter = json_path.get_file();
-	curCharacter = curCharacter.replace(".json", "");
+	curCharacter = json_path.get_file().get_basename();
 	
 	init_json(json_path);
 	

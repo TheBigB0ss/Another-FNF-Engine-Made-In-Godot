@@ -61,11 +61,8 @@ func set_song(song, diff):
 	return str(song, diff);
 	
 func unlockweek(week, last_week, week_name, week_locked): 
-	if last_week != week_name && week_locked: 
-		return week_status[week] == true; 
-	else:
-		return true;
-		
+	return week_status[week] == true if last_week != week_name && week_locked else true
+	
 func update_version():
 	var version = 1;
 	

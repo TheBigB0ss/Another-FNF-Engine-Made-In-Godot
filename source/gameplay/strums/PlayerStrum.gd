@@ -8,8 +8,8 @@ var can_miss = false;
 @export var note_data: Dictionary = {
 	"Texture Folder": "default",
 	"Note Texture": "notes",
-	"Strum Texture": "note-strumline",
-	"Note Line Texture": "NOTE_hold_assets"
+	"Strum Texture": "strums",
+	"Note Line Texture": "notes"
 };
 var strumNode = null;
 var noteNode = null;
@@ -48,7 +48,7 @@ func _ready() -> void:
 		strumNode.add_child(strumNote);
 		strumArray.append(strumNote);
 		
-		strumNote.strumNote.play(str("static", notes[i].substr(0, 1).to_upper(), notes[i].substr(1, len(notes[i]))));
+		strumNote.strumNote.play(str(notes[i], "Static"));
 		
 	if !skipIntro:
 		notesAppears();

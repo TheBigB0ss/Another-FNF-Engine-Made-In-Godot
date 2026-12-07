@@ -20,7 +20,7 @@ func beat_hit(beat):
 		
 func lightning(playSound = true, beat = 0):
 	if playSound:
-		Sound.add_new_sound("thunder_%s"%[randi_range(1, 2)]);
+		Sound.playAudio("thunder_%s"%[randi_range(1, 2)]);
 		
 	lightningBgAnim.play("halloweem bg lightning strike");
 	

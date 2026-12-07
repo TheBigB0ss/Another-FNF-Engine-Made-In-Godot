@@ -225,3 +225,9 @@ func clear_section(section):
 	playerNotes = playerNotes.filter(func(n): return Conductor.get_section(n[0]) != section);
 	opponentNotes = opponentNotes.filter(func(n): return Conductor.get_section(n[0]) != section);
 	
+func get_history():
+	return {
+		"player": playerNotes.duplicate(true),
+		"opponent": opponentNotes.duplicate(true),
+		"events": songEvents.duplicate(true)
+	};

@@ -19,7 +19,7 @@ func set_achievement(achievement, final_shit):
 func show_achievement(achievement):
 	set_timer(4);
 	
-	Sound.add_new_sound("confirmMenu");
+	Sound.playAudio("confirmMenu");
 	create_box(achievement);
 	
 	$Control.position.y = 140;

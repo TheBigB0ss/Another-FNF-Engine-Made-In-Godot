@@ -2,86 +2,114 @@
 	"AnimatedIcon": false,
 	"FlipX": false,
 	"FlipY": false,
-	"HealthBarColor": "#ed72e9",
+	"HealthBarColor": "#af66ceff",
 	"HealthIcon": "parents",
-	"LoopAnim": false,
 	"Poses": [
 		{
 			"Anim": "idle dance",
+			"Anim Time": 5,
 			"Name": "Parent Christmas Idle",
 			"Offset": [
 				-114.0,
 				-87.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singLeft",
+			"Anim Time": 5,
 			"Name": "Parent Left Note Dad",
 			"Offset": [
 				-130.0,
 				-98.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singDown",
+			"Anim Time": 5,
 			"Name": "Parent Down Note Dad",
 			"Offset": [
 				-102.0,
 				-76.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singUp",
+			"Anim Time": 5,
 			"Name": "Parent Up Note Dad",
 			"Offset": [
 				-105.0,
 				-98.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singRight",
+			"Anim Time": 5,
 			"Name": "Parent Right Note Dad",
 			"Offset": [
 				-76.0,
 				-80.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singLeft-alt",
+			"Anim Time": 5,
 			"Name": "Parent Left Note Mom",
 			"Offset": [
 				-131.0,
 				-99.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singDown-alt",
+			"Anim Time": 5,
 			"Name": "Parent Down Note Mom",
 			"Offset": [
 				-103.0,
 				-76.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singUp-alt",
+			"Anim Time": 5,
 			"Name": "Parent Up Note Mom",
 			"Offset": [
 				-104.0,
 				-102.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singRight-alt",
+			"Anim Time": 5,
 			"Name": "Parent Right Note Mom",
 			"Offset": [
 				-76.0,
 				-80.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		}
 	],
+	"anim type": 3,
+	"camera follow pos": false,
 	"cameraPos": [
-		-10.0,
-		-180.0
+		220.0,
+		-210.0
 	],
 	"isPlayer": false,
 	"scale": [

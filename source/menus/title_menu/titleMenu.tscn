@@ -51,16 +51,15 @@ anims_data = {
 animation = 1
 metadata/_custom_type_script = "uid://dk0iqkss82o73"
 
-[node name="enterText" type="Node2D" parent="tiltle stuff" unique_id=1851926535]
+[node name="enterText" type="Node2D" parent="tiltle stuff" unique_id=1101357693]
 visible = false
-position = Vector2(861, 668)
+position = Vector2(881, 653)
 script = ExtResource("6_xpfjh")
 path = "res://assets/images/title menu/title-screen-text"
-frame = 40
-loop = true
-limit = 44.0
+frame = 11
+limit = 44
 anim_looped = {
-"": true,
+"": false,
 "Confirm": true,
 "Idle": true
 }
@@ -79,14 +78,14 @@ visible_symbols = {
 animation = 1
 metadata/_custom_type_script = "uid://b34ctedtr57xe"
 
-[node name="touchText" type="Node2D" parent="tiltle stuff" unique_id=2100650579]
+[node name="touchText" type="Node2D" parent="tiltle stuff" unique_id=927427232]
 visible = false
-position = Vector2(806, 668)
+position = Vector2(808, 652)
 script = ExtResource("6_xpfjh")
 path = "res://assets/images/title menu/title-screen-text-mobile"
-frame = 15
+frame = 20
 loop = true
-limit = 44.0
+limit = 44
 anim_looped = {
 "": false,
 "Confirm": true,

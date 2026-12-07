@@ -163,6 +163,8 @@ func delete_selected_events():
 var current_stage = null;
 
 func reload_scene(song_name):
+	reset_characters();
+	
 	Conductor.reset();
 	
 	isPlaying = false;
@@ -373,8 +375,8 @@ func _process(delta: float) -> void:
 	
 	chart_info.text = "  Section: %s      Step: %s      Beat: %s                                                                                                                                                   %d:%02d / %d:%02d        BPM: %s" % [
 		Conductor.curSection,
-		Conductor.curBeat,
 		Conductor.curStep,
+		Conductor.curBeat,
 		int(current) / 60,
 		int(current) % 60,
 		int(VocalManager.songLength) / 60,
@@ -509,7 +511,7 @@ var start_pos = Vector2.ZERO;
 var cur_cam_event_index = -1;
 var cur_zoom_event_index = -1;
 func update_cam_event():
-	var id = -1
+	var id = -1;
 	
 	for index in camera_events.size():
 		var event = camera_events[index];
@@ -754,23 +756,6 @@ func is_on_event(event):
 	return duration > 0.0 && Conductor.getSongTime >= strumTime && Conductor.getSongTime < strumTime + duration;
 	
 func _on_load_song_pressed() -> void:
-	for child in stageGrp.get_children():
-		stageGrp.remove_child(child);
-		child.queue_free();
-		
-	for character in [dad, bf, gf]:
-		if is_instance_valid(character):
-			var parent = character.get_parent();
-			
-			if parent:
-				parent.remove_child(character);
-				
-			character.queue_free();
-			
-	dad = Character.new();
-	bf = Character.new();
-	gf = Character.new();
-	
 	reload_scene(%song_name.text);
 	
 func _on_save_json_pressed() -> void:
@@ -888,4 +873,22 @@ func mouse_inside(spr, offset = 1):
 		mouse.y > spr.global_position.y - size.y / offset && 
 		mouse.y < spr.global_position.y + size.y / offset
 	);
+	
+func reset_characters():
+	for child in stageGrp.get_children():
+		stageGrp.remove_child(child);
+		child.queue_free();
+		
+	for character in [dad, bf, gf]:
+		if is_instance_valid(character):
+			var parent = character.get_parent();
+			
+			if parent:
+				parent.remove_child(character);
+				
+			character.queue_free();
+			
+	dad = Character.new();
+	bf = Character.new();
+	gf = Character.new();
 	

@@ -1,6 +1,10 @@
 @tool
 class_name AtlasSprite extends Node2D
 
+var atlas_texture:Texture2D;
+
+var canvas_root:RID;
+
 var spriteStuff = {};
 
 @export_group("shader")
@@ -36,8 +40,16 @@ var spriteStuff = {};
 @export var start_frame = 0;
 
 @export_group("transform")
-@export var flip_h = false;
-@export var flip_v = false;
+@export var flip_h = false:
+	set(value):
+		flip_h = value;
+		update_flip();
+		
+@export var flip_v = false:
+	set(value):
+		flip_v = value;
+		update_flip();
+		
 @export var centered = true:
 	set(value):
 		centered = value;
@@ -58,6 +70,11 @@ var animationData = {};
 var spriteData = {};
 var symbol_data = {};
 var symbols_elements = {};
+var symbols_info = {};
+
+var animation_layers = [];
+
+var symbol_total_frames_cache = {};
 
 var current_animation = "";
 
@@ -84,8 +101,7 @@ var animation = 0:
 		update_symbol_visibility();
 		
 var animationList = [];
-
-var symbols_root:Node2D;
+var animationCache = {};
 
 var symbol_centered = false;
 var symbol_position = Vector2.ZERO;
@@ -93,6 +109,14 @@ var symbol_position = Vector2.ZERO;
 signal animation_finished;
 signal animation_change(anim);
 
+func _ready() -> void:
+	canvas_root = RenderingServer.canvas_item_create();
+	RenderingServer.canvas_item_set_parent(canvas_root, get_canvas_item());
+	
+func update_flip():
+	scale.x = abs(scale.x) * (-1.0 if flip_h else 1.0);
+	scale.y = abs(scale.y) * (-1.0 if flip_v else 1.0);
+	
 func reload():
 	symbol_centered = false;
 	symbol_position = Vector2.ZERO;
@@ -101,12 +125,16 @@ func reload():
 	total_frames = 0;
 	spriteZIndex = 0;
 	
-	symbols_elements.clear();
+	clear_canvas();
+	
 	symbol_data.clear();
 	animationData.clear();
 	spriteData.clear();
 	atlas.clear();
 	visible_symbols.clear();
+	
+	symbol_total_frames_cache.clear();
+	animationCache.clear();
 	
 	animationList.clear();
 	animationList.append("NONE");
@@ -115,16 +143,16 @@ func reload():
 		i.queue_free();
 		self.remove_child(i);
 		
-	symbols_root = Node2D.new();
-	symbols_root.name = "Symbols";
-	add_child(symbols_root);
+	atlas_texture = load(spriteStuff["sprite"])
 	
 	animationData = getJsonData(spriteStuff["animation"]);
 	spriteData = getJsonData(spriteStuff["spriteMap"]);
 	
 	for i in spriteData["ATLAS"]["SPRITES"]:
 		var frameData = i["SPRITE"];
-		atlas[i["SPRITE"]["name"]] = {
+		var sprite_name = str(frameData["name"]);
+		
+		atlas[sprite_name] = {
 			"sprite_rect": Rect2(
 				frameData["x"],
 				frameData["y"],
@@ -145,22 +173,51 @@ func reload():
 			if !anim_looped.has(animName):
 				anim_looped[animName] = loop;
 				
-	for i in animationData["SD"]["S"]:
-		var symbol_name = str(i["SN"]);
+	animation_layers = animationData["AN"]["TL"]["L"].duplicate();
+	animation_layers.reverse();
+	
+	for i in animationData.get("SD", {}).get("S", []):
+		var symbol_name = str(i.get("SN", ""));
+		
+		if symbol_name.is_empty():
+			continue;
+			
 		symbol_data[symbol_name] = i;
 		
 		if !visible_symbols.has(symbol_name):
 			visible_symbols[symbol_name] = true;
 			
+	for symbol_name in symbol_data:
+		var symbol = symbol_data[symbol_name];
+		var total = 0;
+		
+		for layer in symbol.get("TL", {}).get("L", []):
+			for fr in layer.get("FR", []):
+				total = maxi(total, int(fr["I"]) + int(fr["DU"]));
+				
+		symbol_total_frames_cache[symbol_name] = total;
+		
+	for layer in animationData["AN"]["TL"]["L"]:
+		for fr in layer.get("FR", []):
+			var anim_name = fr.get("N", "");
+			
+			if anim_name.is_empty():
+				continue;
+				
+			animationCache[anim_name] = {
+				"start": int(fr["I"]),
+				"end": int(fr["I"]) + int(fr["DU"]) - 1
+			};
+			
 	notify_property_list_changed();
 	
-func draw_symbol(element, layer, index, elementTransform, key = " ", current_frame = frame, starter_frame = start_frame):
-	var elementData = element.get("SI", element.get("ASI"));
-	
+func draw_symbol(element, layer, index, elementTransform, key = " ", current_frame = frame, starter_frame = start_frame, inherited_color = Color.WHITE):
+	var elementData = element.get("SI", element.get("ASI", {}));
+	if elementData.is_empty():
+		return;
+		
 	var blendId = int(elementData.get("B", 10));
-	var symbolColor = elementData.get("C", null);
-	var symbolID = symbol_data[elementData["SN"]];
-	var keyID = str(key, "/", symbolID["SN"], "/", layer, "/", index);
+	var symbolColor = inherited_color * set_symbol_color(elementData.get("C", null));
 	
 	var trans = Transform2D.IDENTITY;
 	if elementData.has("M3D"):
@@ -181,13 +238,28 @@ func draw_symbol(element, layer, index, elementTransform, key = " ", current_fra
 		
 	var finalTrans = elementTransform*trans;
 	
-	var symbol_frame = int(elementData.get("FF", 0));
-	var symbol_total_frames = 0;
+	if element.has("ASI"):
+		var keyID = str(key, "/", layer, "/", index);
+		create_sprite(elementData, keyID, index, elementTransform, blendId, symbolColor, str(animationData.get("AN", {}).get("SN", "")));
+		
+		return;
+		
+	var symbol_name = str(elementData.get("SN", ""));
 	
-	for l in symbolID["TL"].get("L", []):
-		for fr in l.get("FR", []):
-			symbol_total_frames = max(symbol_total_frames, int(fr["I"]) + int(fr["DU"]));
-			
+	if symbol_name.is_empty():
+		return
+		
+	var symbolID = symbol_data.get(symbol_name, {});
+	var symbolTimeline = symbolID.get("TL", {});
+	
+	if symbolTimeline.is_empty():
+		return;
+		
+	var keyID = str(key, "/", symbol_name, "/", layer, "/", index);
+	
+	var symbol_frame = int(elementData.get("FF", 0));
+	var symbol_total_frames = symbol_total_frames_cache.get(symbol_name, 0);
+	
 	var ff = int(elementData.get("FF", 0));
 	var loop_mode = elementData.get("LP", "SF");
 	match loop_mode:
@@ -201,7 +273,7 @@ func draw_symbol(element, layer, index, elementTransform, key = " ", current_fra
 		_:
 			symbol_frame = ff;
 			
-	var symbolLayers = symbolID["TL"].get("L", []).duplicate();
+	var symbolLayers = symbolTimeline.get("L", []).duplicate();
 	symbolLayers.reverse();
 	
 	for i in symbolLayers:
@@ -218,7 +290,7 @@ func draw_symbol(element, layer, index, elementTransform, key = " ", current_fra
 						create_sprite(data, keyID, newId, finalTrans, blendId, symbolColor, str(symbolID["SN"]));
 						
 					elif data.has("SN"):
-						draw_symbol(e, layer, newId, finalTrans, keyID, symbol_frame, ff);
+						draw_symbol(e, layer, newId, finalTrans, keyID, symbol_frame, ff, symbolColor);
 						
 					newId += 1;
 					
@@ -229,28 +301,23 @@ func create_sprite(data, keyID, index, spriteTransform, blendID = 0, color = nul
 	var rect = atlas[imgId]["sprite_rect"];
 	var rotated = atlas[imgId]["sprite_rotated"];
 	
+	var rid: RID
 	if !symbols_elements.has(id):
-		var symbolSprite = Sprite2D.new();
-		symbolSprite.centered = false;
-		symbolSprite.name = id;
-		symbols_root.add_child(symbolSprite);
-		symbols_elements[id] = symbolSprite;
+		rid = RenderingServer.canvas_item_create();
+		RenderingServer.canvas_item_set_parent(rid, canvas_root);
+		RenderingServer.canvas_item_add_texture_rect_region(rid, Rect2(Vector2.ZERO, rect.size), atlas_texture.get_rid(), rect);
 		
-	var spr = symbols_elements[id];
-	spr.set_meta("symbol_name", symbol_name);
-	spr.visible = bool(visible_symbols.get(symbol_name, true));
+		symbols_elements[id] = rid;
+	else:
+		rid = symbols_elements[id];
+		
+	RenderingServer.canvas_item_set_visible(rid, visible_symbols.get(symbol_name, true));
 	
-	spr.z_as_relative = true;
-	spr.z_index = 0;
+	var symbol_material = atlas_shader if atlas_shader != null else apply_blend(blendID);
+	var symbol_color = set_symbol_color(color);
 	
-	spr.material = atlas_shader if atlas_shader != null else apply_blend(blendID);
-	spr.modulate = set_symbol_color(color);
-	
-	var textureFrame = AtlasTexture.new();
-	textureFrame.atlas = load(spriteStuff["sprite"]);
-	textureFrame.region = rect;
-	
-	spr.texture = textureFrame;
+	RenderingServer.canvas_item_set_material(rid, symbol_material.get_rid() if symbol_material != null else RID())
+	RenderingServer.canvas_item_set_modulate(rid, symbol_color)
 	
 	var trans = Transform2D.IDENTITY;
 	if data.has("M3D"):
@@ -275,60 +342,65 @@ func create_sprite(data, keyID, index, spriteTransform, blendID = 0, color = nul
 		var rotatedTransform = Transform2D(deg_to_rad(-90.0),Vector2(0, rect.size.x));
 		finalTrans = finalTrans * rotatedTransform;
 		
-	spr.transform = finalTrans;
+	RenderingServer.canvas_item_set_transform(rid, finalTrans);
+	RenderingServer.canvas_item_set_draw_index(rid, spriteZIndex);
 	
-	symbols_root.move_child(spr, spriteZIndex);
 	spriteZIndex += 1;
+	
+	symbols_info[id] = {
+		"rect": Rect2(Vector2.ZERO, rect.size),
+		"transform": finalTrans,
+		"symbol_name": symbol_name
+	};
 	
 func _process(delta: float) -> void:
 	atlas_process(delta);
 	
 var timer = 0.0;
 func atlas_process(delta: float) -> void:
-	scale.x = abs(scale.x) * (-1 if flip_h else 1);
-	scale.y = abs(scale.y) * (-1 if flip_v else 1);
-	
 	if animationData.is_empty():
 		return;
 		
 	if playing:
-		timer += delta * animationData["MD"]["FRT"] * (speed if speed != null else 1.0);
+		timer += delta * animationData["MD"]["FRT"] * speed;
 		
-		var loopLimit = limit if limit > 0 else total_frames;
-		if timer > loopLimit:
+		var max_frame = limit if limit > 0 else total_frames;
+		
+		if timer >= max_frame:
 			animation_finished.emit();
-			timer = start_frame if get_animation_loop(current_animation) else loopLimit;
+			timer = start_frame if get_animation_loop(current_animation) else max_frame - 1;
 			
 		frame = int(timer);
 		
-	frame = (wrapi(frame, 0, total_frames - 1) if get_animation_loop(current_animation) else clamp(frame, 0, total_frames - 1) if (limit == null or limit == 0) else wrapi(frame, 0, limit) if get_animation_loop(current_animation) else clamp(frame, 0, limit));
+	var looping = get_animation_loop(current_animation);
+	var max_frame = limit if limit > 0 else total_frames;
+	
+	if max_frame <= 0:
+		return;
+		
+	frame = wrapi(frame, 0, max_frame) if looping else clampi(frame, 0, max_frame - 1);
 	
 	spriteZIndex = 0;
 	
-	for i in symbols_elements.keys():
-		symbols_elements[i].visible = false;
-		#symbols_elements[i].queue_free();
+	for id in symbols_elements:
+		RenderingServer.canvas_item_set_visible(symbols_elements[id], false);
 		
-	#symbols_elements.clear();
+	symbols_info.clear();
 	
-	var layers = animationData["AN"]["TL"]["L"].duplicate();
-	layers.reverse();
-	
-	for i in range(layers.size()):
-		var layer = layers[i];
+	for i in range(animation_layers.size()):
+		var layer = animation_layers[i];
 		
 		for fr in layer.get("FR", []):
 			if frame >= fr["I"] && frame < fr["I"] + fr["DU"]:
-				var id = 0;
-				for e in fr.get("E", []):
-					draw_symbol(e, i, id, Transform2D.IDENTITY, " ", frame, fr["I"]);
-					id += 1;
+				for id in fr.get("E", []).size():
+					draw_symbol(fr["E"][id], i, id, Transform2D.IDENTITY, " ", frame, fr["I"]);
 					
 	update_symbol_visibility();
 	
 	if centered:
 		center_symbols();
-	else:
+		
+	elif symbol_position != Vector2.ZERO:
 		symbol_position = Vector2.ZERO;
 		set_symbols_position();
 		
@@ -345,7 +417,7 @@ func play(anim):
 		start_frame = 0;
 		timer = 0;
 		frame = 0;
-		limit = 0
+		limit = 0;
 		
 		symbol_centered = false;
 		symbol_position = Vector2.ZERO;
@@ -354,43 +426,31 @@ func play(anim):
 		
 		return;
 		
+	var anim_data = animationCache.get(anim);
+	
+	if anim_data == null:
+		return;
+		
 	animation_change.emit(anim);
 	
 	current_animation = anim;
-	
 	loop = get_animation_loop(anim);
 	
 	symbol_centered = false;
 	playing = true;
 	
-	for j in animationData["AN"]["TL"]["L"]:
-		for k in j["FR"]:
-			if k.get("N", "") == anim:
-				start_frame = int(k["I"]);
-				timer = float(k["I"]);
-				frame = k["I"];
-				limit = (k["I"] + k["DU"])-1;
-				
+	start_frame = anim_data["start"];
+	timer = float(start_frame);
+	frame = start_frame;
+	limit = anim_data["end"];
+	
 func set_symbols_position():
-	if is_instance_valid(symbols_root):
-		symbols_root.position = symbol_position + symbol_offset;
+	if canvas_root.is_valid():
+		RenderingServer.canvas_item_set_transform(canvas_root, Transform2D(0.0, symbol_position + symbol_offset));
 		
 func set_symbol_offset(value):
 	symbol_offset = value;
 	set_symbols_position();
-	
-func _get_property_list():
-	var properties: Array[Dictionary] = [];
-	
-	properties.append({
-		"name": "animation",
-		"type": TYPE_INT,
-		"hint": PROPERTY_HINT_ENUM,
-		"hint_string": ",".join(animationList),
-		"usage": PROPERTY_USAGE_DEFAULT
-	});
-	
-	return properties;
 	
 func set_animation_loop(anim_name, value):
 	anim_looped[anim_name] = value;
@@ -402,14 +462,11 @@ func get_rect():
 	var rect = Rect2();
 	var found = false;
 	
-	for i in symbols_elements.values():
-		if !i.visible or i.texture == null:
+	for i in symbols_info:
+		if !visible_symbols.get(symbols_info[i]["symbol_name"], true):
 			continue;
 			
-		var local_rect = Rect2(
-			i.position,
-			i.texture.get_size() * abs(i.scale)
-		);
+		var local_rect = symbols_info[i]["rect"];
 		if !found:
 			rect = local_rect;
 			found = true;
@@ -418,6 +475,33 @@ func get_rect():
 			
 	return rect if found else Rect2();
 	
+func get_local_rect():
+	var rect = Rect2();
+	var found = false;
+	
+	for i in symbols_info:
+		if !visible_symbols.get(symbols_info[i]["symbol_name"], true):
+			continue;
+			
+		var local_rect = symbols_info[i]["rect"];
+		var points = [
+			local_rect.position,
+			Vector2(local_rect.end.x, local_rect.position.y),
+			Vector2(local_rect.position.x, local_rect.end.y),
+			local_rect.end
+		];
+		
+		for j in points:
+			j = symbols_info[i]["transform"] * j + (symbol_position + symbol_offset);
+			
+			if !found:
+				rect = Rect2(j, Vector2.ZERO);
+				found = true;
+			else:
+				rect = rect.expand(j);
+				
+	return rect;
+	
 func center_symbols():
 	if symbol_centered:
 		return;
@@ -425,16 +509,16 @@ func center_symbols():
 	var rect = Rect2();
 	var found = false;
 	
-	for i in symbols_elements.values():
-		if !i.visible or i.texture == null:
+	for i in symbols_info:
+		if !visible_symbols.get(symbols_info[i]["symbol_name"], true):
 			continue;
 			
-		var local_rect = i.get_rect();
+		var local_rect = symbols_info[i]["rect"];
 		var points = [
-			i.transform * local_rect.position,
-			i.transform * Vector2(local_rect.end.x, local_rect.position.y),
-			i.transform * Vector2(local_rect.position.x, local_rect.end.y),
-			i.transform * local_rect.end
+			symbols_info[i]["transform"] * local_rect.position,
+			symbols_info[i]["transform"] * Vector2(local_rect.end.x, local_rect.position.y),
+			symbols_info[i]["transform"] * Vector2(local_rect.position.x, local_rect.end.y),
+			symbols_info[i]["transform"] * local_rect.end
 		];
 		
 		for j in points:
@@ -445,6 +529,7 @@ func center_symbols():
 				rect = rect.expand(j);
 				
 	symbol_position = -rect.get_center() if found else Vector2.ZERO;
+	
 	set_symbols_position();
 	
 	symbol_centered = true;
@@ -466,10 +551,18 @@ func apply_blend(blend_id):
 	return symbolMaterial;
 	
 func set_symbol_color(color):
-	if color is Dictionary:
-		return Color.WHITE;
+	if color is Color:
+		return color;
 		
-	if color != null:
+	if color is Dictionary:
+		return Color(
+			float(color.get("RM", 1.0)),
+			float(color.get("GM", 1.0)),
+			float(color.get("BM", 1.0)),
+			float(color.get("AM", 1.0))
+		);
+		
+	if color is Array:
 		return Color(
 			float(color[0]),
 			float(color[1]),
@@ -480,25 +573,52 @@ func set_symbol_color(color):
 	return Color.WHITE;
 	
 func get_symbol_info(symbol_name, only_visible = false):
-	for i in symbols_elements.values():
-		if !is_instance_valid(i):
+	for i in symbols_info:
+		if symbols_info[i]["symbol_name"] != symbol_name:
+			continue
+			
+		if only_visible:
 			continue;
 			
-		if only_visible && !i.visible:
-			continue;
-			
-		if i.name == symbol_name:
-			return i;
-			
+		return {
+			"rid": symbols_elements[i],
+			"rect": symbols_info[i]["rect"],
+			"transform": symbols_info[i]["transform"],
+			"visible": visible_symbols.get(symbols_info[i]["symbol_name"])
+		};
+		
 	return null;
 	
+func set_symbol_visible(symbol_name, value):
+	visible_symbols[symbol_name] = value;
+	update_symbol_visibility();
+	
 func update_symbol_visibility():
-	for i in symbols_elements.keys():
-		var spr = symbols_elements[i];
-		if !is_instance_valid(spr):
-			continue;
+	for id in symbols_info:
+		RenderingServer.canvas_item_set_visible(symbols_elements[id], visible_symbols.get(symbols_info[id]["symbol_name"], true));
+		
+func clear_canvas():
+	for rid in symbols_elements.values():
+		if rid.is_valid():
+			RenderingServer.free_rid(rid);
 			
-		var symbol_name = str(spr.get_meta("symbol_name", ""));
-		if !visible_symbols.get(symbol_name, true):
-			spr.visible = false;
-			
+	symbols_elements.clear();
+	symbols_info.clear();
+	
+func _exit_tree():
+	clear_canvas();
+	if canvas_root.is_valid():
+		RenderingServer.free_rid(canvas_root);
+		
+func _get_property_list():
+	var properties: Array[Dictionary] = [];
+	
+	properties.append({
+		"name": "animation",
+		"type": TYPE_INT,
+		"hint": PROPERTY_HINT_ENUM,
+		"hint_string": ",".join(animationList),
+		"usage": PROPERTY_USAGE_DEFAULT
+	});
+	
+	return properties;

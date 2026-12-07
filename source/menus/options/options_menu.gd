@@ -7,8 +7,6 @@ extends Node2D
 @onready var option_suffix_stuff = $'settings/option_suffix';
 @onready var reset_menu = $reset_menu/reset_data_scene;
 
-var coolKeyText = Alphabet;
-
 var offSetShit = 0;
 var coolOffset = 140;
 
@@ -79,11 +77,6 @@ func _ready() -> void:
 	options_stuff.position.y = float(480-coolOffset*cur_option);
 	settings.position.y = float(480-coolOffset*new_cur_option);
 	
-	coolKeyText = Alphabet.new();
-	coolKeyText.scale = Vector2(0.75, 0.75);
-	coolKeyText.position = Vector2(30, 290);
-	$keys.add_child(coolKeyText);
-	
 	change_option(Global.current_selected["options"]);
 	
 var cur_array_option = 0;
@@ -109,11 +102,13 @@ func _input(ev):
 		if ev.keycode in [GlobalOptions.get_key("escape")] && !ev.echo:
 			if !is_on_key_mode:
 				new_cur_option = 0;
-				$settings/ColorRect.hide();
+				
 				is_on_settings_mode = false;
 				is_on_key_mode = false;
+				
 				settings_stuff.hide();
 				options_stuff.show();
+				
 				$reset.show();
 				
 				for i in settings.get_children():
@@ -124,10 +119,7 @@ func _input(ev):
 				
 			else:
 				is_on_key_mode = false;
-				$keys.hide();
-				for i in [$settings/ColorRect, $settings/Label]:
-					i.show();
-					
+				
 		if ev.keycode in [GlobalOptions.get_key("ui_down")] && !ev.echo && !is_on_key_mode:
 			change_new_option(1);
 			
@@ -172,6 +164,8 @@ func _input(ev):
 					GlobalOptions.change_bool_opt(opt_name, category);
 					curSetting.update_bool_spr(curSetting.check_sprite, GlobalOptions.get_value(opt_name, category));
 					
+					update_description();
+					
 			TYPE_ARRAY:
 				if is_on_key_mode:
 					return;
@@ -184,15 +178,11 @@ func _input(ev):
 			TYPE_STRING:
 				if (ev.keycode in [GlobalOptions.get_key("enter")] || ev.keycode in [KEY_KP_ENTER]) && !ev.echo && !is_on_key_mode:
 					if curSetting.opt_name.ends_with("Key:"):
-						var coolID = GlobalOptions.keys_list[new_cur_option];
-						
-						$keys.show();
-						coolKeyText._creat_word("%s %s"%[curSetting.opt_name, GlobalOptions.keys[coolID][1]]);
 						is_on_key_mode = true;
 						ignore_key = true;
-						for i in [$settings/ColorRect, $settings/Label]:
-							i.hide();
-							
+						
+						update_description();
+						
 				if !is_on_key_mode:
 					return;
 					
@@ -202,23 +192,19 @@ func _input(ev):
 						return;
 						
 					var coolID = GlobalOptions.keys_list[new_cur_option];
-					var new_code = OS.get_keycode_string(ev.keycode).to_lower();
+					
 					if GlobalOptions.check_key_bind(ev.keycode, GlobalOptions.keys[coolID][2]):
 						Sound.playAudio("cancelMenu");
 						return;
 						
-					if InputMap.has_action("ui_%s"%[new_code]):
-						InputMap.erase_action("ui_%s"%[new_code]);
-						
-					InputMap.add_action("ui_%s"%[new_code]);
-					InputMap.action_add_event("ui_%s"%[new_code], ev);
+					Sound.playAudio("confirmMenu");
 					
-					GlobalOptions.keys[coolID][0] = ev.keycode;
-					GlobalOptions.keys[coolID][1] = new_code;
+					GlobalOptions.rebind_keys(coolID, ev.keycode);
 					
 					curSetting.update_text(GlobalOptions.keys[coolID][1]);
-					coolKeyText._creat_word("%s %s"%[curSetting.opt_name, GlobalOptions.keys[coolID][1]]);
-					GlobalOptions.rebind_keys(coolID, GlobalOptions.keys[coolID][1], GlobalOptions.keys[coolID][0]);
+					
+					is_on_key_mode = false;
+					update_description();
 					
 func choice_shit_opt(opt):
 	match opt:
@@ -315,9 +301,22 @@ func change_new_option(change):
 	new_cur_option += change;
 	new_cur_option = wrapi(new_cur_option, 0, len(new_options_array));
 	
-	description_text.text = options[options_array[cur_option]][new_options_array[new_cur_option]]["description"];
-	$settings/ColorRect.size = description_text.get_minimum_size();
-	$settings/ColorRect.position.x = description_text.position.x + (description_text.size.x - description_text.get_minimum_size().x) / 2.0;
+	update_description();
+	
+	for j in new_options_array.size():
+		settings.get_child(j).modulate.a = 0.4;
+		if j == new_cur_option:
+			settings.get_child(j).modulate.a = 1;
+			
+func update_description():
+	var option_data = options[options_array[cur_option]][new_options_array[new_cur_option]];
+	var description = option_data.get("description", "");
+	
+	if typeof(option_data["value"]) == TYPE_BOOL:
+		var value = GlobalOptions.get_value(new_options_array[new_cur_option], options_array[cur_option])
+		description = option_data.get("description_true" if value else "description_false", description)
+		
+	description_text.text = description if !is_on_key_mode else "SELECT NEW KEY";
 	
 	description_tween = create_tween();
 	description_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS);
@@ -327,8 +326,5 @@ func change_new_option(change):
 	description_tween.tween_property($settings/ColorRect, "position:y", 670, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT);
 	description_tween.tween_property($settings/ColorRect, "modulate:a", 1.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT);
 	
-	for j in new_options_array.size():
-		settings.get_child(j).modulate.a = 0.4;
-		if j == new_cur_option:
-			settings.get_child(j).modulate.a = 1;
-			
+	$settings/ColorRect.size = description_text.get_minimum_size();
+	$settings/ColorRect.position.x = (description_text.position.x + (description_text.size.x - description_text.get_minimum_size().x) / 2.0) - 0.5;

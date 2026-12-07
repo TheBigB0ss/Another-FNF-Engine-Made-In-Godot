@@ -19,8 +19,9 @@ var random_text_arr = [];
 var datetime = Time.get_datetime_dict_from_system();
 
 func _ready():
+	Conductor.bpm = 100.0;
+	
 	Conductor.reset();
-	Conductor.getSongTime = 0.0;
 	Conductor.connect("new_beat", beat_hit);
 	
 	Discord.update_discord_info("title menu", "Is in menus");

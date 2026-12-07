@@ -2,71 +2,92 @@
 	"AnimatedIcon": false,
 	"FlipX": false,
 	"FlipY": false,
-	"HealthBarColor": "#f2b21dff",
+	"HealthBarColor": "#d57e00ff",
 	"HealthIcon": "spooky",
-	"LoopAnim": false,
 	"Poses": [
 		{
 			"Anim": "singLeft",
+			"Anim Time": 5.0,
 			"Name": "note sing left",
 			"Offset": [
 				-115.0,
 				-19.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singDown",
+			"Anim Time": 5.0,
 			"Name": "spooky DOWN note",
 			"Offset": [
 				22.0,
 				39.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singUp",
+			"Anim Time": 5.0,
 			"Name": "spooky UP NOTE",
 			"Offset": [
 				-58.0,
 				-39.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "singRight",
+			"Anim Time": 5.0,
 			"Name": "spooky sing right",
 			"Offset": [
 				82.0,
 				-26.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "hey",
+			"Anim Time": 5.0,
 			"Name": "spooky kids YEAH!!",
 			"Offset": [
 				-49.0,
 				-19.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "danceLeft",
+			"Anim Time": 5.0,
 			"Name": "dance_left",
 			"Offset": [
 				-67.0,
 				-33.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		},
 		{
 			"Anim": "danceRight",
+			"Anim Time": 5.0,
 			"Name": "dance_right",
 			"Offset": [
 				-70.0,
 				-34.0
-			]
+			],
+			"anim beat": 2.0,
+			"special anim": false
 		}
 	],
-	"anim time": 5.0,
+	"anim type": 3,
+	"camera follow pos": false,
 	"cameraPos": [
-		10.0,
-		20.0
+		20.0,
+		-60.0
 	],
 	"isPlayer": false,
 	"scale": [

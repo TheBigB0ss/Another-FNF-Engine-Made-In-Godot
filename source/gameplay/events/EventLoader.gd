@@ -109,6 +109,8 @@ func trigger_event(event_name, value1, value2):
 			if is_instance_valid(main_scene) && is_instance_valid(main_scene.sectionCamera):
 				var zoom_value = str(value1).to_float();
 				main_scene.sectionCamera.zoom = Vector2.ONE * zoom_value;
+				main_scene.hud.scale = Vector2.ONE * zoom_value;
+				main_scene.game_strums.scale = Vector2.ONE * zoom_value;
 				
 		"set lyric":
 			set_lyric(str(value1), str(value2));
@@ -131,7 +133,7 @@ func set_lyric(text = "", steps_text = []):
 			steps.append(int(step.strip_edges()));
 			
 	var lyric = Lyric.new();
-	lyric.position = Vector2(350.0, 515.0);
+	lyric.position = Vector2(-270, 120.0);
 	lyric.set_size(Vector2(600.0, 100.0));
 	main_scene.hud.add_child(lyric);
 	

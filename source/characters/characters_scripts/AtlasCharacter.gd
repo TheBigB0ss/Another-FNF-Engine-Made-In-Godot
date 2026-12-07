@@ -122,16 +122,21 @@ func init_character(parent, char_position, char_zIndex, char_path, child_id):
 	return new_char;
 	
 func _ready():
+	super._ready();
+	
 	reload();
+	
+	if Engine.is_editor_hint():
+		return;
+		
 	notify_property_list_changed();
 	
-	curCharacter = json_path.get_file();
-	curCharacter = curCharacter.replace(".json", "");
+	curCharacter = json_path.get_file().get_basename();
+	
+	init_json(json_path);
 	
 	characterScript = CharacterScript.init_character_script(curCharacter, self);
 	characterScript.call_func("on_ready");
-	
-	init_json(json_path);
 	
 	healthBar_Color = Color(charData.get("HealthBarColor", healthBar_Color));
 	

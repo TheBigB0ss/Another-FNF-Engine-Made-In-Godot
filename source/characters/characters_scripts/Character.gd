@@ -130,8 +130,8 @@ func _ready():
 		frame_count = 0.06;
 		
 	notify_property_list_changed();
-	curCharacter = json_path.get_file();
-	curCharacter = curCharacter.replace(".json", "");
+	
+	curCharacter = json_path.get_file().get_basename();
 	
 	characterScript = CharacterScript.init_character_script(curCharacter, self);
 	characterScript.call_func("on_ready");

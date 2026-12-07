@@ -121,8 +121,7 @@ func init_character(parent, char_position, char_zIndex, char_path, child_id):
 func _ready():
 	reload();
 	
-	curCharacter = json_path.get_file();
-	curCharacter = curCharacter.replace(".json", "");
+	curCharacter = json_path.get_file().get_basename();
 	
 	characterScript = CharacterScript.init_character_script(curCharacter, self);
 	characterScript.call_func("on_ready");

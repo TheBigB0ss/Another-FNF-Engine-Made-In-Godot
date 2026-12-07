@@ -44,16 +44,6 @@ offset_bottom = 689.0
 label_settings = SubResource("LabelSettings_g4v7s")
 horizontal_alignment = 1
 
-[node name="keys" type="Node2D" parent="." unique_id=1791194663]
-visible = false
-
-[node name="ColorRect" type="ColorRect" parent="keys" unique_id=2133996401]
-offset_left = -10.0
-offset_top = -20.0
-offset_right = 1297.0
-offset_bottom = 734.0
-color = Color(0, 0, 0, 0.470588)
-
 [node name="reset" type="Node2D" parent="." unique_id=155725832]
 script = ExtResource("4_0exu3")
 

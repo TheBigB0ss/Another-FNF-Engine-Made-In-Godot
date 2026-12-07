@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b50gvx663nv8g"
-path="res://.godot/imported/note-strumline.png-a75cb7f3d051b499c4206d181898290c.ctex"
+uid="uid://dq1utngiahs6b"
+path="res://.godot/imported/strums.png-b0a39c484d1c551badf1353731e23f20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/arrows/default/note-strumline.png"
-dest_files=["res://.godot/imported/note-strumline.png-a75cb7f3d051b499c4206d181898290c.ctex"]
+source_file="res://assets/images/arrows/default/strums.png"
+dest_files=["res://.godot/imported/strums.png-b0a39c484d1c551badf1353731e23f20.ctex"]
 
 [params]
 

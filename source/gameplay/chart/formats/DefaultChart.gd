@@ -30,7 +30,7 @@ static func apply(song_chart, events_path = ""):
 	for section in song_chart.get("sections", []):
 		SongData.songSections.append(section);
 		
-	load_events(song_chart, events_path)
+	load_events(song_chart, events_path);
 	
 static func _convert_note(note_data: Array) -> Array:
 	return [

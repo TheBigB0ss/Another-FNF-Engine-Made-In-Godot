@@ -37,8 +37,7 @@ func init_json(char_json_path):
 func _ready():
 	reload();
 	
-	curCharacter = json_path.get_file();
-	curCharacter = curCharacter.replace(".json", "");
+	curCharacter = json_path.get_file().get_basename();
 	
 	init_json(json_path);
 	

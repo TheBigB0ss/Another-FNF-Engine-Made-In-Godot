@@ -4,10 +4,10 @@ var minimap_width = 80.0;
 var minimap_gap = 10.0;
 
 var colors = [
-	Color(0.52, 0.236, 0.809, 1.0),
-	Color(0.38, 0.752, 1.0, 1.0),
-	Color(0.125, 0.895, 0.0, 1.0),
-	Color(0.953, 0.0, 0.075, 1.0)
+	Color(0.746, 0.264, 0.961, 1.0),
+	Color(0.416, 0.788, 1.0, 1.0),
+	Color(0.0, 0.957, 0.224, 1.0),
+	Color(0.925, 0.0, 0.071, 1.0)
 ];
 
 func _ready():
@@ -48,13 +48,19 @@ func _draw():
 	draw_rect(Rect2(0, (float(Conductor.getSongTime) / song_length) * size.y - 3, size.x, 6), Color("4bffff75"));
 	
 func draw_minimap_note(time, lane, lane_width, song_length):
-	var x = lane * lane_width;
-	var y = (float(time) / song_length) * size.y - 3;
-	
-	if y < 0 or y > size.y:
+	if lane < 0 or lane >= 8:
 		return;
 		
-	draw_line(Vector2(x, y), Vector2(x + lane_width * 0.8, y), colors[int(lane)%4], 2.0);
+	var note_height = 3.0;
+	var note_width = lane_width * 0.8;
+	
+	var x = lane * lane_width + (lane_width - note_width) / 2.0;
+	var y = (time / song_length) * size.y;
+	
+	if y < -note_height or y > size.y:
+		return;
+		
+	draw_rect(Rect2(x, y - note_height / 2.0, note_width, note_height), colors[lane % 4]);
 	
 func seek_song(mouse_y):
 	Conductor.getSongTime = clampf(mouse_y / size.y, 0.0, 1.0) * VocalManager.songLength * 1000.0;

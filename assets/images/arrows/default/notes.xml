@@ -1,7 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<TextureAtlas imagePath="notes.png" width="311" height="311">
-  <SubTexture name="noteDown0001" x="0" y="0" width="157" height="154" frameX="-0" frameY="-0" frameWidth="157" frameHeight="154" />
-  <SubTexture name="noteLeft0001" x="157" y="0" width="154" height="157" frameX="-0" frameY="-0" frameWidth="154" frameHeight="157" />
-  <SubTexture name="noteRight0001" x="0" y="154" width="154" height="157" frameX="-0" frameY="-0" frameWidth="154" frameHeight="157" />
-  <SubTexture name="noteUp0001" x="154" y="157" width="157" height="154" frameX="-0" frameY="-0" frameWidth="157" frameHeight="154" />
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="notes.png">
+	<!-- Created with Adobe Animate version 18.0.2.126 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="blue0000" x="3" y="3" width="157" height="154"/>
+	<SubTexture name="blue hold0000" x="163" y="3" width="50" height="44"/>
+	<SubTexture name="blue hold end0000" x="216" y="3" width="50" height="64"/>
+	<SubTexture name="purple0000" x="3" y="160" width="154" height="157"/>
+	<SubTexture name="purple hold0000" x="160" y="160" width="50" height="44"/>
+	<SubTexture name="purple hold end0000" x="213" y="160" width="50" height="64"/>
+	<SubTexture name="red0000" x="3" y="320" width="154" height="157"/>
+	<SubTexture name="red hold0000" x="160" y="320" width="50" height="44"/>
+	<SubTexture name="red hold end0000" x="213" y="320" width="50" height="64"/>
+	<SubTexture name="green0000" x="3" y="480" width="157" height="154"/>
+	<SubTexture name="green hold0000" x="163" y="480" width="50" height="44"/>
+	<SubTexture name="green hold end0000" x="216" y="480" width="50" height="64"/>
 </TextureAtlas>

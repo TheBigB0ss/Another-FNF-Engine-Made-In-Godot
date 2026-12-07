@@ -1,12 +1,11 @@
 extends Node2D
 
 @onready var characterGrp = $"character";
-@onready var characters_options = $"offset_layer/TabContainer/main settings/characters";
-@onready var cur_anim_text = $"offset_layer/TabContainer/anim settings/current_anim";
-@onready var cur_frame_text = $"offset_layer/TabContainer/anim settings/current_frame";
+@onready var cur_anim_text = $offset_layer/offset_tab/animationWindow/current_anim;
+@onready var cur_frame_text = $offset_layer/offset_tab/animationWindow/current_frame;
 @onready var pos_cross = $cross;
 
-@onready var frame_slider = $"offset_layer/TabContainer/anim settings/frames_ui/AnimationSlider";
+@onready var frame_slider = $offset_layer/offset_tab/animationWindow/frames_ui/AnimationSlider;
 
 @onready var camera = $Camera2D;
 
@@ -17,6 +16,10 @@ extends Node2D
 @onready var charIcon = $offset_layer/Icon;
 @onready var animationLabel = $offset_layer/animations;
 @onready var charBarColor = $offset_layer/colorBar;
+
+@onready var fileDialog = $FileDialog;
+
+@onready var character_hitbox = $characterHitbox
 
 var cur_pose = 0;
 var character_list = [];
@@ -45,18 +48,13 @@ func _ready():
 			continue;
 			
 		character_list.append(i);
-		characters_options.add_item(i);
 		
-	characters_options.connect("item_selected",change_character);
-	
 	ratingSpr.position = Vector2(GlobalOptions.ratings_positions["rating"][0], GlobalOptions.ratings_positions["rating"][1]);
 	comboSpr.position = Vector2(GlobalOptions.ratings_positions["combo"][0], GlobalOptions.ratings_positions["combo"][1]);
 	numsSpr.position = Vector2(GlobalOptions.ratings_positions["nums"][0], GlobalOptions.ratings_positions["nums"][1]);
 	
-	characters_options.select(0 if !SongData.isPlaying else character_list.find(SongData.characters["opponent"]));
-	
 	setup_rating_mode();
-	change_character();
+	change_character(0 if !SongData.isPlaying else character_list.find(SongData.characters["opponent"]));
 	play_anim();
 	
 var adjusting_rating = false;
@@ -77,7 +75,7 @@ func setup_rating_mode():
 		for element in [ratingSpr, comboSpr, numsSpr]:
 			element.reparent($rating_node, true);
 			
-func change_character(_char = 0):
+func change_character(charID = 0):
 	for i in characterGrp.get_children():
 		i.queue_free();
 		
@@ -88,9 +86,9 @@ func change_character(_char = 0):
 	characterData.clear();
 	characterJson.clear();
 	
-	var character_name = character_list[characters_options.selected];
+	var character_name = character_list[charID];
 	
-	var character = load("res://source/characters/characters_scenes/%s.tscn"%[character_name]).instantiate()
+	var character = load("res://source/characters/characters_scenes/%s.tscn"%[character_name]).instantiate();
 	characterGrp.add_child(character);
 	
 	var poses = get_char_json(character_name);
@@ -150,18 +148,17 @@ func change_character(_char = 0):
 func update_offset_value(x = 0, y = 0):
 	for i in characterGrp.get_children():
 		if i.character is AnimatedSprite2D or i.character is SparrowCharacter or i.character is DeadSparrowCharacter:
-			i.character.offset = Vector2.ZERO;
 			i.character.offset = Vector2(x, y);
 			
-		if i.character is Sprite2D or i.character is AtlasCharacter or i.character is DeadAtlasCharacter:
+		elif i.character is Sprite2D or i.character is AtlasCharacter or i.character is DeadAtlasCharacter:
 			i.character.position = i.base_position + Vector2(x, y);
 			
 	update_anim_label();
 	
+@onready var cross_position = $cross_position;
+
 func update_cross(x, y):
-	var midpoint = characterGrp.get_child(0).global_position;
-	$cross_position.position = Vector2(midpoint.x + x, midpoint.y + y);
-	pos_cross.position = $cross_position.position - pos_cross.texture.get_size() * 0.5 * pos_cross.scale;
+	cross_position.global_position = characterGrp.get_child(0).global_position + Vector2(x, y);
 	
 	%camera_X.value = x;
 	%camera_Y.value = y;
@@ -267,7 +264,21 @@ const CAM_KEYS = {
 	KEY_D: Vector2(20, 0)
 };
 
+var is_dragging = false;
+var camera_limit = Vector2(2500, 1500);
+
 func _input(ev):
+	if ev is InputEventMouseButton:
+		if ev.button_index == MOUSE_BUTTON_MIDDLE:
+			is_dragging = ev.pressed;
+			
+	if ev is InputEventMouseMotion && is_dragging && !adjusting_rating:
+		var mouse_delta = ev.relative;
+		camera.position -= mouse_delta / camera.zoom;
+		
+		camera.position.x = clamp(camera.position.x, -camera_limit.x, camera_limit.x);
+		camera.position.y = clamp(camera.position.y, -camera_limit.y, camera_limit.y);
+		
 	if !(ev is InputEventKey):
 		return;
 		
@@ -376,7 +387,7 @@ var specialAnims = [];
 
 var last_icon = "";
 var new_icon = "";
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if adjusting_rating:
 		var mouse = get_viewport().get_mouse_position();
 		
@@ -422,6 +433,15 @@ func _process(_delta: float) -> void:
 		GlobalOptions.set_setting("combo_pos", "meta", [%combo_x.value, %combo_y.value, %visible_combo.button_pressed]);
 		GlobalOptions.set_setting("nums_pos", "meta", [%nums_x.value, %nums_y.value, %visible_nums.button_pressed]);
 		
+	else:
+		if !camera.zoom.is_equal_approx(target_zoom):
+			var last = get_global_mouse_position();
+			
+			camera.zoom = camera.zoom.lerp(target_zoom, 1.0 - exp(-8.0 * delta));
+			
+			var current = get_global_mouse_position();
+			camera.position += last - current;
+			
 	last_icon = new_icon;
 	
 	if last_icon != %icon_text.text:
@@ -436,7 +456,7 @@ func _process(_delta: float) -> void:
 	pos_change_value = 1 if !Input.is_action_pressed("ui_shift") else 10;
 	
 	var character_data = characterGrp.get_child(0);
-	if Input.is_action_pressed("mouse_click") && !$FileDialog.visible:
+	if Input.is_action_pressed("mouse_click") && !fileDialog.visible && !$offset_layer/offset_tab/helpWindow.visible && !$offset_layer/offset_tab/characterWindow.visible && !$offset_layer/offset_tab/animationWindow.visible:
 		if Input.is_action_pressed("ui_shift"):
 			var mouse = get_global_mouse_position();
 			var character_pos = character_data.global_position;
@@ -451,7 +471,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_released("mouse_click"):
 		dragging_character = false;
 		
-	if dragging_character && !$FileDialog.visible:
+	if dragging_character && !fileDialog.visible:
 		var mouse = characterGrp.to_local(get_global_mouse_position());
 		
 		%x_offset.value = mouse.x / char_scale.x;
@@ -459,7 +479,7 @@ func _process(_delta: float) -> void:
 		
 		return;
 		
-	if !$FileDialog.visible:
+	if !fileDialog.visible:
 		if Input.is_action_just_released("mouse_wheel_down"):
 			change_zoom(-0.05);
 		if Input.is_action_just_released("mouse_wheel_up"):
@@ -469,9 +489,11 @@ func _process(_delta: float) -> void:
 	
 	%x_offset.value = offset_array[cur_pose][0];
 	%y_offset.value = offset_array[cur_pose][1];
+	
 	%beat_time.value = animBeats[cur_pose];
 	%anim_time.value = animTimes[cur_pose];
-	%is_special.button_pressed = specialAnims[cur_pose];
+	
+	character_hitbox.update_hitbox(characterGrp.get_child(0));
 	
 func update_character_frame():
 	var frame = 0;
@@ -523,12 +545,14 @@ func update_anim_label():
 				
 			animationLabel.text += "%s: (%s, %s)\n" % [i.animList[j], offset_array[j][0], offset_array[j][1]];
 			
+var min_zoom = 0.2;
+var max_zoom = 5.0;
+var target_zoom = Vector2.ONE;
+
 func change_zoom(val):
-	var last = get_global_mouse_position();
-	camera.zoom += Vector2.ONE * val;
-	
-	var current = get_global_mouse_position();
-	camera.position += last-current;
+	target_zoom += Vector2.ONE * val;
+	target_zoom.x = clamp(target_zoom.x, min_zoom, max_zoom);
+	target_zoom.y = clamp(target_zoom.y, min_zoom, max_zoom);
 	
 func addCharToList():
 	var charList = [];
@@ -540,9 +564,6 @@ func addCharToList():
 			charList.append(i);
 			
 	return charList;
-	
-func save_file() -> void:
-	$FileDialog.popup_centered();
 	
 func _on_file_dialog_file_selected(json):
 	characterJson = {
@@ -612,4 +633,3 @@ func _on_beat_time_value_changed(value: float) -> void:
 func _on_color_button_pressed() -> void:
 	%color_text.color = charIcon.get_icon_color();
 	charBarColor.tint_under = %color_text.color;
-	

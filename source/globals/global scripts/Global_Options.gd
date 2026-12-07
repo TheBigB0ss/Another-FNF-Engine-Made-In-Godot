@@ -173,10 +173,13 @@ func save_opts_dic(opt, value):
 	apply_changes();
 	save_settings();
 	
-func rebind_keys(key_selected, new_key, key_value):
-	optionList["keys"][key_selected][0] = key_value;
-	optionList["keys"][key_selected][1] = new_key;
+func rebind_keys(key_selected, key_value):
+	keys[key_selected][0] = key_value;
+	keys[key_selected][1] = OS.get_keycode_string(key_value).to_lower();
 	
+	optionList["keys"] = keys;
+	
+	update_keys();
 	save_settings();
 	
 func change_array_opt(opt_name, change, category):
@@ -222,7 +225,8 @@ func set_options():
 			},
 			"uncap fps": {
 				"value": optionList["graphics"]["uncap fps"],
-				"description": "uncap fps?"
+				"description_false": "uncap fps?",
+				"description_true": "cap fps?"
 			},
 			"debug text mode":{
 				"value": optionList["options"]["debug text mode"]["list"],
@@ -231,19 +235,22 @@ func set_options():
 			},
 			"vsync": {
 				"value": optionList["graphics"]["vsync"],
-				"description": "disable vsync?"
+				"description_false": "enable vsync?",
+				"description_true": "disable vsync?"
 			},
 			"low quality": {
 				"value": optionList["graphics"]["low quality"],
-				"description": "disable some elements for better performance"
+				"description": "disable some elements for better performance",
 			},
 			"use shader": {
 				"value": optionList["graphics"]["use shader"],
-				"description": "disable shaders?"
+				"description_false": "enable shaders?",
+				"description_true": "disable shaders?"
 			},
 			"antialiasing": {
 				"value": optionList["graphics"]["antialiasing"],
-				"description": "disable antialiasing (recommended for better performance)"
+				"description_false": "enable antialiasing?",
+				"description_true": "disable antialiasing?"
 			},
 			"fullscreen": {
 				"value": optionList["graphics"]["fullscreen"],
@@ -352,21 +359,25 @@ func set_options():
 			},
 			"show rating label":{
 				"value": optionList["visual"]["show rating label"],
-				"description": "enable rating label"
+				"description_false": "disable rating label?",
+				"description_true": "enable rating label?"
 			},
 			"hide hud":{
-				"value": optionList["visual"]["hide hud"], 
-				"description": "hide your hud"
+				"value": optionList["visual"]["hide hud"],
+				"description_false": "hide your hud?",
+				"description_true": "show your hud?"
 			},
 			"screen zoom":{
 				"value": optionList["visual"]["screen zoom"],
-				"description": "disable camera zoom"
+				"description_false": "enable camera zoom?",
+				"description_true": "disable camera zoom?"
 			}
 		},
 		"gameplay": {
 			"ghost tapping": {
 				"value": optionList["gameplay"]["ghost tapping"],
-				"description": "disable ghost tapping?"
+				"description_false": "enable ghost tapping?",
+				"description_true": "disable ghost tapping?"
 			},
 			"down scroll": {
 				"value": optionList["gameplay"]["down scroll"],
@@ -575,7 +586,7 @@ func get_option_list():
 				"index": 0
 			},
 			"splash type":{
-				"list": ["both", "splashes", "hold splashes", "disable"],
+				"list": ["both", "splashes", "covers", "disable"],
 				"index": 0
 			}
 		}

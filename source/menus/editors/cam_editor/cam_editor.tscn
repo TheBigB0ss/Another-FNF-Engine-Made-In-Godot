@@ -75,7 +75,7 @@ metadata/_custom_type_script = "uid://bbfxkbn26igir"
 [node name="selectionBox" type="Node2D" parent="CanvasLayer" unique_id=976537749]
 script = ExtResource("3_fngmo")
 
-[node name="camTab" type="Control" parent="CanvasLayer" unique_id=1579033290 node_paths=PackedStringArray("mainScene")]
+[node name="camTab" type="Control" parent="CanvasLayer" unique_id=1579033290]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 52.0
@@ -83,7 +83,6 @@ offset_top = 35.0
 offset_right = 92.0
 offset_bottom = 75.0
 script = ExtResource("6_7mtbq")
-mainScene = NodePath("../..")
 
 [node name="file" type="MenuButton" parent="CanvasLayer/camTab" unique_id=121710954]
 layout_mode = 0
@@ -236,7 +235,7 @@ text = "keep default zoom changes?"
 oversampling_override = 1.0
 title = "zoom settings"
 initial_position = 2
-size = Vector2i(371, 321)
+size = Vector2i(381, 321)
 visible = false
 exclusive = true
 script = ExtResource("8_vk6t6")
@@ -303,9 +302,9 @@ text = "ease direction"
 [node name="preview" type="Control" parent="CanvasLayer/camTab/zoomWindow" unique_id=1343744525]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 4.0
-offset_top = 95.0
-offset_right = 368.0
+offset_left = 9.0
+offset_top = 108.0
+offset_right = 373.0
 offset_bottom = 318.0
 script = ExtResource("8_7mtbq")
 metadata/_custom_type_script = "uid://dlamifmro7yxd"
@@ -314,7 +313,7 @@ metadata/_custom_type_script = "uid://dlamifmro7yxd"
 oversampling_override = 1.0
 title = "camera settings"
 initial_position = 2
-size = Vector2i(377, 350)
+size = Vector2i(393, 350)
 visible = false
 exclusive = true
 script = ExtResource("8_vk6t6")
@@ -408,8 +407,8 @@ text = "position"
 layout_mode = 3
 anchors_preset = 0
 offset_left = 8.0
-offset_top = 122.0
-offset_right = 369.0
+offset_top = 132.0
+offset_right = 381.0
 offset_bottom = 343.0
 script = ExtResource("8_7mtbq")
 metadata/_custom_type_script = "uid://dlamifmro7yxd"

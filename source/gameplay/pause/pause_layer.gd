@@ -213,8 +213,9 @@ func _paused():
 	pause_panel.visible = true;
 	
 func _resume():
-	MusicManager._stop_music();
-	
+	if !SongData.is_in_cutscene:
+		MusicManager._stop_music();
+		
 	paused = false;
 	can_use = false;
 	is_paused = true;

@@ -2,95 +2,125 @@
 	"AnimatedIcon": false,
 	"FlipX": false,
 	"FlipY": false,
-	"HealthBarColor": "#00cfffff",
+	"HealthBarColor": "#31b0d1ff",
 	"HealthIcon": "bf",
-	"LoopAnim": false,
 	"Poses": [
 		{
 			"Anim": "idle dance",
+			"Anim Time": 5,
 			"Name": "BF idle dance",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singLeft",
+			"Anim Time": 5,
 			"Name": "BF NOTE LEFT",
 			"Offset": [
 				-20.0,
 				2.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singDown",
+			"Anim Time": 5,
 			"Name": "BF NOTE DOWN",
 			"Offset": [
 				-9.0,
 				24.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singUp",
+			"Anim Time": 5,
 			"Name": "BF NOTE UP",
 			"Offset": [
 				20.0,
 				-14.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singRight",
+			"Anim Time": 5,
 			"Name": "BF NOTE RIGHT",
 			"Offset": [
 				42.0,
 				2.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singLeft MISS",
+			"Anim Time": 5,
 			"Name": "BF NOTE LEFT MISS",
 			"Offset": [
 				-4.0,
 				-9.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singDown MISS",
+			"Anim Time": 5,
 			"Name": "BF NOTE DOWN MISS",
 			"Offset": [
 				0.0,
 				9.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singUp MISS",
+			"Anim Time": 5,
 			"Name": "BF NOTE UP MISS",
 			"Offset": [
 				10.0,
 				-14.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "singRight MISS",
+			"Anim Time": 5,
 			"Name": "BF NOTE RIGHT MISS",
 			"Offset": [
 				40.0,
 				-11.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		},
 		{
 			"Anim": "hey",
+			"Anim Time": 5,
 			"Name": "BF HEY!!",
 			"Offset": [
 				0.0,
 				0.0
-			]
+			],
+			"anim beat": 2,
+			"special anim": false
 		}
 	],
-	"anim time": 5.0,
+	"anim type": 3,
+	"camera follow pos": false,
 	"cameraPos": [
-		-260.0,
-		-20.0
+		-130.0,
+		-80.0
 	],
 	"isPlayer": true,
 	"scale": [

@@ -6,7 +6,6 @@ var car_can_pass = false;
 
 func _ready():
 	if GlobalOptions.low_quality:
-		$Control.hide();
 		$LimoBg.hide();
 		
 	else:
@@ -27,6 +26,9 @@ func trigger_car():
 		car_can_pass = true;
 		
 func _process(delta):
+	if GlobalOptions.low_quality:
+		return;
+		
 	if car_can_pass:
 		car_pass_timer += delta;
 		if car_pass_timer >= 1:
@@ -42,6 +44,9 @@ func fastCarZOOOOOOOOOOOOOOOOOOMMMMMMMMMMM():
 	tw.tween_property(coolCar, "position:x", -4000, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT);
 	
 func beat_hit(beat):
+	if GlobalOptions.low_quality:
+		return;
+		
 	if beat % 4 == 0:
 		trigger_dancers();
 		

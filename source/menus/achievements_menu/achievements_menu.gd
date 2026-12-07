@@ -148,21 +148,23 @@ func _process(delta):
 	#return false;
 	
 func update_achievement():
+	var achievement_id = achievements_list[cur_Achievement];
+	var info = Achievements.get_achievement_info(achievement_id);
+	
 	var suffix = "";
+	var value = info["achievement_value"];
 	
-	if typeof(Achievements.get_achievement_info(achievements_list[cur_Achievement])["achievement_value"]) == TYPE_ARRAY:
-		var achievementValue = int(Achievements.get_achievement_info(achievements_list[cur_Achievement])["achievement_value"][0]);
-		var achievementMaxValue = int(Achievements.get_achievement_info(achievements_list[cur_Achievement])["achievement_value"][1]);
-		suffix = str(achievementValue, " / ", achievementMaxValue);
+	if typeof(value) == TYPE_ARRAY:
+		suffix = str(int(value[0]), " / ", int(value[1]));
 		
-	descriptionText.text = str(Achievements.get_achievement_info(achievements_list[cur_Achievement])["achievement_description"], " ", suffix);
+	descriptionText.text = str(info["achievement_description"], " ", suffix);
 	
-	achievementName._creat_word('');
+	var achievement = achievementsGrp.get_child(cur_Achievement);
 	
-	achievement_value = achievementsGrp.get_child(cur_Achievement).cool_value;
-	achievement_name = achievementsGrp.get_child(cur_Achievement).cool_name if achievement_value else achievementsGrp.get_child(cur_Achievement).fake_name;
+	achievement_name = achievement.cool_name if achievement.cool_value else achievement.fake_name;
+	
+	achievementName._creat_word(achievement_name)
 	
 	for j in achievements_list.size():
-		achievementsGrp.get_child(j).modulate.a = 1 if j == cur_Achievement else 0.50;
-		achievementName._creat_word(achievement_name);
+		achievementsGrp.get_child(j).modulate.a = 1.0 if j == cur_Achievement else 0.50;
 		

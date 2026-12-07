@@ -199,7 +199,6 @@ func convert_xml():
 			if !animations.has(anim_name):
 				animations.append(anim_name);
 				
-
 func convert_txt() -> void:
 	var file = FileAccess.open(data_path, FileAccess.READ)
 	
@@ -514,6 +513,35 @@ func get_rect():
 	if sprite_centered:
 		pos -= size / 2.0;
 		
+	return Rect2(pos, size);
+	
+func get_local_rect():
+	if animations.is_empty():
+		return Rect2();
+		
+	var currentFrame = get_frame_info(animations[animation]);
+	var size = Vector2(
+		currentFrame["frameWidth"],
+		currentFrame["frameHeight"]
+	);
+	
+	var pos = offset;
+	
+	if sprite_centered:
+		if center_mode == 0:
+			pos -= size / 2.0;
+			
+		else:
+			pos -= Vector2(
+				currentFrame["width"],
+				currentFrame["height"]
+			) / 2.0;
+			
+			pos += Vector2(
+				currentFrame["frameX"],
+				currentFrame["frameY"]
+			);
+			
 	return Rect2(pos, size);
 	
 func _update_shader():

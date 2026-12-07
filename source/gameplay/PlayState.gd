@@ -86,12 +86,8 @@ var achievements_map = {};
 
 @onready var eventLoader = $EventLoader;
 
-var strumsOriginalPosition = Vector2.ZERO;
-
 func _ready():
 	Conductor.reset();
-	
-	strumsOriginalPosition = $strums.position
 	
 	var gameplay_data = Global.load_json("assets/data/gameplay_data");
 	achievements_map = gameplay_data["achievements_map"];
@@ -122,6 +118,7 @@ func _ready():
 	Achievements.connect("end_achievement", finishSong);
 	
 	Conductor.connect("new_step", step_hit);
+	Conductor.connect("new_beat", beat_hit);
 	
 	Global.connect("end_dialogue", startCountdown);
 	Global.connect("end_cutscene", startCountdown);
@@ -164,8 +161,8 @@ func _ready():
 	healthBar.tint_under = Color("#ff000f") if GlobalOptions.updated_hud == "classic hud" else dad.healthBar_Color;
 	healthBar.tint_progress = Color("#00ff06") if GlobalOptions.updated_hud == "classic hud" else bf.healthBar_Color;
 	
-	iconP1 = iconP1.init_icon(iconGrp, bf.curIcon, false, bf.animatedIcon, Vector2(710, 645), true, healthBar);
-	iconP2 = iconP2.init_icon(iconGrp, dad.curIcon, true, dad.animatedIcon, Vector2(610, 645), false, healthBar);
+	iconP1 = iconP1.init_icon(iconGrp, bf.curIcon, false, bf.animatedIcon, Vector2(35, 295), true, healthBar);
+	iconP2 = iconP2.init_icon(iconGrp, dad.curIcon, true, dad.animatedIcon, Vector2(-35, 295), false, healthBar);
 	
 	sectionCamera.init_cam();
 	
@@ -235,7 +232,7 @@ var last_song_seek = 0.0;
 func _process(delta: float) -> void:
 	ScriptLoader.call_func("on_process", [delta]);
 	
-	msText.modulate.a = max(msText.modulate.a - 2.0 * delta, 0.0);
+	msText.modulate.a = lerp(msText.modulate.a, 0.0, 1.0 - exp(-6.0 * delta));
 	
 	if healthHolding > 0.0:
 		health = minf(health + healthHolding * delta, 100.0);
@@ -247,12 +244,15 @@ func _process(delta: float) -> void:
 	iconP1.health = curHealth;
 	iconP2.health = curHealth;
 	
-	if !DisplayServer.window_is_focused() && can_pause && !Global.is_on_mobile:
+	if !DisplayServer.window_is_focused() && can_pause && !Global.is_on_mobile && !SongData.is_in_cutscene:
 		pause();
 		
 	if !start_song:
 		return;
 		
+	hud.scale = hud.scale.lerp(Vector2.ONE, 1.0 - exp(-5.0 * delta));
+	game_strums.scale = game_strums.scale.lerp(Vector2.ONE, 1.0 - exp(-5.0 * delta));
+	
 	inst.stream_paused = pause_menu.paused;
 	voices.stream_paused = pause_menu.paused;
 	
@@ -359,17 +359,9 @@ func pressedNote(note:Note):
 	if GlobalOptions.isUsingBot:
 		return;
 		
-	msText.text = str(snapped(ms, 0.01), "Ms");
-	msText.position = Vector2(
-		rating_spr.position.x - msText.size.x * 0.5,
-		rating_spr.position.y + (msText.size.x * 0.5) + 10
-	);
-	msText.modulate.a = 1.0;
-	
 	notesPlayed += rating_data[rating]["Percent"];
 	score += rating_data[rating]["Score"] + randi_range(0, 15);
 	
-	msText.modulate = ratingColors[rating];
 	match rating:
 		"Sick":
 			sicks += 1;
@@ -382,7 +374,7 @@ func pressedNote(note:Note):
 			
 	rating_spr.pop_up_rating(rating_data[rating]["RatingID"]);
 	
-	if rating == "Sick" && (GlobalOptions.splash_type != 'disable' && GlobalOptions.splash_type != 'hold splashes'):
+	if rating == "Sick" && (GlobalOptions.splash_type != 'disable' && GlobalOptions.splash_type != 'covers'):
 		splash_note(strum, ("note impact %s %s"%[randi_range(1, 2), note.noteAnim]) if !SongData.isPixelStage else "pixelsplashes%s %s"%[randi_range(1, 2), note.noteAnim]);
 		
 	totalHits += 1;
@@ -400,6 +392,15 @@ func pressedNote(note:Note):
 		else:
 			nums_spr.hide();
 			
+	msText.modulate.a = 1.0;
+	msText.modulate = ratingColors[rating];
+	
+	msText.text = str(snapped(ms, 0.01), "Ms");
+	msText.position = Vector2(
+		rating_spr.position.x - msText.size.x * 0.5,
+		rating_spr.position.y + (msText.size.x * 0.5) + 10
+	);
+	
 	updateScoreText();
 	
 func opponentNotePressed(note:Note):
@@ -415,8 +416,7 @@ func miss_note(note:Note):
 	bf.characterScript.call_func("on_miss", [note]);
 	
 	if GlobalOptions.playMissSound:
-		Sound.playAudio("miss_sounds/missnote%s"%[randi_range(1, 3)]);
-		Sound.audio.volume_db = -8;
+		Sound.playAudio("miss_sounds/missnote%s"%[randi_range(1, 3)], false , Node.PROCESS_MODE_INHERIT, -8.0);
 		
 	playBfMissAnim(note);
 	
@@ -592,9 +592,10 @@ func _input(ev):
 		
 		return;
 		
-	if can_pause && (ev.keycode == GlobalOptions.get_key("enter") or ev.keycode == KEY_KP_ENTER):
-		pause();
-		
+	if can_pause && !SongData.is_in_cutscene:
+		if ev.keycode == GlobalOptions.get_key("enter") || ev.keycode == KEY_KP_ENTER:
+			pause();
+			
 	if OS.is_debug_build():
 		if ev.keycode == KEY_F1:
 			finishSong();
@@ -786,32 +787,40 @@ func setup_hud():
 	msText.visible = GlobalOptions.showMsText;
 	
 	if GlobalOptions.middle_scroll or Global.is_on_mobile:
-		playerStrum.position.x = 475;
+		playerStrum.position.x = -140;
 		opponentStrum.hide();
 		
 	if GlobalOptions.down_scroll:
-		healthBar.position.y = 60;
-		timeBar.position.y = 680;
-		scoreText.position.y = 85;
-		timeText.position.y = 675;
+		healthBar.position.y = -290.0;
+		timeBar.position.y = 345.0;
+		scoreText.position.y = -260.0;
+		timeText.position.y = 340.0;
 		
 		for i in [playerStrum, opponentStrum]:
-			i.position.y = 620;
+			i.position.y = 290;
 			
 		for i in [iconP1, iconP2]:
-			i.position.y = 65;
+			i.position.y = -285.0;
 			
 	if GlobalOptions.updated_hud == "classic hud":
 		if !GlobalOptions.middle_scroll:
-			playerStrum.position.x -= 80;
+			playerStrum.position.x -= 100;
 			
 		scoreText.text = "Score: %s"%[int(score)];
-		scoreText.position = Vector2(510, 90 if GlobalOptions.down_scroll else 680);
+		scoreText.position = Vector2(-95, -250 if GlobalOptions.down_scroll else 330.0);
 		scoreText.scale = Vector2.ONE * 0.045;
 		
 func step_hit(_step):
 	if SongData.songSections[Conductor.curSection]["changeBPM"]:
 		Conductor.changeBpm(SongData.songSections[Conductor.curSection]["bpm"]);
+		
+func beat_hit(beat):
+	if !GlobalOptions.screen_zoom:
+		return;
+		
+	if beat % 4 == 0 && !is_on_intro:
+		hud.scale = Vector2.ONE * 1.03;
+		game_strums.scale = Vector2.ONE * 1.03;
 		
 func set_note(note:Note, isOpponent):
 	if !isOpponent:

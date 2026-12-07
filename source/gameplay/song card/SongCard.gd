@@ -2,7 +2,7 @@ class_name SongCard extends Sprite2D
 
 func _ready() -> void:
 	Conductor.connect("new_beat", beat_hit);
-	position = Vector2(-945, 360);
+	position = Vector2(-985.0, -35.0);
 	
 func create_songBar(song:String):
 	song = song.replace("-remix", "");
@@ -47,11 +47,11 @@ var end = false;
 func beat_hit(beat):
 	if beat == 1:
 		var tw = get_tree().create_tween();
-		tw.tween_property(self, "position:x", 280, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT);
+		tw.tween_property(self, "position:x", -365.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT);
 		
 	if beat >= 9 && !end:
 		var tw = get_tree().create_tween();
-		tw.tween_property(self, "position:x", -1200, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN);
+		tw.tween_property(self, "position:x", -1200.0, 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN);
 		tw.tween_callback(self.queue_free);
 		
 		end = true;

@@ -10,14 +10,10 @@ extends Control
 
 func onFilePress(id: int) -> void:
 	match id:
-		0:
-			mainScene.reload_scene(%song_name.text);
 		1:
 			mainScene.save_camera_events();
 		2:
 			mainScene.load_events();
-		3:
-			$songWindow.popup();
 			
 func onHelpPress(id: int) -> void:
 	$helpWindow.popup();
@@ -49,10 +45,25 @@ func _ready() -> void:
 		i.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
 		i.add_theme_font_size_override("font_size", 16);
 		
-	fileTab.get_popup().add_item("open song", 0);
+	var popup = PopupMenu.new();
+	popup.name = "SongMenu";
+	popup.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
+	popup.add_theme_font_size_override("font_size", 16);
+	
+	var folders = DirAccess.get_directories_at("res://assets/songs/");
+	
+	folders.sort();
+	
+	for i in range(folders.size()):
+		popup.add_item(folders[i], i);
+		
+	popup.id_pressed.connect(onSongPress);
+	
+	fileTab.get_popup().add_child(popup);
+	fileTab.get_popup().add_submenu_item("open song", "SongMenu", 0);
+	
 	fileTab.get_popup().add_item("save camera events", 1);
 	fileTab.get_popup().add_item("reload events", 2);
-	fileTab.get_popup().add_item("song settings", 3);
 	
 	helpTab.get_popup().add_item("help", 0);
 	
@@ -93,4 +104,10 @@ func onSnapPress(id):
 func _process(_delta: float) -> void:
 	camTab.get_popup().set_item_checked(camTab.get_popup().get_item_index(1), %default_cam.button_pressed);
 	zoomTab.get_popup().set_item_checked(zoomTab.get_popup().get_item_index(1), %default_zoom.button_pressed);
+	
+func onSongPress(id: int) -> void:
+	var popup = fileTab.get_popup().get_node("SongMenu");
+	var song_name = popup.get_item_text(id);
+	
+	mainScene.reload_scene(song_name);
 	

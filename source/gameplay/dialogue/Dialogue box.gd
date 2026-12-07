@@ -130,24 +130,24 @@ func get_json_text():
 	
 	return jsonData.get_data();
 	
+var textSpeed:float:
+	get:
+		return 0.05 if !Input.is_action_pressed("ui_shift") else 0.01;
+		
 var dialogue_timer = 0;
 func _process(delta):
 	if !SongData.is_in_cutscene:
 		return;
 		
-	dialogue_timer += 1*delta;
-	
-	var textSpeed = 0.05 if !Input.is_action_pressed("ui_shift") else 0.01;
+	dialogue_timer += 1.0 * delta;
 	
 	if dialogue_timer >= textSpeed && letterID <= len(dialogue):
 		box_text.text = dialogue.substr(0, letterID);
 		
-		if dialogue[letterID-1] != " ":
-			if characters_spr_array[cur_dialogue] != "evilLeafy":
-				Sound.playAudio("pixelText");
-				
+		if dialogue[letterID - 1] != " " && characters_spr_array[cur_dialogue] != "evilLeafy":
+			Sound.playAudio("pixelText");
+			
 		letterID += 1;
-		
 		dialogue_timer = 0;
 		
 	if Input.is_action_just_pressed("ui_accept"):
@@ -160,7 +160,11 @@ func _process(delta):
 			Sound.playAudio("clickText");
 			
 			if cur_dialogue < dialogue_array.size():
-				update_text(dialogue_array[cur_dialogue], characters_array[cur_dialogue], characters_spr_array[cur_dialogue]);
+				update_text(
+					dialogue_array[cur_dialogue],
+					characters_array[cur_dialogue],
+					characters_spr_array[cur_dialogue]
+				);
 			else:
 				start_song();
 				
@@ -233,7 +237,7 @@ func update_text(text, _char, char_spr):
 			
 		"evilLeafy":
 			opponentGrp.position = Vector2(285, 280);
-			Sound.add_new_sound("evilLeafy");
+			Sound.playAudio("evilLeafy");
 			
 	letter_count = 0;
 	letterID = 0;
@@ -241,11 +245,10 @@ func update_text(text, _char, char_spr):
 	dialogue = set_text(text);
 	
 func start_song():
-	MusicManager._stop_music();
-	SongData.is_in_cutscene = false;
+	SongData.is_in_cutscene = false
 	Global.emit_signal("end_dialogue");
 	get_tree().paused = false;
-	self.hide();
+	hide();
 	
 func pause_song():
 	self.show();

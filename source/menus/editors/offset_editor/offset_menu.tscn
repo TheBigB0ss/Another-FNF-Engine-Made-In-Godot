@@ -1,51 +1,133 @@
 [gd_scene format=3 uid="uid://d2do8tvklsreq"]
 
 [ext_resource type="Script" uid="uid://y1n73jvmvg2n" path="res://source/menus/editors/offset_editor/offset_menu.gd" id="1_vft5f"]
-[ext_resource type="PackedScene" uid="uid://ci7s7lxw8p2bl" path="res://source/stages/stage/stage.tscn" id="2_l24p0"]
+[ext_resource type="Script" uid="uid://bpjryjo71xv56" path="res://source/menus/editors/offset_editor/stage.gd" id="2_125xj"]
 [ext_resource type="Texture2D" uid="uid://dl8ob6uqlxroc" path="res://assets/images/hud/rating/default/sick.png" id="3_n322e"]
 [ext_resource type="Texture2D" uid="uid://cj6lp01iqfivo" path="res://assets/images/hud/rating/default/combo.png" id="3_v3n4i"]
-[ext_resource type="Texture2D" uid="uid://duy7maeuccjue" path="res://assets/images/editors/offset_ui/cross.png" id="4_i0ff4"]
 [ext_resource type="Script" uid="uid://et1x2odfrswb" path="res://source/menus/editors/offset_editor/offsetNums.gd" id="4_qyjxo"]
+[ext_resource type="Script" uid="uid://me816tahve1p" path="res://source/menus/editors/offset_editor/offset_tab.gd" id="6_125xj"]
 [ext_resource type="FontFile" uid="uid://d1v51eqb2c10v" path="res://assets/fonts/vcr.ttf" id="6_bn4vb"]
 [ext_resource type="Script" uid="uid://essfoa0h4nwy" path="res://source/alphabet/alphabetObject.gd" id="6_v3n4i"]
+[ext_resource type="FontFile" uid="uid://csh7nfehf3sav" path="res://assets/fonts/Symtext.ttf" id="7_r5tmy"]
+[ext_resource type="Script" uid="uid://cvh168tg37tji" path="res://source/menus/editors/chart_editor/chartWindow.gd" id="8_npw2b"]
 [ext_resource type="Script" uid="uid://o5t5hx8kb2aq" path="res://source/menus/editors/offset_editor/animation_slider.gd" id="9_npw2b"]
+[ext_resource type="Script" uid="uid://ffsyrup0rjkp" path="res://source/menus/editors/offset_editor/character_hitbox.gd" id="10_hc7e1"]
 [ext_resource type="Script" uid="uid://l08oojy4jhie" path="res://source/gameplay/icons/icon.gd" id="10_npw2b"]
 [ext_resource type="Texture2D" uid="uid://butl2egj5i38n" path="res://assets/images/hud/timeBar.png" id="10_r5tmy"]
+[ext_resource type="Script" uid="uid://0e0mj81i328" path="res://source/menus/editors/offset_editor/cross.gd" id="14_125xj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
 line_spacing = 4.05
 font = ExtResource("6_bn4vb")
+shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(-0.055, 0.2)
 
 [node name="OffsetMenu" type="Node2D" unique_id=720753676]
 script = ExtResource("1_vft5f")
 
-[node name="Stage" parent="." unique_id=1886566075 instance=ExtResource("2_l24p0")]
+[node name="stage" type="Control" parent="." unique_id=1132086132]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -5956.0
+offset_top = -4713.0
+offset_right = 7960.0
+offset_bottom = 4684.0
+script = ExtResource("2_125xj")
 
 [node name="character" type="Node2D" parent="." unique_id=456377888]
 position = Vector2(475, 348)
 
+[node name="characterHitbox" type="Node2D" parent="." unique_id=1581997200]
+script = ExtResource("10_hc7e1")
+
 [node name="offset_layer" type="CanvasLayer" parent="." unique_id=407402591]
 layer = 3
 
-[node name="TabContainer" type="TabContainer" parent="offset_layer" unique_id=1159964180]
-offset_left = 807.0
-offset_top = 23.0
-offset_right = 1234.0
-offset_bottom = 467.0
-current_tab = 0
-tab_focus_mode = 0
+[node name="colorBar" type="TextureProgressBar" parent="offset_layer" unique_id=1228282244]
+offset_left = 406.0
+offset_top = 606.0
+offset_right = 806.0
+offset_bottom = 625.0
+texture_under = ExtResource("10_r5tmy")
 
-[node name="help" type="TabBar" parent="offset_layer/TabContainer" unique_id=751837879]
-layout_mode = 2
-metadata/_tab_index = 0
+[node name="Icon" type="Sprite2D" parent="offset_layer" unique_id=307581425]
+position = Vector2(416, 616)
+script = ExtResource("10_npw2b")
+metadata/_custom_type_script = "uid://l08oojy4jhie"
 
-[node name="infos" type="RichTextLabel" parent="offset_layer/TabContainer/help" unique_id=1116520503]
+[node name="animations" type="Label" parent="offset_layer" unique_id=148634994]
+texture_filter = 1
+offset_top = 120.0
+offset_right = 169.0
+offset_bottom = 169.0
+scale = Vector2(1.155, 1.155)
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="topBar" type="ColorRect" parent="offset_layer" unique_id=1112054937]
+offset_right = 1280.0
+offset_bottom = 100.0
+color = Color(0.21720988, 0.21720988, 0.21720988, 1)
+
+[node name="offset_tab" type="Control" parent="offset_layer" unique_id=2133113987 node_paths=PackedStringArray("mainScene")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_125xj")
+mainScene = NodePath("../..")
+
+[node name="file" type="MenuButton" parent="offset_layer/offset_tab" unique_id=1768684512]
 layout_mode = 0
-offset_left = 3.9999995
-offset_top = 7.0
-offset_right = 442.0
-offset_bottom = 412.2705
+offset_left = 1.0
+offset_top = 68.0
+offset_right = 49.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("7_r5tmy")
+text = "file"
+
+[node name="help" type="MenuButton" parent="offset_layer/offset_tab" unique_id=2136551571]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 68.0
+offset_right = 102.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("7_r5tmy")
+text = "help"
+
+[node name="character" type="MenuButton" parent="offset_layer/offset_tab" unique_id=783336449]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 68.0
+offset_right = 315.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("7_r5tmy")
+text = "character settings"
+
+[node name="animation" type="MenuButton" parent="offset_layer/offset_tab" unique_id=334461786]
+layout_mode = 0
+offset_left = 307.0
+offset_top = 68.0
+offset_right = 522.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("7_r5tmy")
+text = "animation settings"
+
+[node name="helpWindow" type="Window" parent="offset_layer/offset_tab" unique_id=777254971]
+oversampling_override = 1.0
+title = "Help"
+initial_position = 2
+size = Vector2i(411, 372)
+visible = false
+exclusive = true
+script = ExtResource("8_npw2b")
+metadata/_custom_type_script = "uid://cvh168tg37tji"
+
+[node name="infos" type="RichTextLabel" parent="offset_layer/offset_tab/helpWindow" unique_id=1116520503]
+offset_left = 3.0
+offset_top = -1.0
+offset_right = 441.0
+offset_bottom = 404.2705
 scale = Vector2(0.9575283, 0.9795926)
 bbcode_enabled = true
 text = "Hello, welcome to the offset menu!
@@ -65,160 +147,125 @@ Here is some information on how to use the menu :)
 
 -Shift + Mouse Press: drag camera cross"
 
-[node name="main settings" type="TabBar" parent="offset_layer/TabContainer" unique_id=138948233]
+[node name="characterWindow" type="Window" parent="offset_layer/offset_tab" unique_id=1614025639]
+oversampling_override = 1.0
+title = "character settings"
+initial_position = 2
+size = Vector2i(363, 250)
 visible = false
-layout_mode = 2
-metadata/_tab_index = 1
+exclusive = true
+script = ExtResource("8_npw2b")
+metadata/_custom_type_script = "uid://cvh168tg37tji"
 
-[node name="characters_text" type="Label" parent="offset_layer/TabContainer/main settings" unique_id=2037261862]
-layout_mode = 0
-offset_left = 7.0
-offset_top = 13.0
-offset_right = 88.0
-offset_bottom = 36.0
-text = "Character:"
-
-[node name="flipX" type="CheckBox" parent="offset_layer/TabContainer/main settings" unique_id=1722835596]
+[node name="flipX" type="CheckBox" parent="offset_layer/offset_tab/characterWindow" unique_id=1722835596]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 6.0
-offset_top = 44.0
-offset_right = 81.0
-offset_bottom = 75.0
+offset_left = 2.0
+offset_right = 77.0
+offset_bottom = 31.0
 text = "flip X?"
 
-[node name="flipY" type="CheckBox" parent="offset_layer/TabContainer/main settings" unique_id=1741130952]
+[node name="flipY" type="CheckBox" parent="offset_layer/offset_tab/characterWindow" unique_id=1741130952]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 86.0
-offset_top = 44.0
-offset_right = 161.0
-offset_bottom = 75.0
+offset_left = 116.0
+offset_right = 191.0
+offset_bottom = 31.0
 text = "flip Y?"
 
-[node name="is_player" type="CheckBox" parent="offset_layer/TabContainer/main settings" unique_id=203794158]
+[node name="is_player" type="CheckBox" parent="offset_layer/offset_tab/characterWindow" unique_id=203794158]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = -2.0
-offset_top = 152.0
-offset_right = 112.0
-offset_bottom = 183.0
+offset_left = 2.0
+offset_top = 111.0
+offset_right = 116.0
+offset_bottom = 142.0
 text = "is a player?"
 
-[node name="animated_icon" type="CheckBox" parent="offset_layer/TabContainer/main settings" unique_id=788532414]
+[node name="animated_icon" type="CheckBox" parent="offset_layer/offset_tab/characterWindow" unique_id=788532414]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 278.0
-offset_top = 152.0
-offset_right = 424.0
-offset_bottom = 183.0
+offset_left = 2.0
+offset_top = 155.0
+offset_right = 148.0
+offset_bottom = 186.0
 text = "animated icon?
 "
 
-[node name="icon_text" type="LineEdit" parent="offset_layer/TabContainer/main settings" unique_id=705564748]
+[node name="icon_text" type="LineEdit" parent="offset_layer/offset_tab/characterWindow" unique_id=705564748]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 49.0
-offset_top = 80.0
-offset_right = 199.0
-offset_bottom = 111.0
+offset_left = 46.0
+offset_top = 41.0
+offset_right = 196.0
+offset_bottom = 72.0
 scale = Vector2(0.82, 0.82)
 
-[node name="color_text" type="ColorPickerButton" parent="offset_layer/TabContainer/main settings" unique_id=139626662]
+[node name="color_text" type="ColorPickerButton" parent="offset_layer/offset_tab/characterWindow" unique_id=139626662]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 139.0
-offset_top = 120.0
-offset_right = 236.0
-offset_bottom = 151.0
+offset_left = 136.0
+offset_top = 74.0
+offset_right = 233.0
+offset_bottom = 105.0
 color = Color(1, 1, 1, 1)
 
-[node name="icon_label" type="Label" parent="offset_layer/TabContainer/main settings" unique_id=1951789445]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 82.0
-offset_right = 87.0
-offset_bottom = 105.0
+[node name="icon_label" type="Label" parent="offset_layer/offset_tab/characterWindow" unique_id=1951789445]
+offset_left = 7.0
+offset_top = 43.0
+offset_right = 84.0
+offset_bottom = 66.0
 text = "icon:"
 
-[node name="color_label" type="Label" parent="offset_layer/TabContainer/main settings" unique_id=600956274]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 123.0
-offset_right = 138.0
-offset_bottom = 146.0
+[node name="color_label" type="Label" parent="offset_layer/offset_tab/characterWindow" unique_id=600956274]
+offset_left = 7.0
+offset_top = 77.0
+offset_right = 135.0
+offset_bottom = 100.0
 text = "health bar color:"
 
-[node name="cam_follow_poses" type="CheckBox" parent="offset_layer/TabContainer/main settings" unique_id=21460981]
+[node name="cam_follow_poses" type="CheckBox" parent="offset_layer/offset_tab/characterWindow" unique_id=21460981]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 112.0
-offset_top = 152.0
-offset_right = 281.0
-offset_bottom = 183.0
+offset_left = 2.0
+offset_top = 133.0
+offset_right = 171.0
+offset_bottom = 164.0
 text = "cam follow poses?"
 
-[node name="save_json" type="Button" parent="offset_layer/TabContainer/main settings" unique_id=191823835]
-layout_mode = 0
-offset_left = 139.0
-offset_top = 356.0
-offset_right = 263.0
-offset_bottom = 390.0
-text = "save json"
-
-[node name="characters" type="OptionButton" parent="offset_layer/TabContainer/main settings" unique_id=1852977677]
-layout_mode = 0
-offset_left = 92.0
-offset_top = 12.0
-offset_right = 240.0
-offset_bottom = 32.0
-scale = Vector2(0.835, 0.835)
-
-[node name="camera_X_label" type="Label" parent="offset_layer/TabContainer/main settings" unique_id=1841803511]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 191.0
-offset_right = 139.0
-offset_bottom = 214.0
+[node name="camera_X_label" type="Label" parent="offset_layer/offset_tab/characterWindow" unique_id=1841803511]
+offset_left = 193.0
+offset_top = 115.0
+offset_right = 321.0
+offset_bottom = 138.0
 text = "camera X:"
 
-[node name="camera_X" type="SpinBox" parent="offset_layer/TabContainer/main settings" unique_id=1144866384]
+[node name="camera_X" type="SpinBox" parent="offset_layer/offset_tab/characterWindow" unique_id=1144866384]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 89.0
-offset_top = 188.0
-offset_right = 175.56299
-offset_bottom = 219.0
+offset_left = 271.0
+offset_top = 112.0
+offset_right = 357.563
+offset_bottom = 143.0
 min_value = -9000.0
 max_value = 9000.0
 step = 10.0
 
-[node name="camera_Y_label" type="Label" parent="offset_layer/TabContainer/main settings" unique_id=1320364431]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 232.0
-offset_right = 139.0
-offset_bottom = 255.0
+[node name="camera_Y_label" type="Label" parent="offset_layer/offset_tab/characterWindow" unique_id=1320364431]
+offset_left = 193.0
+offset_top = 159.0
+offset_right = 321.0
+offset_bottom = 182.0
 text = "camera Y:"
 
-[node name="camera_Y" type="SpinBox" parent="offset_layer/TabContainer/main settings" unique_id=2023917226]
+[node name="camera_Y" type="SpinBox" parent="offset_layer/offset_tab/characterWindow" unique_id=2023917226]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 89.0
-offset_top = 229.0
-offset_right = 175.56006
-offset_bottom = 260.0
+offset_left = 271.0
+offset_top = 156.0
+offset_right = 357.56006
+offset_bottom = 187.0
 min_value = -9000.0
 max_value = 9000.0
 step = 10.0
 
-[node name="animType" type="OptionButton" parent="offset_layer/TabContainer/main settings" unique_id=182415888]
+[node name="animType" type="OptionButton" parent="offset_layer/offset_tab/characterWindow" unique_id=182415888]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 96.0
-offset_top = 281.0
-offset_right = 186.0
-offset_bottom = 312.0
+offset_left = 92.0
+offset_top = 202.0
+offset_right = 190.0
+offset_bottom = 233.0
 selected = 0
 item_count = 3
 popup/item_0/text = "FREEZE"
@@ -228,34 +275,39 @@ popup/item_1/id = 1
 popup/item_2/text = "NONE"
 popup/item_2/id = 2
 
-[node name="animType_text" type="Label" parent="offset_layer/TabContainer/main settings" unique_id=459291262]
-layout_mode = 0
-offset_left = 11.0
-offset_top = 284.0
-offset_right = 139.0
-offset_bottom = 307.0
+[node name="animType_text" type="Label" parent="offset_layer/offset_tab/characterWindow" unique_id=459291262]
+offset_left = 7.0
+offset_top = 205.0
+offset_right = 135.0
+offset_bottom = 228.0
 text = "anim type:"
 
-[node name="color_button" type="Button" parent="offset_layer/TabContainer/main settings" unique_id=1961011986]
-layout_mode = 0
-offset_left = 239.0
-offset_top = 120.0
-offset_right = 354.0
-offset_bottom = 151.0
+[node name="color_button" type="Button" parent="offset_layer/offset_tab/characterWindow" unique_id=1961011986]
+offset_left = 236.0
+offset_top = 74.0
+offset_right = 351.0
+offset_bottom = 105.0
 text = "use icon color"
 
-[node name="anim settings" type="TabBar" parent="offset_layer/TabContainer" unique_id=1814175706]
+[node name="animationWindow" type="Window" parent="offset_layer/offset_tab" unique_id=1716805682]
+oversampling_override = 1.0
+title = "animation settings"
+initial_position = 2
+size = Vector2i(428, 315)
 visible = false
-layout_mode = 2
-metadata/_tab_index = 2
+exclusive = true
+script = ExtResource("8_npw2b")
+metadata/_custom_type_script = "uid://cvh168tg37tji"
 
-[node name="frames_ui" type="Control" parent="offset_layer/TabContainer/anim settings" unique_id=785130326]
+[node name="frames_ui" type="Control" parent="offset_layer/offset_tab/animationWindow" unique_id=785130326]
+layout_mode = 3
 anchors_preset = 0
-offset_left = 7.0
-offset_right = 47.0
-offset_bottom = 40.0
+offset_left = 10.0
+offset_top = -89.0
+offset_right = 50.0
+offset_bottom = -49.0
 
-[node name="AnimationSlider" type="Control" parent="offset_layer/TabContainer/anim settings/frames_ui" unique_id=1767342441]
+[node name="AnimationSlider" type="Control" parent="offset_layer/offset_tab/animationWindow/frames_ui" unique_id=1767342441]
 anchors_preset = 0
 offset_left = 90.99999
 offset_top = 280.0
@@ -265,167 +317,124 @@ scale = Vector2(0.36, 0.36)
 script = ExtResource("9_npw2b")
 metadata/_custom_type_script = "uid://o5t5hx8kb2aq"
 
-[node name="current_anim" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=1734959117]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 348.0
-offset_right = 168.0
-offset_bottom = 371.0
+[node name="current_anim" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=1734959117]
+offset_left = 3.0
+offset_top = 259.0
+offset_right = 170.0
+offset_bottom = 282.0
 text = "animation: idle dance"
 
-[node name="current_frame" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=1844462683]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 375.0
-offset_right = 168.0
-offset_bottom = 398.0
+[node name="current_frame" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=1844462683]
+offset_left = 3.0
+offset_top = 286.0
+offset_right = 170.0
+offset_bottom = 309.0
 text = "frame: 0 / 0"
 
-[node name="x_scale_label" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=2018475551]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 18.0
-offset_right = 130.0
-offset_bottom = 41.0
+[node name="x_scale_label" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=2018475551]
+offset_left = 4.0
+offset_top = 15.0
+offset_right = 132.0
+offset_bottom = 38.0
 text = "X scale:"
 
-[node name="x_scale" type="SpinBox" parent="offset_layer/TabContainer/anim settings" unique_id=1282341784]
+[node name="x_scale" type="SpinBox" parent="offset_layer/offset_tab/animationWindow" unique_id=1282341784]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 62.0
-offset_top = 13.0
-offset_right = 148.56299
-offset_bottom = 44.0
+offset_left = 64.0
+offset_top = 10.0
+offset_right = 150.56299
+offset_bottom = 41.0
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
 min_value = -100.0
 value = 1.0
 
-[node name="y_scale_label" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=12755466]
-layout_mode = 0
-offset_left = 152.0
-offset_top = 18.0
-offset_right = 280.0
-offset_bottom = 41.0
+[node name="y_scale_label" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=12755466]
+offset_left = 203.0
+offset_top = 15.0
+offset_right = 331.0
+offset_bottom = 38.0
 text = "Y scale:"
 
-[node name="y_scale" type="SpinBox" parent="offset_layer/TabContainer/anim settings" unique_id=676660917]
+[node name="y_scale" type="SpinBox" parent="offset_layer/offset_tab/animationWindow" unique_id=676660917]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 211.0
-offset_top = 13.0
-offset_right = 297.56006
-offset_bottom = 44.0
+offset_left = 262.0
+offset_top = 10.0
+offset_right = 348.56006
+offset_bottom = 41.0
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
 min_value = -100.0
 value = 1.0
 
-[node name="anim_time_text" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=634919882]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 113.0
-offset_right = 129.0
-offset_bottom = 136.0
+[node name="anim_time_text" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=634919882]
+offset_left = 3.0
+offset_top = 110.0
+offset_right = 131.0
+offset_bottom = 133.0
 text = "anim time:"
 
-[node name="anim_time" type="SpinBox" parent="offset_layer/TabContainer/anim settings" unique_id=532316722]
+[node name="anim_time" type="SpinBox" parent="offset_layer/offset_tab/animationWindow" unique_id=532316722]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 86.0
-offset_top = 110.0
-offset_right = 186.0
-offset_bottom = 141.0
+offset_left = 88.0
+offset_top = 107.0
+offset_right = 188.0
+offset_bottom = 138.0
 mouse_filter = 2
 min_value = 1.0
 value = 5.0
 
-[node name="beat_time_text" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=1692181547]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 158.0
-offset_right = 129.0
-offset_bottom = 181.0
+[node name="beat_time_text" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=1692181547]
+offset_left = 203.0
+offset_top = 110.0
+offset_right = 331.0
+offset_bottom = 133.0
 text = "anim beat:"
 
-[node name="beat_time" type="SpinBox" parent="offset_layer/TabContainer/anim settings" unique_id=92275838]
+[node name="beat_time" type="SpinBox" parent="offset_layer/offset_tab/animationWindow" unique_id=92275838]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 86.0
-offset_top = 155.0
-offset_right = 186.0
-offset_bottom = 186.0
+offset_left = 288.0
+offset_top = 107.0
+offset_right = 388.0
+offset_bottom = 138.0
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
 min_value = 1.0
 value = 2.0
 
-[node name="x_offset_text" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=1793285187]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 67.0
-offset_right = 130.0
-offset_bottom = 90.0
+[node name="x_offset_text" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=1793285187]
+offset_left = 4.0
+offset_top = 62.0
+offset_right = 132.0
+offset_bottom = 85.0
 text = "X offset:"
 
-[node name="x_offset" type="SpinBox" parent="offset_layer/TabContainer/anim settings" unique_id=1233249628]
+[node name="x_offset" type="SpinBox" parent="offset_layer/offset_tab/animationWindow" unique_id=1233249628]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 67.0
-offset_top = 64.0
-offset_right = 153.56299
-offset_bottom = 95.0
+offset_left = 69.0
+offset_top = 59.0
+offset_right = 155.56299
+offset_bottom = 90.0
 mouse_filter = 2
 min_value = -10000.0
 max_value = 10000.0
 
-[node name="y_offset_text" type="Label" parent="offset_layer/TabContainer/anim settings" unique_id=56235310]
-layout_mode = 0
-offset_left = 162.0
-offset_top = 67.0
-offset_right = 290.0
-offset_bottom = 90.0
+[node name="y_offset_text" type="Label" parent="offset_layer/offset_tab/animationWindow" unique_id=56235310]
+offset_left = 203.0
+offset_top = 62.0
+offset_right = 331.0
+offset_bottom = 85.0
 text = "Y offset:"
 
-[node name="y_offset" type="SpinBox" parent="offset_layer/TabContainer/anim settings" unique_id=1724912497]
+[node name="y_offset" type="SpinBox" parent="offset_layer/offset_tab/animationWindow" unique_id=1724912497]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 229.0
-offset_top = 64.0
-offset_right = 315.56006
-offset_bottom = 95.0
+offset_left = 270.0
+offset_top = 59.0
+offset_right = 356.56006
+offset_bottom = 90.0
 mouse_filter = 2
 min_value = -9000.0
 max_value = 9000.0
-
-[node name="is_special" type="CheckBox" parent="offset_layer/TabContainer/anim settings" unique_id=1941830486]
-unique_name_in_owner = true
-layout_mode = 0
-offset_top = 194.0
-offset_right = 162.0
-offset_bottom = 225.0
-text = "is a special anim?"
-
-[node name="colorBar" type="TextureProgressBar" parent="offset_layer" unique_id=1228282244]
-offset_left = 416.0
-offset_top = 571.0
-offset_right = 816.0
-offset_bottom = 590.0
-texture_under = ExtResource("10_r5tmy")
-
-[node name="Icon" type="Sprite2D" parent="offset_layer" unique_id=307581425]
-position = Vector2(426, 581)
-script = ExtResource("10_npw2b")
-metadata/_custom_type_script = "uid://l08oojy4jhie"
-
-[node name="animations" type="Label" parent="offset_layer" unique_id=148634994]
-texture_filter = 1
-offset_left = 2.0000005
-offset_top = 98.0
-offset_right = 171.0
-offset_bottom = 147.0
-scale = Vector2(1.155, 1.155)
-label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="rating_node" type="Control" parent="." unique_id=1025969622]
 visible = false
@@ -603,24 +612,23 @@ zoom = Vector2(0.585, 0.585)
 [node name="FileDialog" type="FileDialog" parent="." unique_id=977282063]
 unique_name_in_owner = true
 
-[node name="cross" type="Sprite2D" parent="." unique_id=697817716]
+[node name="cross" type="Node2D" parent="." unique_id=210402100 node_paths=PackedStringArray("mainScene")]
 texture_filter = 1
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("4_i0ff4")
+script = ExtResource("14_125xj")
+mainScene = NodePath("..")
 
 [node name="cross_position" type="Marker2D" parent="." unique_id=2038800151]
 
-[connection signal="pressed" from="offset_layer/TabContainer/main settings/flipX" to="." method="_on_flip_x_pressed"]
-[connection signal="pressed" from="offset_layer/TabContainer/main settings/flipY" to="." method="_on_flip_y_pressed"]
-[connection signal="pressed" from="offset_layer/TabContainer/main settings/save_json" to="." method="save_file"]
-[connection signal="value_changed" from="offset_layer/TabContainer/main settings/camera_X" to="." method="_on_camera_x_value_changed"]
-[connection signal="value_changed" from="offset_layer/TabContainer/main settings/camera_Y" to="." method="_on_camera_y_value_changed"]
-[connection signal="pressed" from="offset_layer/TabContainer/main settings/color_button" to="." method="_on_color_button_pressed"]
-[connection signal="value_changed" from="offset_layer/TabContainer/anim settings/x_scale" to="." method="_on_x_scale_value_changed"]
-[connection signal="value_changed" from="offset_layer/TabContainer/anim settings/y_scale" to="." method="_on_y_scale_value_changed"]
-[connection signal="value_changed" from="offset_layer/TabContainer/anim settings/anim_time" to="." method="_on_anim_time_value_changed"]
-[connection signal="value_changed" from="offset_layer/TabContainer/anim settings/beat_time" to="." method="_on_beat_time_value_changed"]
-[connection signal="value_changed" from="offset_layer/TabContainer/anim settings/x_offset" to="." method="_on_x_offset_value_changed"]
-[connection signal="value_changed" from="offset_layer/TabContainer/anim settings/y_offset" to="." method="_on_y_offset_value_changed"]
-[connection signal="toggled" from="offset_layer/TabContainer/anim settings/is_special" to="." method="_on_is_special_toggled"]
+[connection signal="pressed" from="offset_layer/offset_tab/characterWindow/flipX" to="." method="_on_flip_x_pressed"]
+[connection signal="pressed" from="offset_layer/offset_tab/characterWindow/flipY" to="." method="_on_flip_y_pressed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/characterWindow/camera_X" to="." method="_on_camera_x_value_changed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/characterWindow/camera_Y" to="." method="_on_camera_y_value_changed"]
+[connection signal="pressed" from="offset_layer/offset_tab/characterWindow/color_button" to="." method="_on_color_button_pressed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/animationWindow/x_scale" to="." method="_on_x_scale_value_changed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/animationWindow/y_scale" to="." method="_on_y_scale_value_changed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/animationWindow/anim_time" to="." method="_on_anim_time_value_changed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/animationWindow/beat_time" to="." method="_on_beat_time_value_changed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/animationWindow/x_offset" to="." method="_on_x_offset_value_changed"]
+[connection signal="value_changed" from="offset_layer/offset_tab/animationWindow/y_offset" to="." method="_on_y_offset_value_changed"]
 [connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

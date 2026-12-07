@@ -20,8 +20,8 @@ var noteAnim = "purple";
 
 var note_type = "default";
 var note_skin = "notes";
-var note_strum = "note-strumline";
-var note_lines = "NOTE_hold_assets";
+var note_strum = "strums";
+var note_lines = "notes";
 
 var isPlayer = false;
 
@@ -140,8 +140,8 @@ func get_note_texture(path):
 func reload_note():
 	note_type = "default";
 	note_skin = "notes";
-	note_strum = "note-strumline";
-	note_lines = "NOTE_hold_assets";
+	note_strum = "strums";
+	note_lines = "notes";
 	fileType = "res";
 	
 	if SongData.isPixelStage:
@@ -156,19 +156,13 @@ func reload_note():
 		
 	noteLine.position.x = 0.0;
 	
-	if !SongData.isPixelStage && (type == "note" or type == ""):
-		match noteAnim:
-			"green":
-				noteLine.position.x = 2.5;
-			"blue":
-				noteLine.position.x = -1.5;
-				
 	var base_path = "res://assets/images/arrows/%s/%s.%s";
+	
 	note.sprite_frames = get_note_texture(base_path%[note_type, note_skin, fileType]);
 	strumNote.sprite_frames = get_note_texture(base_path%[note_type, note_strum, fileType]);
 	line.sprite_frames = get_note_texture(base_path%[note_type, note_lines, fileType]);
 	
-	noteLine.lineTex = line.sprite_frames.get_frame_texture("%s hold piece"%[noteAnim], 0);
+	noteLine.lineTex = line.sprite_frames.get_frame_texture("%s hold"%[noteAnim], 0);
 	noteLine.noteEndTex = line.sprite_frames.get_frame_texture("%s hold end"%[noteAnim], 0);
 	
 func reload_note_type():
@@ -276,7 +270,7 @@ func _process(delta: float) -> void:
 			miss_note();
 			
 func play_note_anim(anim):
-	strumNote.play(str(anim, note_dir.substr(0, 1).to_upper(), note_dir.substr(1, len(note_dir))));
+	strumNote.play(str(note_dir, anim.substr(0, 1).to_upper(), anim.substr(1, len(anim))));
 	
 var pressed_emit = false;
 func pressed(character = null):
@@ -328,7 +322,7 @@ func emitPress(is_opponent):
 		return;
 		
 	if GlobalOptions.playNoteHitSound:
-		Sound.add_new_sound("hitNotePlayer" if !is_opponent else "hitNoteOpponent");
+		Sound.playAudio("hitNotePlayer" if !is_opponent else "hitNoteOpponent");
 		
 	if !is_opponent:
 		emit_signal("notePressed", self);
@@ -377,3 +371,4 @@ func swap_sing_anims(pos1, pos2):
 		pos1: pos2,
 		pos2: pos1
 	}.get(curNoteAnim, curNoteAnim);
+	
