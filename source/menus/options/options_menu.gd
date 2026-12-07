@@ -115,8 +115,6 @@ func _input(ev):
 					settings.remove_child(i);
 					i.queue_free();
 					
-				$keys.hide();
-				
 			else:
 				is_on_key_mode = false;
 				
