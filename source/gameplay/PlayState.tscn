@@ -97,6 +97,24 @@ scale = Vector2(1.1, 1.1)
 text = "1.0ms"
 label_settings = SubResource("LabelSettings_g4v7s")
 
+[node name="strums" type="Node2D" parent="." unique_id=981628250]
+metadata/_edit_use_anchors_ = true
+
+[node name="Strum_Layer" type="CanvasLayer" parent="strums" unique_id=2037664863]
+layer = 3
+offset = Vector2(620, 350)
+transform = Transform2D(1, 0, 0, 1, 620, 350)
+
+[node name="Player Notes" type="Node2D" parent="strums/Strum_Layer" unique_id=1701820447]
+position = Vector2(219, -255)
+script = ExtResource("5_hjbjt")
+
+[node name="Opponent Notes" type="Node2D" parent="strums/Strum_Layer" unique_id=1741890682]
+position = Vector2(-510, -255)
+script = ExtResource("6_o40cs")
+
+[node name="Splashes" type="Node2D" parent="strums/Strum_Layer" unique_id=965221595]
+
 [node name="hud" type="Control" parent="." unique_id=1619441642]
 layout_mode = 3
 anchors_preset = 0
@@ -185,24 +203,6 @@ Goods:
 Bads:
 Shits:"
 label_settings = SubResource("LabelSettings_pxn5x")
-
-[node name="strums" type="Node2D" parent="." unique_id=981628250]
-metadata/_edit_use_anchors_ = true
-
-[node name="Strum_Layer" type="CanvasLayer" parent="strums" unique_id=2037664863]
-layer = 2
-offset = Vector2(620, 350)
-transform = Transform2D(1, 0, 0, 1, 620, 350)
-
-[node name="Player Notes" type="Node2D" parent="strums/Strum_Layer" unique_id=1701820447]
-position = Vector2(219, -255)
-script = ExtResource("5_hjbjt")
-
-[node name="Opponent Notes" type="Node2D" parent="strums/Strum_Layer" unique_id=1741890682]
-position = Vector2(-510, -255)
-script = ExtResource("6_o40cs")
-
-[node name="Splashes" type="Node2D" parent="strums/Strum_Layer" unique_id=965221595]
 
 [node name="dialogue" type="Node2D" parent="." unique_id=1305875798]
 

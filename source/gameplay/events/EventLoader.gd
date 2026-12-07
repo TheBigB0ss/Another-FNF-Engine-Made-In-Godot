@@ -7,6 +7,7 @@ var event_index = 0;
 var main_scene = null;
 
 var current_lyric:Lyric;
+var lyric_layer:CanvasLayer;
 
 var bf;
 var dad;
@@ -118,13 +119,19 @@ func trigger_event(event_name, value1, value2):
 		"change song bpm":
 			Conductor.changeBpm(str(value1).to_int());
 			
-func set_lyric(text = "", steps_text = []):
+func set_lyric(text = "", steps_text = ""):
+	if !is_instance_valid(main_scene):
+		return
+		
+	if !is_instance_valid(lyric_layer):
+		lyric_layer = CanvasLayer.new();
+		lyric_layer.offset = Vector2(620.0, 350.0);
+		lyric_layer.layer = 10;
+		main_scene.add_child(lyric_layer);
+		
 	if is_instance_valid(current_lyric):
 		current_lyric.queue_free();
 		current_lyric = null;
-		
-	if !is_instance_valid(main_scene):
-		return
 		
 	var steps = [];
 	
@@ -135,7 +142,7 @@ func set_lyric(text = "", steps_text = []):
 	var lyric = Lyric.new();
 	lyric.position = Vector2(-270, 120.0);
 	lyric.set_size(Vector2(600.0, 100.0));
-	main_scene.hud.add_child(lyric);
+	lyric_layer.add_child(lyric);
 	
 	if !lyric.isSrtText:
 		lyric.set_new_text(text, steps);
