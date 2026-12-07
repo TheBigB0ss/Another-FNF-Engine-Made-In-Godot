@@ -126,7 +126,7 @@ func set_lyric(text = "", steps_text = ""):
 	if !is_instance_valid(lyric_layer):
 		lyric_layer = CanvasLayer.new();
 		lyric_layer.offset = Vector2(620.0, 350.0);
-		lyric_layer.layer = 10;
+		lyric_layer.layer = 3;
 		main_scene.add_child(lyric_layer);
 		
 	if is_instance_valid(current_lyric):

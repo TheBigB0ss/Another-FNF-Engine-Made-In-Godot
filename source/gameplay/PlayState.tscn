@@ -213,7 +213,7 @@ visible = false
 [node name="pause" type="Node2D" parent="." unique_id=556009405]
 
 [node name="Pause_Layer" parent="pause" unique_id=1801196698 instance=ExtResource("13_7gusd")]
-layer = 3
+layer = 4
 visible = false
 
 [node name="voices" type="AudioStreamPlayer" parent="." unique_id=162161933]
