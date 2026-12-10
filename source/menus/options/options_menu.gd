@@ -311,8 +311,8 @@ func update_description():
 	var description = option_data.get("description", "");
 	
 	if typeof(option_data["value"]) == TYPE_BOOL:
-		var value = GlobalOptions.get_value(new_options_array[new_cur_option], options_array[cur_option])
-		description = option_data.get("description_true" if value else "description_false", description)
+		var value = GlobalOptions.get_value(new_options_array[new_cur_option], options_array[cur_option]);
+		description = option_data.get("description_true" if value else "description_false", description);
 		
 	description_text.text = description if !is_on_key_mode else "SELECT NEW KEY";
 	

@@ -19,7 +19,7 @@ extends Node2D
 
 @onready var fileDialog = $FileDialog;
 
-@onready var character_hitbox = $characterHitbox
+@onready var character_hitbox = $characterHitbox;
 
 var cur_pose = 0;
 var character_list = [];
@@ -153,6 +153,7 @@ func update_offset_value(x = 0, y = 0):
 		elif i.character is Sprite2D or i.character is AtlasCharacter or i.character is DeadAtlasCharacter:
 			i.character.position = i.base_position + Vector2(x, y);
 			
+	character_hitbox.update_hitbox(characterGrp.get_child(0));
 	update_anim_label();
 	
 @onready var cross_position = $cross_position;
@@ -186,27 +187,23 @@ func play_anim():
 			i.character.play(i.posesList[cur_pose]);
 			
 func set_rating_pos():
-	if adjusting_rating:
-		$rating_layer.show();
-		$rating_node.show();
-		$offset_layer.hide();
-		$character.hide();
-		$cross.hide();
+	for i in [$rating_layer, $rating_node]:
+		i.visible = adjusting_rating;
 		
-		%rating_x.value = GlobalOptions.ratings_positions["rating"][0];
-		%rating_y.value = GlobalOptions.ratings_positions["rating"][1];
+	for i in [$offset_layer, $character, $cross, $characterHitbox]:
+		i.visible = !adjusting_rating;
 		
-		%combo_x.value = GlobalOptions.ratings_positions["combo"][0];
-		%combo_y.value = GlobalOptions.ratings_positions["combo"][1];
+	if !adjusting_rating:
+		return;
 		
-		%nums_x.value = GlobalOptions.ratings_positions["nums"][0];
-		%nums_y.value = GlobalOptions.ratings_positions["nums"][1];
-	else:
-		$rating_layer.hide();
-		$rating_node.hide();
-		$offset_layer.show();
-		$character.show();
-		$cross.show();
+	var popUps = {
+		"rating": [%rating_x, %rating_y],
+		"combo": [%combo_x, %combo_y],
+		"nums": [%nums_x, %nums_y]
+	};
+	for i in popUps:
+		popUps[i][0].value = GlobalOptions.ratings_positions[i][0];
+		popUps[i][1].value = GlobalOptions.ratings_positions[i][1];
 		
 func mouse_inside(spr):
 	if spr.texture == null or !spr.visible:
@@ -222,41 +219,7 @@ func mouse_inside(spr):
 		mouse.y < spr.global_position.y + size.y / 2
 	);
 	
-var char_scale = Vector2.ZERO;
-func mouse_inside_character(spr):
-	var mouse = get_global_mouse_position();
-	var rect = Rect2();
-	
-	if spr is AnimatedSprite2D:
-		var size = spr.sprite_frames.get_frame_texture(spr.animation, spr.frame).get_size() * spr.scale;
-		rect = Rect2(spr.global_position - size / 2.0, size);
-		char_scale = spr.scale;
-		
-		return rect.has_point(mouse);
-		
-	elif spr is Sprite2D:
-		var size = spr.get_texture().get_size() * spr.scale;
-		rect = Rect2(spr.global_position - size / 2.0, size);
-		char_scale = spr.scale;
-		
-		return rect.has_point(mouse);
-		
-	elif spr is SparrowCharacter or spr is DeadSparrowCharacter:
-		rect = spr.get_rect();
-		char_scale = abs(spr.scale);
-		
-		return rect.has_point(mouse);
-		
-	elif spr is AtlasCharacter or spr is DeadAtlasCharacter:
-		rect = spr.get_rect();
-		char_scale = abs(spr.scale);
-		
-		return rect.has_point(spr.to_local(mouse));
-		
-	return false;
-	
 var pos_change_value = 0;
-
 const CAM_KEYS = {
 	KEY_W: Vector2(0, -20),
 	KEY_S: Vector2(0, 20),
@@ -265,7 +228,7 @@ const CAM_KEYS = {
 };
 
 var is_dragging = false;
-var camera_limit = Vector2(2500, 1500);
+var camera_limit = Vector2(2500, 1800);
 
 func _input(ev):
 	if ev is InputEventMouseButton:
@@ -434,10 +397,10 @@ func _process(delta: float) -> void:
 		GlobalOptions.set_setting("nums_pos", "meta", [%nums_x.value, %nums_y.value, %visible_nums.button_pressed]);
 		
 	else:
-		if !camera.zoom.is_equal_approx(target_zoom):
+		if !camera.zoom.is_equal_approx(newZoom):
 			var last = get_global_mouse_position();
 			
-			camera.zoom = camera.zoom.lerp(target_zoom, 1.0 - exp(-8.0 * delta));
+			camera.zoom = camera.zoom.lerp(newZoom, 1.0 - exp(-8.0 * delta));
 			
 			var current = get_global_mouse_position();
 			camera.position += last - current;
@@ -456,26 +419,21 @@ func _process(delta: float) -> void:
 	pos_change_value = 1 if !Input.is_action_pressed("ui_shift") else 10;
 	
 	var character_data = characterGrp.get_child(0);
-	if Input.is_action_pressed("mouse_click") && !fileDialog.visible && !$offset_layer/offset_tab/helpWindow.visible && !$offset_layer/offset_tab/characterWindow.visible && !$offset_layer/offset_tab/animationWindow.visible:
-		if Input.is_action_pressed("ui_shift"):
-			var mouse = get_global_mouse_position();
-			var character_pos = character_data.global_position;
-			
-			update_cross(mouse.x - character_pos.x, mouse.y - character_pos.y);
-			
-			return;
-			
-		if Input.is_action_just_pressed("mouse_click") && mouse_inside_character(character_data.character):
+	if !fileDialog.visible && !$offset_layer/offset_tab/helpWindow.visible && !$offset_layer/offset_tab/characterWindow.visible && !$offset_layer/offset_tab/animationWindow.visible:
+		if Input.is_action_pressed("mouse_click") && Input.is_action_just_pressed("mouse_click") && character_hitbox.mouse_inside():
 			dragging_character = true;
 			
-	if Input.is_action_just_released("mouse_click"):
-		dragging_character = false;
-		
+		if Input.is_action_just_released("mouse_click"):
+			dragging_character = false;
+			
+		if Input.is_action_pressed("mouse_right_click"):
+			update_cross(get_global_mouse_position().x - character_data.global_position.x, get_global_mouse_position().y - character_data.global_position.y);
+			
 	if dragging_character && !fileDialog.visible:
 		var mouse = characterGrp.to_local(get_global_mouse_position());
 		
-		%x_offset.value = mouse.x / char_scale.x;
-		%y_offset.value = mouse.y / char_scale.y;
+		%x_offset.value = mouse.x / abs(character_data.character.scale.x);
+		%y_offset.value = mouse.y / abs(character_data.character.scale.y);
 		
 		return;
 		
@@ -545,14 +503,11 @@ func update_anim_label():
 				
 			animationLabel.text += "%s: (%s, %s)\n" % [i.animList[j], offset_array[j][0], offset_array[j][1]];
 			
-var min_zoom = 0.2;
-var max_zoom = 5.0;
-var target_zoom = Vector2.ONE;
-
+var newZoom = Vector2.ONE;
 func change_zoom(val):
-	target_zoom += Vector2.ONE * val;
-	target_zoom.x = clamp(target_zoom.x, min_zoom, max_zoom);
-	target_zoom.y = clamp(target_zoom.y, min_zoom, max_zoom);
+	newZoom += Vector2.ONE * val;
+	newZoom.x = clamp(newZoom.x, 0.2, 5.0);
+	newZoom.y = clamp(newZoom.y, 0.2, 5.0);
 	
 func addCharToList():
 	var charList = [];

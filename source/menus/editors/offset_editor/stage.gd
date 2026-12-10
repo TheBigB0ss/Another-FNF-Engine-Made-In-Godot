@@ -1,6 +1,6 @@
 extends Control
 
-@export var cell_size = 56.0;
+@export var cell_size = 160.0;
 
 func _ready() -> void:
 	scale = Vector2.ONE;

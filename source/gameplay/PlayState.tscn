@@ -149,9 +149,9 @@ tint_under = Color(0.0885599, 0.08855992, 0.08855987, 1)
 
 [node name="timeLabel" type="Label" parent="hud/Hud_Layer" unique_id=1238761713]
 texture_filter = 1
-offset_left = -180.0
+offset_left = -195.0
 offset_top = -340.0
-offset_right = 7942.749
+offset_right = 7927.749
 offset_bottom = 104.0
 scale = Vector2(0.0489982, 0.0487552)
 text = "0:00/0:00"

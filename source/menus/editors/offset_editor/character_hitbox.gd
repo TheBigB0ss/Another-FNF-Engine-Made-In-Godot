@@ -33,3 +33,6 @@ func update_hitbox(character):
 	
 	queue_redraw();
 	
+func mouse_inside():
+	return rect.has_point(get_local_mouse_position());
+	
