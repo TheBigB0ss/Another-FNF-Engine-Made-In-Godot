@@ -638,8 +638,8 @@ func _process(delta):
 			var snap_size = (grid_size * 4.0) / float(snap);
 			snapped_y = floor(grid.get_local_mouse_position().y / snap_size) * snap_size;
 			
-		selection.position = selection.get_parent().to_local(grid.to_global(Vector2(floor(grid.get_local_mouse_position().x / grid_size) * grid_size + 20, snapped_y)));
-		selection.position.y += 20;
+		selection.global_position.x = grid.global_position.x + floor(grid.get_local_mouse_position().x / grid_size) * grid_size + 20;
+		selection.global_position.y = grid.global_position.y + snapped_y + 20;
 		
 		if selectionRect.selectionRect == Rect2():
 			Global.update_cursor("cell");
