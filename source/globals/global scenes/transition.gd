@@ -44,7 +44,7 @@ func spawnStickers():
 	while stickersGrp.get_child_count() < max_amount:
 		await get_tree().create_timer(0.015).timeout;
 		if can_show_stickers:
-			Sound.playAudio("stickerSounds/keyClick%s"%[randi_range(1, 8)]);
+			Sound.playAudio("stickerSounds/keyClick%s"%[randi_range(1, 8)], false, Node.PROCESS_MODE_ALWAYS);
 			
 		var random_sticker = stickersArray.pick_random();
 		
@@ -70,7 +70,7 @@ func removeStickers():
 	while stickersGrp.get_child_count() > 0:
 		await get_tree().create_timer(0.01).timeout;
 		if can_show_stickers:
-			Sound.playAudio("stickerSounds/keyClick%s"%[randi_range(1, 8)], false);
+			Sound.playAudio("stickerSounds/keyClick%s"%[randi_range(1, 8)], false, Node.PROCESS_MODE_ALWAYS);
 			
 		var removed_child = stickersGrp.get_child(0);
 		stickersGrp.remove_child(removed_child);

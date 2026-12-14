@@ -29,9 +29,9 @@ script = ExtResource("1_vft5f")
 [node name="stage" type="Control" parent="." unique_id=1132086132]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -5854.0
+offset_left = -5383.0
 offset_top = -3404.0
-offset_right = 6625.0
+offset_right = 7096.0
 offset_bottom = 4220.0
 script = ExtResource("2_125xj")
 

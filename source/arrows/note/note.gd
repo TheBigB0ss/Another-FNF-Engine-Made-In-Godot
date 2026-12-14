@@ -207,7 +207,7 @@ func _ready():
 		
 	var noteAlpha = 1.0;
 	if !isChartNote && GlobalOptions.updated_hud != "classic hud":
-		noteAlpha = 0.5;
+		noteAlpha = 0.75;
 		
 	noteLine.modulate.a = noteAlpha;
 	

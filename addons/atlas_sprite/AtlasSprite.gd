@@ -153,12 +153,7 @@ func reload():
 		var sprite_name = str(frameData["name"]);
 		
 		atlas[sprite_name] = {
-			"sprite_rect": Rect2(
-				frameData["x"],
-				frameData["y"],
-				frameData["w"],
-				frameData["h"]
-			),
+			"sprite_rect": Rect2(frameData["x"], frameData["y"], frameData["w"], frameData["h"]),
 			"sprite_rotated": frameData["rotated"]
 		};
 		
@@ -262,6 +257,7 @@ func draw_symbol(element, layer, index, elementTransform, key = " ", current_fra
 	
 	var ff = int(elementData.get("FF", 0));
 	var loop_mode = elementData.get("LP", "SF");
+	
 	match loop_mode:
 		"LP":
 			symbol_frame = wrapi(ff + (current_frame - starter_frame), 0, symbol_total_frames);
@@ -301,7 +297,7 @@ func create_sprite(data, keyID, index, spriteTransform, blendID = 0, color = nul
 	var rect = atlas[imgId]["sprite_rect"];
 	var rotated = atlas[imgId]["sprite_rotated"];
 	
-	var rid: RID
+	var rid: RID;
 	if !symbols_elements.has(id):
 		rid = RenderingServer.canvas_item_create();
 		RenderingServer.canvas_item_set_parent(rid, canvas_root);
@@ -413,7 +409,7 @@ func getJsonData(data):
 	return jsonData.get_data();
 	
 func play(anim):
-	if anim == " " or anim == "" or anim == "NONE":
+	if anim.is_empty() or anim == "NONE":
 		start_frame = 0;
 		timer = 0;
 		frame = 0;
@@ -430,6 +426,9 @@ func play(anim):
 	
 	if anim_data == null:
 		return;
+		
+	if centered:
+		center_symbols();
 		
 	animation_change.emit(anim);
 	
@@ -577,14 +576,14 @@ func get_symbol_info(symbol_name, only_visible = false):
 		if symbols_info[i]["symbol_name"] != symbol_name:
 			continue
 			
-		if only_visible:
+		if only_visible && !visible_symbols.get(symbols_info[i]["symbol_name"]):
 			continue;
 			
 		return {
-			"rid": symbols_elements[i],
-			"rect": symbols_info[i]["rect"],
-			"transform": symbols_info[i]["transform"],
-			"visible": visible_symbols.get(symbols_info[i]["symbol_name"])
+			"symbol": symbols_elements[i],
+			"symbol rect": symbols_info[i]["rect"],
+			"symbol transform": symbols_info[i]["transform"],
+			"symbol visible": visible_symbols.get(symbols_info[i]["symbol_name"])
 		};
 		
 	return null;
@@ -592,6 +591,22 @@ func get_symbol_info(symbol_name, only_visible = false):
 func set_symbol_visible(symbol_name, value):
 	visible_symbols[symbol_name] = value;
 	update_symbol_visibility();
+	
+func get_layer(layer_name, symbol_name = ""):
+	var layers = [];
+	
+	if symbol_name.is_empty():
+		layers = animationData["AN"]["TL"]["L"];
+	else:
+		var symbolID = symbol_data.get(symbol_name, {});
+		var symbolTimeline = symbolID.get("TL", {});
+		layers = symbolTimeline.get("L", []);
+		
+	for newLayer in layers:
+		if newLayer.get("LN", "") == layer_name:
+			return newLayer;
+			
+	return {};
 	
 func update_symbol_visibility():
 	for id in symbols_info:

@@ -97,11 +97,11 @@ func _input(ev):
 		
 	if ev.keycode == GlobalOptions.get_key("ui_down") && !ev.echo:
 		change_opt(1);
-		Sound.playAudio("scrollMenu");
+		Sound.playAudio("scrollMenu", false, Node.PROCESS_MODE_ALWAYS);
 		
 	elif ev.keycode == GlobalOptions.get_key("ui_up") && !ev.echo:
 		change_opt(-1);
-		Sound.playAudio("scrollMenu");
+		Sound.playAudio("scrollMenu", false, Node.PROCESS_MODE_ALWAYS);
 		
 	var rightKey = (ev.keycode == GlobalOptions.get_key("ui_right"));
 	var leftKey = (ev.keycode == GlobalOptions.get_key("ui_left"));

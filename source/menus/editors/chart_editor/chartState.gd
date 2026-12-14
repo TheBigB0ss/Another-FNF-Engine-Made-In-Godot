@@ -36,6 +36,9 @@ extends Node2D
 var curselected_note = [];
 var curselected_event = []:
 	set(value):
+		if curselected_event == value:
+			return;
+			
 		curselected_event = value;
 		refresh_events_list();
 		
@@ -165,7 +168,10 @@ func _ready():
 	
 	grid.GRID_SIZE = grid_size;
 	grid.grid_Y_size = SongData.songSections.size();
-	try_redraw(9, 45);
+	
+	grid._redraw_grid(9);
+	grid.queue_redraw();
+	song_line.size.x = 45;
 	
 	Conductor.reset();
 	Conductor.changeBpm(SongData.songBpm);
@@ -257,6 +263,7 @@ var isHolding = false;
 var scroll_position = 0.0;
 var new_scroll_position = 0.0;
 var last_scroll_position = 0.0;
+
 func _input(ev):
 	if ev is InputEventMouseButton:
 		match ev.button_index:
@@ -306,7 +313,7 @@ func _input(ev):
 				notesSelected.clear();
 				
 				SongData.reload_section();
-				refresh_sections();
+				refresh_section();
 				
 			KEY_Q:
 				if !curselected_note.is_empty():
@@ -396,48 +403,51 @@ func mouse_inside(spr):
 func mouse_inside_sustain(note):
 	var mouse_y = notes.get_local_mouse_position().y;
 	var end_y = note.position.y + note.sustainLength * grid_size / chartStepCrochet;
-	
 	return absf(mouse_y - end_y) <= 12.0;
-	
-func try_redraw(tileShit, songLineSize):
-	grid._redraw_grid(tileShit);
-	grid.queue_redraw();
-	song_line.size.x = songLineSize;
 	
 func update_song(scroll, update_time = false):
 	if scroll == 0:
 		return;
 		
-	selectionRect.selectionRect = Rect2();
-	selectionRect.queue_redraw();
-	
+	if selectionRect.selectionRect != Rect2():
+		selectionRect.selectionRect = Rect2();
+		selectionRect.queue_redraw();
+		
 	if update_time:
 		Conductor.getSongTime = scroll;
 	else:
 		Conductor.getSongTime += scroll;
 		
-	Conductor.getSongTime = clamp(Conductor.getSongTime, 0.0, VocalManager.songLength*1000.0);
+	Conductor.getSongTime = clampf(Conductor.getSongTime, 0.0, VocalManager.songLength * 1000.0);
 	
-	var new_section = Conductor.get_section(Conductor.getSongTime);
+	var new_section = clamp(Conductor.get_section(Conductor.getSongTime), 0, SongData.songSections.size() - 1);
 	
 	if new_section != curSection:
-		if Conductor.get_section(Conductor.getSongTime) != new_section:
-			curSection = clampi(new_section, 0, SongData.songSections.size() - 1);
-			
-			load_section();
-			update_chart_status();
-			
-	var song_time = Conductor.getSongTime / 1000.0;
-	
-	voices.play(song_time);
-	inst.play(song_time);
-	
+		curSection = new_section;
+		load_section();
+		update_chart_status();
+		
+	if inst.playing or voices.playing:
+		seek_audio(Conductor.getSongTime / 1000.0);
+		
 	is_playing = false;
-	inst.stream_paused = true;
-	voices.stream_paused = true;
 	
 	check_song_progress();
 	update_hud_position();
+	
+func seek_audio(song_time):
+	if inst.playing:
+		inst.seek(song_time);
+	else:
+		inst.play(song_time);
+		
+	if voices.playing:
+		voices.seek(song_time);
+	else:
+		voices.play(song_time);
+		
+	inst.stream_paused = true;
+	voices.stream_paused = true;
 	
 func check_song_progress():
 	if floor(Conductor.getSongTime/1000) >= VocalManager.songLength:
@@ -525,8 +535,16 @@ func _process(delta):
 	update_audio_volume();
 	
 	scroll_position = lerpf(scroll_position, new_scroll_position, 1.0 - exp(-18.0 * delta));
-	if absf(scroll_position - last_scroll_position) > 0.01:
-		update_song(scroll_position - last_scroll_position);
+	
+	var scroll_delta = scroll_position - last_scroll_position;
+	if absf(scroll_delta) > 0.01:
+		update_song(scroll_delta, false);
+		
+		inst.volume_db = -80.0;
+		voices.volume_db = -80.0;
+	else:
+		inst.volume_db = -80.0 if %mute_inst.button_pressed else 0.0;
+		voices.volume_db = -80.0 if %mute_vocals.button_pressed else 0.0;
 	last_scroll_position = scroll_position;
 	
 	selection.visible = grid.mouse_inside_grid();
@@ -544,10 +562,9 @@ func _process(delta):
 		if note_pos >= 0 && note_pos <= 8:
 			if Input.is_action_just_pressed("mouse_click") && grid.mouse_inside_grid() && !grab_notes:
 				if note_pos < 8:
-					var lane = int(note_pos) % 4;
 					var found = false;
 					for i in SongData.get_note_array(int(note_pos)):
-						if is_equal_approx(i[0], strumTime) && int(i[1]) == int(lane):
+						if is_equal_approx(i[0], strumTime) && int(i[1]) == int(note_pos) % 4:
 							delete_note(note_pos, i);
 							found = true;
 							break;
@@ -615,14 +632,13 @@ func _process(delta):
 	update_chart_info();
 	
 	if grid.mouse_inside_grid() && !is_mouse_inside_ui():
-		var local_mouse = grid.get_local_mouse_position();
-		var snapped_y = local_mouse.y;
+		var snapped_y = grid.get_local_mouse_position().y;
 		
 		if snap != 0:
 			var snap_size = (grid_size * 4.0) / float(snap);
-			snapped_y = floor(local_mouse.y / snap_size) * snap_size;
+			snapped_y = floor(grid.get_local_mouse_position().y / snap_size) * snap_size;
 			
-		selection.position = selection.get_parent().to_local(grid.to_global(Vector2(floor(local_mouse.x / grid_size) * grid_size + 20, snapped_y)));
+		selection.position = selection.get_parent().to_local(grid.to_global(Vector2(floor(grid.get_local_mouse_position().x / grid_size) * grid_size + 20, snapped_y)));
 		selection.position.y += 20;
 		
 		if selectionRect.selectionRect == Rect2():
@@ -644,24 +660,28 @@ func _process(delta):
 		timeBar.value = Conductor.getSongTime;
 		
 	if is_playing:
-		var songTime = (Conductor.getSongTime - Conductor.section_start_time(curSection));
 		for note in arrayNotes:
-			if note == null:
-				continue;
+			if !is_instance_valid(note):
+				continue
 				
-			var force_play = (songTime - note.strumTime >= 0 && songTime - note.strumTime < note.sustainLength) if note.sustainLength > 0 else abs(songTime - note.strumTime) <= 10;
+			var force_play = false;
+			
+			if note.sustainLength > 0.0:
+				force_play = (Conductor.getSongTime - sectionStartTime - note.strumTime) >= 0.0 && (Conductor.getSongTime - sectionStartTime - note.strumTime) < note.sustainLength;
+			else:
+				force_play = abs(Conductor.getSongTime - sectionStartTime - note.strumTime) <= 10.0;
+				
 			if force_play:
 				var character = chartBf if note.chart_player else chartEnemy;
 				character._playAnim(singAnims[note.noteData % 4]);
 				
-			if note.gotHit:
-				if songTime < note.strumTime:
-					note.gotHit = false;
-					
-			elif songTime >= note.strumTime:
-				note.gotHit = true;
+			var is_hit = (Conductor.getSongTime - sectionStartTime - note.strumTime) >= 0.0;
+			
+			if note.gotHit != is_hit:
+				note.gotHit = is_hit;
+				note.modulate.a = 0.5 if is_hit else 1.0;
 				
-			if abs(songTime - note.strumTime) <= 10:
+			if abs(Conductor.getSongTime - sectionStartTime - note.strumTime) <= 10.0:
 				if note.chart_player:
 					if %player_sound_hit.button_pressed:
 						Sound.playAudio("hitNotePlayer", false, Node.PROCESS_MODE_ALWAYS);
@@ -669,8 +689,6 @@ func _process(delta):
 				elif %opponent_sound_hit.button_pressed:
 					Sound.playAudio("hitNoteOpponent", false, Node.PROCESS_MODE_ALWAYS);
 					
-			note.modulate.a = 0.5 if note.gotHit else 1.0;
-			
 	if !curselected_note.is_empty():
 		if !resizing_note_sustain:
 			for note in arrayNotes:
@@ -817,7 +835,7 @@ func load_section():
 			
 	sectionLoaded = true;
 	
-func refresh_sections():
+func refresh_section():
 	var sections = loadSec.keys().duplicate();
 	
 	for i in sections:
@@ -825,7 +843,7 @@ func refresh_sections():
 		
 	for i in sections:
 		load_new_section(i);
-		
+	
 func reload_section(end, start):
 	var timeDiference = end - start;
 	
@@ -895,32 +913,25 @@ func load_new_section(sec):
 		
 func unload_section(sec):
 	if !loadSec.has(sec):
-		return;
+		return
 		
 	var notes_to_remove = loadSec[sec]["notes"];
 	var events_to_remove = loadSec[sec]["event"];
 	
+	var removedNotes = [];
+	
 	for note in notes_to_remove:
+		removedNotes.append(note);
 		if is_instance_valid(note):
 			note.queue_free();
 			
 	for event in events_to_remove:
+		removedNotes.append(event);
 		if is_instance_valid(event):
 			event.queue_free();
 			
-	var refreshedNotes = [];
-	var refreshedEvents = [];
-	
-	for note in arrayNotes:
-		if is_instance_valid(note) && !notes_to_remove.has(note):
-			refreshedNotes.append(note);
-			
-	for event in arrayEventNotes:
-		if is_instance_valid(event) && !events_to_remove.has(event):
-			refreshedEvents.append(event);
-			
-	arrayNotes = refreshedNotes;
-	arrayEventNotes = refreshedEvents;
+	arrayNotes = arrayNotes.filter(func(note): return !removedNotes.has(note));
+	arrayEventNotes = arrayEventNotes.filter(func(event): return !removedNotes.has(event));
 	
 	loadSec.erase(sec);
 	
@@ -994,7 +1005,7 @@ func add_event_note(strumtime, noteData):
 	SongData.songEvents.append(new_note);
 	curselected_event = new_note;
 	SongData.reload_section();
-	refresh_sections();
+	refresh_section();
 	
 func add_note(strumtime, noteData, _sustain, type):
 	save_history();
@@ -1012,14 +1023,14 @@ func add_note(strumtime, noteData, _sustain, type):
 	SongData.get_note_array(noteData).append(new_note);
 	if duet_notes:
 		var duet = new_note.duplicate(true);
-		duet[1] = int(duet[1] + 4)%8;
+		duet[1] = int(duet[1] + 4) % 8;
 		SongData.get_note_array(duet[1]).append(duet);
 		
 	curselected_note = new_note;
 	%note_sustain_lenght.value = curselected_note[2];
 	
 	SongData.reload_section();
-	refresh_sections();
+	refresh_section();
 	
 func delete_note(noteData, note):
 	save_history();
@@ -1030,7 +1041,7 @@ func delete_note(noteData, note):
 	SongData.get_note_array(noteData).erase(note);
 	
 	SongData.reload_section();
-	refresh_sections();
+	refresh_section();
 	
 func delete_event_note(note):
 	save_history();
@@ -1041,7 +1052,7 @@ func delete_event_note(note):
 	SongData.songEvents.erase(note);
 	
 	SongData.reload_section();
-	refresh_sections();
+	refresh_section();
 	
 func loadJson(song, difficulty = "", new_chart = null):
 	%song_name.text = song;
@@ -1113,6 +1124,7 @@ func select_option(curCharacterOption, curCharacter):
 	for i in curCharacterOption.get_item_count():
 		if curCharacterOption.get_item_text(i) == curCharacter:
 			curCharacterOption.select(i);
+			
 		if curCharacter == null or curCharacter == "":
 			curCharacterOption.select(characterList.size()-1);
 			
@@ -1217,7 +1229,7 @@ func paste_section():
 		noteArray.append(note);
 		
 	SongData.reload_section();
-	refresh_sections();
+	refresh_section();
 	
 func set_audio(song_name, diff = ""):
 	VocalManager.load_audio(song_name.to_lower(), diff.to_lower(), inst, voices);
@@ -1258,7 +1270,7 @@ func _on_new_bpm_value_changed(value):
 	
 func _on_clear_section_pressed() -> void:
 	SongData.clear_section(curSection);
-	refresh_sections();
+	refresh_section();
 	
 func _on_add_section_pressed() -> void:
 	add_null_section();
@@ -1498,7 +1510,7 @@ func restore_history(newHistory):
 	curselected_note = [];
 	
 	SongData.reload_section();
-	refresh_sections();
+	refresh_section();
 	
 func undo():
 	if undo_array.is_empty():

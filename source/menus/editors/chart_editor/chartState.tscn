@@ -184,11 +184,11 @@ icon_alignment = 1
 
 [node name="BarSlider" type="Control" parent="chart_UI/chart_objs/infos" unique_id=1246936284]
 anchors_preset = 0
-offset_left = 432.0
-offset_top = 1277.0
-offset_right = 472.0
-offset_bottom = 1317.0
-scale = Vector2(0.695, 0.695)
+offset_left = 447.00003
+offset_top = 1274.0
+offset_right = 487.00003
+offset_bottom = 1314.0
+scale = Vector2(0.6, 0.6)
 script = ExtResource("7_mqlbf")
 metadata/_custom_type_script = "uid://bbfxkbn26igir"
 
@@ -682,7 +682,6 @@ scale = Vector2(0.63, 0.63)
 export_name = null
 export_fps = null
 export_loop = null
-frame = 1
 fps = 16.0
 anims_data = {
 "down": {
@@ -722,7 +721,7 @@ scale = Vector2(0.805, 0.805)
 export_name = null
 export_fps = null
 export_loop = null
-frame = 1
+frame = 0
 
 [node name="minimap" type="Control" parent="chart_UI" unique_id=572628906]
 layout_mode = 3
