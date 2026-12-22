@@ -177,9 +177,9 @@ position = Vector2(0, 120)
 
 [node name="scoreLabel" type="Label" parent="hud/Hud_Layer" unique_id=1862258188]
 texture_filter = 1
-offset_left = -295.0
+offset_left = -290.99997
 offset_top = 315.0
-offset_right = 14093.0
+offset_right = 14097.0
 offset_bottom = 661.0
 scale = Vector2(0.045, 0.045)
 text = "Score: 100000    Misses: 000    Rating: ??? (100.00)     Rank: SFC"

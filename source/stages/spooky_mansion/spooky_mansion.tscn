@@ -1,27 +1,39 @@
 [gd_scene format=3 uid="uid://c7hg6iptjhdx5"]
 
 [ext_resource type="Script" uid="uid://bj1clr4af1fa" path="res://source/stages/spooky_mansion/spooky_mansion.gd" id="1_o8rk7"]
-[ext_resource type="Script" uid="uid://dk0iqkss82o73" path="res://addons/sparrow_sprite/SparrowSprite.gd" id="2_mg1sa"]
-[ext_resource type="Texture2D" uid="uid://ccfdgkjaxa38t" path="res://assets/stages/week2/halloween_bg.png" id="3_mg1sa"]
+[ext_resource type="Script" uid="uid://b34ctedtr57xe" path="res://addons/atlas_sprite/AtlasSprite.gd" id="2_00n6q"]
 
 [node name="SpookyMansion" type="Node2D" unique_id=1749571213]
 script = ExtResource("1_o8rk7")
 
-[node name="bg" type="Node2D" parent="." unique_id=17802170]
-position = Vector2(638, 634)
-scale = Vector2(1.205, 1.205)
-script = ExtResource("2_mg1sa")
-texture = ExtResource("3_mg1sa")
-data_path = "res://assets/stages/week2/halloween_bg.xml"
-anims_data = {
-"halloweem bg": {
-"fps": 16.0,
-"loop": true
-},
-"halloweem bg lightning strike": {
-"fps": 23.0,
-"loop": false
+[node name="bg" type="Node2D" parent="." unique_id=1523550266]
+position = Vector2(736.00006, 572)
+scale = Vector2(1.165, 1.165)
+script = ExtResource("2_00n6q")
+path = "res://assets/stages/week2/halloween_bg"
+frame = 34
+anim_looped = {
+"": false,
+"static": false,
+"thunder": false
 }
+visible_symbols = {
+"Bitmap 2": true,
+"Bitmap 3": true,
+"Bitmap 4": true,
+"Bitmap 5": true,
+"Bitmap 6": true,
+"Symbol 1": true,
+"Symbol 2": true,
+"Symbol 3": true,
+"Symbol 4": true,
+"Symbol 5": true,
+"Symbol 6": true,
+"bg color": true,
+"bg shadows": true,
+"halloweem bg lightning strike": true,
+"window": true,
+"window flash": true
 }
 animation = 0
-metadata/_custom_type_script = "uid://dk0iqkss82o73"
+metadata/_custom_type_script = "uid://b34ctedtr57xe"

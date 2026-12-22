@@ -4,6 +4,7 @@ extends Node2D
 @onready var cur_anim_text = $offset_layer/offset_tab/animationWindow/current_anim;
 @onready var cur_frame_text = $offset_layer/offset_tab/animationWindow/current_frame;
 @onready var pos_cross = $cross;
+@onready var ghost_anim = $ghost;
 
 @onready var frame_slider = $offset_layer/offset_tab/animationWindow/frames_ui/AnimationSlider;
 
@@ -93,6 +94,8 @@ func change_character(charID = 0):
 	
 	var poses = get_char_json(character_name);
 	
+	ghost_anim.create_ghost_anim(charID);
+	
 	for i in characterGrp.get_children():
 		%color_text.color = Color(i.charData["HealthBarColor"]).to_html();
 		
@@ -112,6 +115,9 @@ func change_character(charID = 0):
 		update_cross(i.charData["cameraPos"][0], i.charData["cameraPos"][1])
 		update_scale_value(i.charData["scale"][0], i.charData["scale"][1]);
 		flip_char(i.charData["FlipX"], i.charData["FlipY"]);
+		
+		ghost_anim.animList = character.posesList;
+		$offset_layer/offset_tab.load_ghost_anims();
 		
 		while offset_count < character.animList.size():
 			var pose = {};
@@ -150,10 +156,16 @@ func update_offset_value(x = 0, y = 0):
 		if i.character is AnimatedSprite2D or i.character is SparrowCharacter or i.character is DeadSparrowCharacter:
 			i.character.offset = Vector2(x, y);
 			
-		elif i.character is Sprite2D or i.character is AtlasCharacter or i.character is DeadAtlasCharacter:
+		elif i.character is AtlasCharacter or i.character is DeadAtlasCharacter:
+			i.character.set_symbol_offset(Vector2(x, y));
+			
+		elif i.character is Sprite2D:
 			i.character.position = i.base_position + Vector2(x, y);
 			
 	character_hitbox.update_hitbox(characterGrp.get_child(0));
+	
+	characterData[cur_pose]["Offset"] = offset_array[cur_pose].duplicate();
+	
 	update_anim_label();
 	
 @onready var cross_position = $cross_position;
@@ -258,6 +270,7 @@ func _input(ev):
 		KEY_TAB:
 			adjusting_rating = !adjusting_rating;
 			set_rating_pos();
+			
 		KEY_ESCAPE:
 			Global.update_cursor("default");
 			if !SongData.isPlaying:
@@ -432,8 +445,11 @@ func _process(delta: float) -> void:
 	if dragging_character && !fileDialog.visible:
 		var mouse = characterGrp.to_local(get_global_mouse_position());
 		
-		%x_offset.value = mouse.x / abs(character_data.character.scale.x);
-		%y_offset.value = mouse.y / abs(character_data.character.scale.y);
+		offset_array[cur_pose][0] = floor(mouse.x / abs(character_data.character.scale.x));
+		offset_array[cur_pose][1] = floor(mouse.y / abs(character_data.character.scale.y));
+		
+		update_offset_value(offset_array[cur_pose][0], offset_array[cur_pose][1]);
+		character_hitbox.update_hitbox(characterGrp.get_child(0));
 		
 		return;
 		
@@ -506,6 +522,7 @@ func update_anim_label():
 var newZoom = Vector2.ONE;
 func change_zoom(val):
 	newZoom += Vector2.ONE * val;
+	
 	newZoom.x = clamp(newZoom.x, 0.2, 5.0);
 	newZoom.y = clamp(newZoom.y, 0.2, 5.0);
 	

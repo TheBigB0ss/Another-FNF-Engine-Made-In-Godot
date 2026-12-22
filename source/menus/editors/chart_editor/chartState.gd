@@ -545,6 +545,7 @@ func _process(delta):
 	else:
 		inst.volume_db = -80.0 if %mute_inst.button_pressed else 0.0;
 		voices.volume_db = -80.0 if %mute_vocals.button_pressed else 0.0;
+		
 	last_scroll_position = scroll_position;
 	
 	selection.visible = grid.mouse_inside_grid();
@@ -600,13 +601,13 @@ func _process(delta):
 			voices.seek(Conductor.getSongTime / 1000);
 			last_song_seek = Time.get_ticks_msec();
 			
-		var new_section = Conductor.get_section(Conductor.getSongTime)
+		var new_section = Conductor.get_section(Conductor.getSongTime);
 		
 		if new_section != curSection:
-			curSection = clampi(new_section, 0, SongData.songSections.size() - 1)
+			curSection = clampi(new_section, 0, SongData.songSections.size() - 1);
 			
 			load_section()
-			update_chart_status()
+			update_chart_status();
 			
 		check_song_progress();
 		update_hud_position();
@@ -843,7 +844,7 @@ func refresh_section():
 		
 	for i in sections:
 		load_new_section(i);
-	
+		
 func reload_section(end, start):
 	var timeDiference = end - start;
 	

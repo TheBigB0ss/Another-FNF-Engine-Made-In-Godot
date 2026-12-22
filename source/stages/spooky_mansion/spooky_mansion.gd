@@ -8,7 +8,8 @@ var lightningStrikeOffset = 8;
 func _ready():
 	resetLightning();
 	
-	lightningBgAnim.play("halloweem bg");
+	lightningBgAnim.set_symbol_visible("Bitmap 5", false);
+	lightningBgAnim.play("static");
 	lightningBgAnim.animation_finished.connect(_on_spooky_bg_animation_finished);
 	
 func beat_hit(beat):
@@ -22,7 +23,8 @@ func lightning(playSound = true, beat = 0):
 	if playSound:
 		Sound.playAudio("thunder_%s"%[randi_range(1, 2)]);
 		
-	lightningBgAnim.play("halloweem bg lightning strike");
+	lightningBgAnim.set_symbol_visible("Bitmap 5", true);
+	lightningBgAnim.play("thunder");
 	
 	lightningStrikeBeat = beat;
 	lightningStrikeOffset = randi_range(8, 24);
@@ -38,7 +40,8 @@ func lightning(playSound = true, beat = 0):
 			game.gf._playAnim("scared");
 			
 func _on_spooky_bg_animation_finished() -> void:
-	lightningBgAnim.play("halloweem bg");
+	lightningBgAnim.set_symbol_visible("Bitmap 5", false);
+	lightningBgAnim.play("static");
 	
 func resetLightning():
 	lightningStrikeBeat = 0;

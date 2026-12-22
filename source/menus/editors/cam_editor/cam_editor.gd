@@ -131,7 +131,7 @@ func _input(ev):
 			KEY_LEFT:
 				camera.offset.x -= 20;
 				
-		return
+		return;
 		
 	if ev.keycode == KEY_SPACE:
 		play_song();

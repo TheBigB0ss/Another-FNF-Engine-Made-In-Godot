@@ -86,8 +86,8 @@
 	"anim type": 3,
 	"camera follow pos": false,
 	"cameraPos": [
-		20.0,
-		-60.0
+		220.0,
+		-150.0
 	],
 	"isPlayer": false,
 	"scale": [

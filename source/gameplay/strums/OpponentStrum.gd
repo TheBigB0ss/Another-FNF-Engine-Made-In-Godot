@@ -11,6 +11,7 @@ var offSetShit = 105;
 };
 var strumNode = null;
 var noteNode = null;
+var strum_background:ColorRect;
 
 var chart = {};
 var notesList = [];
@@ -28,6 +29,13 @@ func _ready() -> void:
 	
 	noteNode = Node2D.new();
 	add_child(noteNode);
+	
+	strum_background = ColorRect.new();
+	strum_background.color = Color(0.0, 0.0, 0.0);
+	strum_background.modulate.a = GlobalOptions.strum_background_alpha;
+	strum_background.mouse_filter = Control.MOUSE_FILTER_IGNORE;
+	add_child(strum_background);
+	move_child(strum_background, 0);
 	
 	for i in notes.size():
 		var strumNote = Note.new();
@@ -48,6 +56,8 @@ func _ready() -> void:
 		
 		strumNote.strumNote.play(str(notes[i], "Static"));
 		
+	update_strum_background();
+	
 	if !skipIntro:
 		notesAppears();
 	else:
@@ -64,6 +74,11 @@ func _ready() -> void:
 	array_notes.sort_custom(func(a,b): return a[0]<b[0]);
 	
 	self.visible = !Global.is_on_mobile;
+	
+func update_strum_background():
+	var note_size = strumArray[0].get_rect().size * strumArray[0].scale;
+	strum_background.position = Vector2((strumArray[0].position.x - note_size.x / 2) - 60, (strumArray[0].position.y - note_size.y) - 120);
+	strum_background.size = Vector2((strumArray[strumArray.size() - 1].position.x - strumArray[0].position.x + note_size.x) + 120, 900);
 	
 var spawnId = 0;
 var notes_to_delete = [];

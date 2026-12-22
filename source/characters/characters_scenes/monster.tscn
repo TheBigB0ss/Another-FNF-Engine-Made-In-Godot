@@ -1,25 +1,64 @@
 [gd_scene format=3 uid="uid://d0kcxyy0hl5jp"]
 
-[ext_resource type="Script" uid="uid://ctudout6jcg6p" path="res://source/characters/characters_scripts/Character.gd" id="1_0xr5h"]
-[ext_resource type="SpriteFrames" uid="uid://fcr63sgo3vqe" path="res://assets/images/characters/monster.res" id="2_4pr28"]
+[ext_resource type="Script" uid="uid://cdngmavk6ytjx" path="res://source/characters/characters_scripts/AtlasCharacter.gd" id="1_4e6ck"]
 
-[node name="monster" type="Node2D" unique_id=628367109]
-script = ExtResource("1_0xr5h")
+[node name="monster" type="Node2D" unique_id=1401270603]
+script = ExtResource("1_4e6ck")
 json_path = "res://assets/data/characters/monster.json"
-healthBar_Color = Color(1, 0.9411765, 0, 1)
-animTimes = {
-"idle dance": [2, 5],
-"singDown": [2, 5],
-"singLeft": [2, 5],
-"singRight": [2, 5],
-"singUp": [2, 5]
-}
-anim_type = 3
+animation = 6
+anim_type = 2
 have_death_animation = false
-
-[node name="character" type="AnimatedSprite2D" parent="." unique_id=1826739566]
-sprite_frames = ExtResource("2_4pr28")
-animation = &"monster idle"
+idle_type = 2
+frame_count = 2.4
+path = "res://assets/images/characters/monster"
 frame = 14
-frame_progress = 1.0
-offset = Vector2(-85, -50)
+limit = 15
+anim_looped = {
+"": false,
+"Down": false,
+"Down Hold": false,
+"Idle": false,
+"Idle Hold": false,
+"Left": false,
+"Left Hold": false,
+"NONE": false,
+"Right": false,
+"Right Hold": false,
+"Up": false,
+"Up Hold": false
+}
+visible_symbols = {
+"Down face": true,
+"Monster Right note": true,
+"Monster body idle": true,
+"Monster left note": false,
+"UP face": true,
+"body hold right": true,
+"body in place 1": true,
+"body left hold": true,
+"down body hold": true,
+"down face bump": true,
+"face stretch default": true,
+"hat rim": true,
+"head down": true,
+"head left": true,
+"head right": true,
+"head shape down": true,
+"head shape left": true,
+"head shape right": true,
+"head shape up": true,
+"head up": true,
+"left face": true,
+"monster default head shape": true,
+"monster down": true,
+"monster face default": true,
+"monster head default face": true,
+"monster idle": true,
+"monster up body hold": true,
+"monster up note": true,
+"right face": true,
+"right face bump": true,
+"up face bump": true
+}
+animation = 6
+metadata/_custom_type_script = "uid://cdngmavk6ytjx"

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://y1n73jvmvg2n" path="res://source/menus/editors/offset_editor/offset_menu.gd" id="1_vft5f"]
 [ext_resource type="Script" uid="uid://bpjryjo71xv56" path="res://source/menus/editors/offset_editor/stage.gd" id="2_125xj"]
 [ext_resource type="Texture2D" uid="uid://dl8ob6uqlxroc" path="res://assets/images/hud/rating/default/sick.png" id="3_n322e"]
+[ext_resource type="Script" uid="uid://cvxg4udko6suu" path="res://source/menus/editors/offset_editor/ghost.gd" id="3_npw2b"]
 [ext_resource type="Texture2D" uid="uid://cj6lp01iqfivo" path="res://assets/images/hud/rating/default/combo.png" id="3_v3n4i"]
 [ext_resource type="Script" uid="uid://et1x2odfrswb" path="res://source/menus/editors/offset_editor/offsetNums.gd" id="4_qyjxo"]
 [ext_resource type="Script" uid="uid://me816tahve1p" path="res://source/menus/editors/offset_editor/offset_tab.gd" id="6_125xj"]
@@ -29,11 +30,16 @@ script = ExtResource("1_vft5f")
 [node name="stage" type="Control" parent="." unique_id=1132086132]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -5383.0
+offset_left = -7494.0
 offset_top = -3404.0
 offset_right = 7096.0
 offset_bottom = 4220.0
 script = ExtResource("2_125xj")
+
+[node name="ghost" type="Node2D" parent="." unique_id=1050404821 node_paths=PackedStringArray("mainScene")]
+visible = false
+script = ExtResource("3_npw2b")
+mainScene = NodePath("..")
 
 [node name="character" type="Node2D" parent="." unique_id=456377888]
 position = Vector2(475, 348)

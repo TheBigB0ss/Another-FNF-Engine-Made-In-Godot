@@ -29,6 +29,10 @@ func onHelpPress(id: int) -> void:
 			popup.set_item_checked(index, enabled);
 			$"../../cross".show_camera_line = enabled;
 			
+		4:
+			popup.set_item_checked(index, enabled);
+			$"../../ghost".visible = enabled;
+			
 func onCharacterSettingsPress(id: int) -> void:
 	$characterWindow.popup();
 	
@@ -63,12 +67,22 @@ func _ready() -> void:
 	fileTab.get_popup().id_pressed.connect(onFilePress);
 	
 	helpTab.get_popup().id_pressed.connect(onHelpPress);
+	
 	helpTab.get_popup().add_check_item("show hitbox", 1);
+	helpTab.get_popup().add_separator();
+	
 	helpTab.get_popup().add_check_item("show camera preview", 2);
+	helpTab.get_popup().add_separator();
+	
 	helpTab.get_popup().add_check_item("show camera line", 3);
+	helpTab.get_popup().add_separator();
+	
+	helpTab.get_popup().add_check_item("show ghost", 4);
+	
 	helpTab.get_popup().set_item_checked(1, true);
 	helpTab.get_popup().set_item_checked(2, true);
 	helpTab.get_popup().set_item_checked(3, true);
+	helpTab.get_popup().set_item_checked(4, false);
 	
 	animsWindow.get_popup().id_pressed.connect(onAnimSettingsPress);
 	
@@ -79,7 +93,7 @@ func onCharacterFilePress(id: int) -> void:
 	
 func load_character_menu() -> void:
 	var popup = PopupMenu.new();
-	popup.name = "CharacterMenu";
+	popup.name = "pop up";
 	popup.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
 	popup.add_theme_font_size_override("font_size", 16);
 	
@@ -99,5 +113,27 @@ func load_character_menu() -> void:
 	popup.id_pressed.connect(onCharacterFilePress);
 	
 	fileTab.get_popup().add_child(popup);
-	fileTab.get_popup().add_submenu_item("open file", "CharacterMenu", 1);
+	fileTab.get_popup().add_submenu_item("open file", "pop up", 1);
 	
+func load_ghost_anims():
+	var oldOption = helpTab.get_popup().get_node_or_null("ghost_animation");
+	
+	if oldOption:
+		helpTab.get_popup().remove_child(oldOption);
+		oldOption.queue_free();
+		
+	helpTab.get_popup().remove_item(helpTab.get_popup().get_item_index(5));
+	
+	var popup = PopupMenu.new();
+	popup.name = "ghost_animation";
+	
+	popup.add_theme_font_override("font", preload("res://assets/fonts/Symtext.ttf"));
+	popup.add_theme_font_size_override("font_size", 16);
+	
+	for i in range($"../../ghost".animList.size()):
+		popup.add_item($"../../ghost".animList[i], i);
+		
+	popup.id_pressed.connect(func(id): $"../../ghost".set_ghost_pose($"../../ghost".animList[id]));
+	
+	helpTab.get_popup().add_child(popup);
+	helpTab.get_popup().add_submenu_item("ghost animation", "ghost_animation", 5);

@@ -13,6 +13,7 @@ var vsync = true;
 var ghost_tapping = true;
 var low_quality = false;
 var health_bar_alpha = 1.0;
+var strum_background_alpha = 0.0;
 var full_screen = false;
 var volume = 1;
 var isUsingBot = false;
@@ -348,6 +349,10 @@ func set_options():
 				"value": optionList["visual"]["health bar alpha"],
 				"description": "health bar opacity"
 			},
+			"strum bg alpha": {
+				"value": optionList["visual"]["strum bg alpha"],
+				"description": "strum background opacity"
+			},
 			"splash type":{
 				"value": optionList["options"]["splash type"]["list"],
 				"description": "select which splash type do you prefer",
@@ -465,6 +470,7 @@ func apply_changes():
 	hide_hud = optionList["visual"]["hide hud"];
 	timeBar_mode = optionList["visual"]["time bar type"];
 	health_bar_alpha = optionList["visual"]["health bar alpha"];
+	strum_background_alpha = optionList["visual"]["strum bg alpha"];
 	splash_type = optionList["visual"]["splash type"];
 	show_songCard = optionList["visual"]["show song card"];
 	screen_zoom = optionList["visual"]["screen zoom"];
@@ -532,7 +538,8 @@ func get_option_list():
 			"splash type": "both",
 			"show song card": true,
 			"show rating label": false,
-			"health bar alpha": 1.0
+			"health bar alpha": 1.0,
+			"strum bg alpha": 0.0
 		},
 		"keys":{
 			"left": [KEY_LEFT, "left", 1],

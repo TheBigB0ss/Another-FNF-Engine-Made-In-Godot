@@ -135,9 +135,6 @@ func _ready():
 	
 	init_json(json_path);
 	
-	characterScript = CharacterScript.init_character_script(curCharacter, self);
-	characterScript.call_func("on_ready");
-	
 	healthBar_Color = Color(charData.get("HealthBarColor", healthBar_Color));
 	
 	character.scale = Vector2(charData["scale"][0], charData["scale"][1]);
@@ -176,6 +173,9 @@ func _ready():
 				current_idle_type = IDLE_MODE.BEAT;
 				
 	base_position = character.position;
+	
+	characterScript = CharacterScript.init_character_script(curCharacter, self);
+	characterScript.call_func("on_ready");
 	
 	dance();
 	
@@ -260,6 +260,9 @@ func _playAnim(anim = "", special = false):
 	characterScript.call_func("on_sing", [anim]);
 	
 	playing = true;
+	
+	symbol_centered = false;
+	
 	for i in animList.size():
 		if animList[i] != anim:
 			continue;
@@ -320,7 +323,7 @@ func set_offset(animID):
 	
 	if charData["Poses"][animID].has("Offset"):
 		pose_offset = Vector2(
-			charData["Poses"][animID]["Offset"][0], 
+			charData["Poses"][animID]["Offset"][0],
 			charData["Poses"][animID]["Offset"][1]
 		);
 		

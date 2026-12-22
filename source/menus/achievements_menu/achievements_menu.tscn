@@ -21,7 +21,7 @@ texture = ExtResource("2_vw640")
 
 [node name="colorBg" type="ColorRect" parent="." unique_id=205890972]
 offset_left = 209.0
-offset_right = 1081.0
+offset_right = 1074.0
 offset_bottom = 720.0
 color = Color(0, 0, 0, 0.447059)
 

@@ -2,70 +2,70 @@
 	"AnimatedIcon": false,
 	"FlipX": false,
 	"FlipY": false,
-	"HealthBarColor": "#fff000ff",
+	"HealthBarColor": "#f3ff6eff",
 	"HealthIcon": "monster",
 	"Poses": [
 		{
 			"Anim": "idle dance",
-			"Anim Time": 5,
-			"Name": "monster idle",
+			"Anim Time": 5.0,
+			"Name": "Idle",
 			"Offset": [
-				-85.0,
-				-50.0
+				-10.0,
+				-45.0
 			],
-			"anim beat": 2,
+			"anim beat": 2.0,
 			"special anim": false
 		},
 		{
 			"Anim": "singLeft",
-			"Anim Time": 5,
-			"Name": "Monster Right note",
+			"Anim Time": 5.0,
+			"Name": "Left",
 			"Offset": [
-				-78.0,
-				-59.0
+				-21.0,
+				-112.0
 			],
-			"anim beat": 2,
+			"anim beat": 2.0,
 			"special anim": false
 		},
 		{
 			"Anim": "singDown",
-			"Anim Time": 5,
-			"Name": "monster down",
+			"Anim Time": 5.0,
+			"Name": "Down",
 			"Offset": [
-				-39.0,
-				-11.0
+				27.0,
+				-40.0
 			],
-			"anim beat": 2,
+			"anim beat": 2.0,
 			"special anim": false
 		},
 		{
 			"Anim": "singUp",
-			"Anim Time": 5,
-			"Name": "monster up note",
+			"Anim Time": 5.0,
+			"Name": "Up",
 			"Offset": [
-				-88.0,
-				-97.0
+				-29.0,
+				-119.0
 			],
-			"anim beat": 2,
+			"anim beat": 2.0,
 			"special anim": false
 		},
 		{
 			"Anim": "singRight",
-			"Anim Time": 5,
-			"Name": "Monster left note",
+			"Anim Time": 5.0,
+			"Name": "Right",
 			"Offset": [
-				-59.0,
-				-54.0
+				6.0,
+				-92.0
 			],
-			"anim beat": 2,
+			"anim beat": 2.0,
 			"special anim": false
 		}
 	],
 	"anim type": 2,
 	"camera follow pos": false,
 	"cameraPos": [
-		120.0,
-		-170.0
+		280.0,
+		-190.0
 	],
 	"isPlayer": false,
 	"scale": [

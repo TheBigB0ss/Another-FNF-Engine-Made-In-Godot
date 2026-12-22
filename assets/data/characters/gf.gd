@@ -3,6 +3,7 @@ extends CharacterScript
 var textsGrp = Node2D.new();
 
 var velocity = Vector2.ZERO;
+
 func on_ready():
 	add_child(textsGrp);
 	

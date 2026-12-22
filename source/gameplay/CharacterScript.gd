@@ -2,6 +2,8 @@ class_name CharacterScript extends Node
 
 var game = ScriptLoader.game;
 
+static var parent = null;
+
 func _init() -> void:
 	Conductor.new_beat.connect(beat_hit);
 	Conductor.new_step.connect(step_hit);
@@ -10,7 +12,7 @@ func _init() -> void:
 	Global.on_death_screen.connect(on_game_over);
 	Global.on_death_confirm.connect(on_game_over_confirm);
 	
-static func init_character_script(character, parent):
+static func init_character_script(character, node):
 	var current_script = null;
 	var script_path = "res://assets/data/characters/%s.gd"%[character];
 	
@@ -24,7 +26,9 @@ static func init_character_script(character, parent):
 		
 	current_script = script.new();
 	
-	parent.add_child(current_script);
+	parent = node;
+	
+	node.add_child(current_script);
 	return current_script;
 	
 func call_game_func(funcName, args = []):

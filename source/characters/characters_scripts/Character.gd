@@ -133,9 +133,6 @@ func _ready():
 	
 	curCharacter = json_path.get_file().get_basename();
 	
-	characterScript = CharacterScript.init_character_script(curCharacter, self);
-	characterScript.call_func("on_ready");
-	
 	init_json(json_path);
 	
 	healthBar_Color = Color(charData.get("HealthBarColor", healthBar_Color));
@@ -177,6 +174,9 @@ func _ready():
 			_:
 				current_idle_type = IDLE_MODE.BEAT;
 				
+	characterScript = CharacterScript.init_character_script(curCharacter, self);
+	characterScript.call_func("on_ready");
+	
 	dance();
 	
 var prevState = null;

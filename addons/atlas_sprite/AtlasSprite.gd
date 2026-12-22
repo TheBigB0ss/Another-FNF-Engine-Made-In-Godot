@@ -100,6 +100,8 @@ var animation = 0:
 		visible_symbols = value;
 		update_symbol_visibility();
 		
+var hidden_layers = [];
+
 var animationList = [];
 var animationCache = {};
 
@@ -273,6 +275,10 @@ func draw_symbol(element, layer, index, elementTransform, key = " ", current_fra
 	symbolLayers.reverse();
 	
 	for i in symbolLayers:
+		
+		if hide_layer(str(i.get("LN", ""))):
+			continue;
+			
 		for fr in i.get("FR", []):
 			var fr_start = int(fr["I"]);
 			var fr_end = fr_start + int(fr["DU"]);
@@ -443,10 +449,22 @@ func play(anim):
 	frame = start_frame;
 	limit = anim_data["end"];
 	
-func set_symbols_position():
-	if canvas_root.is_valid():
-		RenderingServer.canvas_item_set_transform(canvas_root, Transform2D(0.0, symbol_position + symbol_offset));
+func hide_layer(layer):
+	if hidden_layers == null:
+		return false;
 		
+	for i in hidden_layers:
+		if layer.begins_with(i):
+			return true;
+			
+	return false;
+	
+func set_symbols_position():
+	if !canvas_root.is_valid():
+		return;
+		
+	RenderingServer.canvas_item_set_transform(canvas_root, Transform2D(0.0, symbol_position + symbol_offset));
+	
 func set_symbol_offset(value):
 	symbol_offset = value;
 	set_symbols_position();

@@ -272,7 +272,7 @@ func step_hit(_step):
 		target_position = cam_target.global_position + Vector2(cam_target.camera_pos[0], cam_target.camera_pos[1]);
 		
 var camOffset = Vector2.ZERO;
-var cam_offset_values = {
+const cam_offset_values = {
 	"singLeft": Vector2.LEFT,
 	"singDown": Vector2.DOWN,
 	"singUp": Vector2.UP,

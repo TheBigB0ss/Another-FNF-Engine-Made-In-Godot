@@ -163,6 +163,7 @@ func get_section(time):
 	
 func get_section_bpm(sec):
 	var newBpm = SongData.songBpm;
+	
 	for i in range(sec):
 		if SongData.songSections[i]["changeBPM"]:
 			newBpm = SongData.songSections[i]["bpm"];
