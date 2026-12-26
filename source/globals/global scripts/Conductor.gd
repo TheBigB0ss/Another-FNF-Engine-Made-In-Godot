@@ -31,8 +31,8 @@ signal time_changed(time);
 func _process(_delta):
 	update_conductor(getSongTime);
 	
-	if curSection >= SongData.songSections.size() && !SongData.songSections.is_empty():
-		return;
+	#if curSection >= SongData.songSections.size() && !SongData.songSections.is_empty():
+	#	return;
 		
 	if lastSection != curSection:
 		lastSection = curSection;

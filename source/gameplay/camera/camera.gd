@@ -262,7 +262,7 @@ func step_hit(_step):
 	if SongData.songSections.is_empty():
 		return;
 		
-	if Conductor.curSection > SongData.songSections.size():
+	if Conductor.curSection >= SongData.songSections.size():
 		return;
 		
 	if SongData.songSections[Conductor.curSection]["gfSection"]:
