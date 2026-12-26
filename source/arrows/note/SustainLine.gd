@@ -77,10 +77,7 @@ func _draw() -> void:
 		
 	var pixel_scale = 7.0 if SongData.isPixelStage else 1.0;
 	
-	var height = minf(
-		length, 
-		noteEndTex.get_size().y * pixel_scale / speed_scale
-	)
+	var height = minf(length, noteEndTex.get_size().y * pixel_scale / speed_scale);
 	var noteEndHeight = height * speed_scale / pixel_scale
 	
 	var note_y = length - height;

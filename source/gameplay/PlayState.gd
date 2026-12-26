@@ -752,7 +752,7 @@ func updateScoreText():
 		scoreText.text = "BOTPLAY ON. SCORE WON'T BE SAVED";
 		return;
 		
-	scoreText.text = ('Score: %s    Misses: %s    Rating: %s [%s]    Rank: %s'%[int(score), int(misses), ratingName, str(accuracyPercent, "%"), rankName]) if GlobalOptions.updated_hud == "new hud" else ('Score: %s'%[int(score)]);
+	scoreText.text = ('Score: %d • Misses: %d • Rating: %s [%.2f] • Rank: %s' % [int(score), int(misses), ratingName, accuracyPercent, rankName]) if GlobalOptions.updated_hud == "new hud" else ('Score: %d' % [int(score)]);
 	
 	if GlobalOptions.show_ratingLabel:
 		var base_text = "Total Hits: %s\nSicks: %s\nGoods: %s\nBads: %s\nShits: %s"%[int(totalHits), int(sicks), int(goods), int(bads), int(shits)];

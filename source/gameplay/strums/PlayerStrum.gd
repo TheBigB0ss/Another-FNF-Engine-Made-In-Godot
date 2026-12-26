@@ -77,7 +77,7 @@ func _ready() -> void:
 	
 func update_strum_background():
 	var note_size = strumArray[0].get_rect().size * strumArray[0].scale;
-	strum_background.position = Vector2((strumArray[0].position.x - note_size.x / 2) - 60, (strumArray[0].position.y - note_size.y) - 120);
+	strum_background.position = Vector2((strumArray[0].position.x - note_size.x / 2) - 60, ((strumArray[0].position.y - note_size.y) - 120) - 600 if GlobalOptions.down_scroll else (strumArray[0].position.y - note_size.y) - 120);
 	strum_background.size = Vector2((strumArray[strumArray.size() - 1].position.x - strumArray[0].position.x + note_size.x) + 120, 900);
 	
 var spawnId = 0;
