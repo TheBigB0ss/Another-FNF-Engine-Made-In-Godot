@@ -75,7 +75,7 @@ metadata/_custom_type_script = "uid://bbfxkbn26igir"
 [node name="selectionBox" type="Node2D" parent="CanvasLayer" unique_id=976537749]
 script = ExtResource("3_fngmo")
 
-[node name="camTab" type="Control" parent="CanvasLayer" unique_id=1579033290]
+[node name="camTab" type="Control" parent="CanvasLayer" unique_id=1579033290 node_paths=PackedStringArray("mainScene")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 52.0
@@ -83,6 +83,7 @@ offset_top = 35.0
 offset_right = 92.0
 offset_bottom = 75.0
 script = ExtResource("6_7mtbq")
+mainScene = NodePath("../..")
 
 [node name="file" type="MenuButton" parent="CanvasLayer/camTab" unique_id=121710954]
 layout_mode = 0

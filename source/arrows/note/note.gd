@@ -122,63 +122,61 @@ const NOTES_TYPES = {
 	}
 };
 
-var quant = 0;
-
 const QUANT_COLORS = [
 	[
-		Color("#E51919"),
-		Color("#FFFFFF"),
-		Color("#5B0A30")
+		Color(0.898, 0.098, 0.098, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.357, 0.039, 0.188, 1.0)
 	],
 	[
-		Color("#193BE5"),
-		Color("#FFFFFF"),
-		Color("#0A3B5B")
+		Color(0.098, 0.231, 0.898, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.039, 0.231, 0.357, 1.0)
 	],
 	[
-		Color("#A119E5"),
-		Color("#FFFFFF"),
-		Color("#1D0A5B")
+		Color(0.631, 0.098, 0.898, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.114, 0.039, 0.357, 1.0)
 	],
 	[
-		Color("#26D93E"),
-		Color("#FFFFFF"),
-		Color("#24560F")
+		Color(0.149, 0.851, 0.243, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.141, 0.337, 0.059, 1.0)
 	],
 	[
-		Color("#0000B2"),
-		Color("#FFFFFF"),
-		Color("#002247")
+		Color(0.0, 0.0, 0.698, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.0, 0.133, 0.278, 1.0)
 	],
 	[
-		Color("#A119E5"),
-		Color("#FFFFFF"),
-		Color("#1D0A5B")
+		Color(0.631, 0.098, 0.898, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.114, 0.039, 0.357, 1.0)
 	],
 	[
-		Color("#E5C319"),
-		Color("#FFFFFF"),
-		Color("#5B2A0A")
+		Color(0.898, 0.765, 0.098, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.357, 0.165, 0.039, 1.0)
 	],
 	[
-		Color("#A119E5"),
-		Color("#FFFFFF"),
-		Color("#1D0A5B")
+		Color(0.631, 0.098, 0.898, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.114, 0.039, 0.357, 1.0)
 	],
 	[
-		Color("#13ECA4"),
-		Color("#FFFFFF"),
-		Color("#085D18")
+		Color(0.075, 0.925, 0.643, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.031, 0.365, 0.094, 1.0)
 	],
 	[
-		Color("#3A3A6C"),
-		Color("#FFFFFF"),
-		Color("#17202B")
+		Color(0.227, 0.227, 0.424, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.09, 0.125, 0.169, 1.0)
 	],
 	[
-		Color("#3A3A6C"),
-		Color("#FFFFFF"),
-		Color("#17202B")
+		Color(0.227, 0.227, 0.424, 1.0),
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(0.09, 0.125, 0.169, 1.0)
 	]
 ];
 
