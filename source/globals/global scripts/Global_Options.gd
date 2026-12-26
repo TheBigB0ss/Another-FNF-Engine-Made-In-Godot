@@ -21,6 +21,7 @@ var playMissSound = true;
 var playNoteHitSound = false;
 var showMsText = false;
 var antialiasing = true;
+var quant_notes = false;
 
 var debugTextMode = "simple";
 var updated_pause_music = "pause song";
@@ -31,6 +32,7 @@ var rating_mode = "hud element";
 var timeBar_mode = "default";
 var idleMode = "beat";
 var splash_type = "both";
+var notes_layer = "above";
 
 var use_shader = true;
 var show_songCard = true;
@@ -109,6 +111,8 @@ func _ready():
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if GlobalOptions.vsync else DisplayServer.VSYNC_DISABLED);
 	
 	Engine.get_main_loop().root.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR if antialiasing else Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST;
+	
+	Conductor.offset = optionList["gameplay"]["song offset"];
 	
 func update_vsync(toggle):
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if toggle else DisplayServer.VSYNC_DISABLED);
@@ -358,6 +362,11 @@ func set_options():
 				"description": "select which splash type do you prefer",
 				"ID": optionList["options"]["splash type"]["index"]
 			},
+			"notes layer":{
+				"value": optionList["options"]["notes layer"]["list"],
+				"description": "choose where the notes appear relative to the HUD",
+				"ID": optionList["options"]["notes layer"]["index"]
+			},
 			"show song card":{
 				"value": optionList["visual"]["show song card"],
 				"description": "show song name"
@@ -376,6 +385,11 @@ func set_options():
 				"value": optionList["visual"]["screen zoom"],
 				"description_false": "enable camera zoom?",
 				"description_true": "disable camera zoom?"
+			},
+			"quant notes":{
+				"value": optionList["visual"]["quant notes"],
+				"description_false": "enable quant notes?",
+				"description_true": "disable quant notes?"
 			}
 		},
 		"gameplay": {
@@ -423,6 +437,12 @@ func set_options():
 				"value": optionList["gameplay"]["show ms text"],
 				"description": "show the ms when you hit a note"
 			},
+			"song offset": {
+				"value": optionList["gameplay"]["song offset"],
+				"min val": -30.0,
+				"max val": 30.0,
+				"description": "adjusts the timing of the song to synchronize with the notes"
+			},
 			"sick window": {
 				"value": optionList["gameplay"]["sick window"],
 				"min val": 15.0,
@@ -454,6 +474,8 @@ func apply_changes():
 	playNoteHitSound = optionList["gameplay"]["play note hit sound"];
 	showMsText = optionList["gameplay"]["show ms text"];
 	
+	Conductor.offset = optionList["gameplay"]["song offset"];
+	
 	sickWindow = optionList["gameplay"]["sick window"];
 	goodWindow = optionList["gameplay"]["good window"];
 	badWindow = optionList["gameplay"]["bad window"];
@@ -472,9 +494,11 @@ func apply_changes():
 	health_bar_alpha = optionList["visual"]["health bar alpha"];
 	strum_background_alpha = optionList["visual"]["strum bg alpha"];
 	splash_type = optionList["visual"]["splash type"];
+	notes_layer = optionList["visual"]["notes layer"];
 	show_songCard = optionList["visual"]["show song card"];
 	screen_zoom = optionList["visual"]["screen zoom"];
 	show_ratingLabel = optionList["visual"]["show rating label"];
+	quant_notes = optionList["visual"]["quant notes"];
 	
 	updated_hud = optionList["visual"]["hud mode"];
 	rating_mode = optionList["visual"]["rating mode"];
@@ -524,6 +548,7 @@ func get_option_list():
 			"idle mode": "step",
 			"play note hit sound": false,
 			"show ms text": false,
+			"song offset": 0.0,
 			"sick window": 45.0,
 			"good window": 90.0,
 			"bad window": 130.0
@@ -536,10 +561,12 @@ func get_option_list():
 			"hide hud": false,
 			"screen zoom": true,
 			"splash type": "both",
+			"notes layer": "above",
 			"show song card": true,
 			"show rating label": false,
 			"health bar alpha": 1.0,
-			"strum bg alpha": 0.0
+			"strum bg alpha": 0.0,
+			"quant notes": false
 		},
 		"keys":{
 			"left": [KEY_LEFT, "left", 1],
@@ -594,6 +621,10 @@ func get_option_list():
 			},
 			"splash type":{
 				"list": ["both", "splashes", "covers", "disable"],
+				"index": 0
+			},
+			"notes layer":{
+				"list": ["above", "under"],
 				"index": 0
 			}
 		}

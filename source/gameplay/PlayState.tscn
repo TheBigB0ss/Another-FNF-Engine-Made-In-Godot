@@ -101,7 +101,7 @@ label_settings = SubResource("LabelSettings_g4v7s")
 metadata/_edit_use_anchors_ = true
 
 [node name="Strum_Layer" type="CanvasLayer" parent="strums" unique_id=2037664863]
-layer = 3
+layer = 2
 offset = Vector2(620, 350)
 transform = Transform2D(1, 0, 0, 1, 620, 350)
 
@@ -177,10 +177,10 @@ position = Vector2(0, 120)
 
 [node name="scoreLabel" type="Label" parent="hud/Hud_Layer" unique_id=1862258188]
 texture_filter = 1
-offset_left = -232.99997
-offset_top = 315.0
-offset_right = 11321.0
-offset_bottom = 661.0
+offset_left = -612.0
+offset_top = 316.0
+offset_right = 27765.781
+offset_bottom = 643.0
 scale = Vector2(0.045, 0.045)
 text = "Score: %d • Misses: %d • Rating: %s [%.2f] • Rank: %s"
 label_settings = SubResource("LabelSettings_ghwrx")

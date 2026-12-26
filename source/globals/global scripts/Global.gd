@@ -97,9 +97,21 @@ func has_dialogue():
 	return (FileAccess.file_exists(base + ".txt") || FileAccess.file_exists(base + ".json"));
 	
 func load_json(json_path):
-	var path = "res://%s.json"%[json_path];
+	if !json_path.ends_with(".json"):
+		json_path += ".json";
+		
+	var path = "res://%s"%[json_path.trim_prefix("res://")];
+	
+	if !FileAccess.file_exists(path):
+		return null;
+		
 	var file = FileAccess.open(path, FileAccess.READ);
 	var data = JSON.parse_string(file.get_as_text());
+	file.close();
+	
+	if data == null:
+		return null;
+		
 	return data;
 	
 func get_folder(folder, onlyDirs = false):

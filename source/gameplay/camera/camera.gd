@@ -257,11 +257,14 @@ func step_hit(_step):
 	if !useDefaultCamsEvent:
 		return;
 		
+	cam_target = main_scene.dad;
+	
 	if SongData.songSections.is_empty():
 		return;
 		
-	cam_target = main_scene.dad;
-	
+	if Conductor.curSection > SongData.songSections.size():
+		return;
+		
 	if SongData.songSections[Conductor.curSection]["gfSection"]:
 		cam_target = main_scene.gf;
 		

@@ -3,6 +3,8 @@ extends Node2D
 var notes = ["left", "down", "up", "right"];
 var strumArray = [];
 var offSetShit = 105;
+
+@export var song_multiplier = 0.45;
 @export var note_data: Dictionary = {
 	"Texture Folder": "default",
 	"Note Texture": "notes",
@@ -37,6 +39,14 @@ func _ready() -> void:
 	add_child(strum_background);
 	move_child(strum_background, 0);
 	
+	if GlobalOptions.quant_notes:
+		note_data = {
+			"Texture Folder": "default/quant",
+			"Note Texture": "NOTE_assets",
+			"Strum Texture": "NOTE_assets",
+			"Note Line Texture": "NOTE_assets"
+		};
+		
 	for i in notes.size():
 		var strumNote = Note.new();
 		strumNote.modulate.a = 0;
@@ -111,7 +121,7 @@ func _process(delta):
 		if is_instance_valid(note.holdSplash):
 			note.holdSplash.global_position = strumNode.get_child(note.noteData).global_position;
 			
-		var note_y = strum_pos.y + (Conductor.getSongTime - note.strumTime) * 0.45 * Conductor.songSpeed * scroll_direction;
+		var note_y = strum_pos.y + (Conductor.getSongTime - note.strumTime) * song_multiplier * Conductor.songSpeed * scroll_direction;
 		note.position.y = strum_pos.y if note.is_pressing else note_y;
 		
 		if note.isPlayer:
@@ -206,6 +216,12 @@ func spawnNote(strumTime, noteData, lenght, type, value1 = null, value2 = null):
 	note.modulate.a = strum.modulate.a;
 	note.strum_positions.y = strumNode.position.y + strum.position.y;
 	note.position.x = strumNode.position.x + strum.position.x;
+	
+	note.note_type = strum.note_type;
+	note.note_skin = strum.note_skin;
+	note.note_strum = strum.note_strum;
+	note.note_lines = strum.note_lines;
+	note.fileType = strum.fileType;
 	
 	if note.note:
 		note.note.offset = strum.note.offset;

@@ -1,5 +1,7 @@
 class_name Note extends Sprite2D
 
+const QUANT_SHADER = preload("res://source/shaders/quant_notes.gdshader");
+
 @onready var note = AnimatedSprite2D.new();
 @onready var strumNote = AnimatedSprite2D.new();
 @onready var line = AnimatedSprite2D.new();
@@ -120,6 +122,68 @@ const NOTES_TYPES = {
 	}
 };
 
+var quant = 0;
+
+const QUANT_COLORS = [
+	[
+		Color("#E51919"),
+		Color("#FFFFFF"),
+		Color("#5B0A30")
+	],
+	[
+		Color("#193BE5"),
+		Color("#FFFFFF"),
+		Color("#0A3B5B")
+	],
+	[
+		Color("#A119E5"),
+		Color("#FFFFFF"),
+		Color("#1D0A5B")
+	],
+	[
+		Color("#26D93E"),
+		Color("#FFFFFF"),
+		Color("#24560F")
+	],
+	[
+		Color("#0000B2"),
+		Color("#FFFFFF"),
+		Color("#002247")
+	],
+	[
+		Color("#A119E5"),
+		Color("#FFFFFF"),
+		Color("#1D0A5B")
+	],
+	[
+		Color("#E5C319"),
+		Color("#FFFFFF"),
+		Color("#5B2A0A")
+	],
+	[
+		Color("#A119E5"),
+		Color("#FFFFFF"),
+		Color("#1D0A5B")
+	],
+	[
+		Color("#13ECA4"),
+		Color("#FFFFFF"),
+		Color("#085D18")
+	],
+	[
+		Color("#3A3A6C"),
+		Color("#FFFFFF"),
+		Color("#17202B")
+	],
+	[
+		Color("#3A3A6C"),
+		Color("#FFFFFF"),
+		Color("#17202B")
+	]
+];
+
+var random_quant_color;
+
 func reload_note_data():
 	note_dir = NOTES_SETTINGS[int(noteData)%4]["dir"];
 	noteAnim = NOTES_SETTINGS[int(noteData)%4]["anim"];
@@ -138,29 +202,29 @@ func get_note_texture(path):
 	return frames;
 	
 func reload_note():
-	note_type = "default";
-	note_skin = "notes";
-	note_strum = "strums";
-	note_lines = "notes";
-	fileType = "res";
-	
 	if SongData.isPixelStage:
 		note_type = "pixel/default";
 		note_strum = "NOTE_assets";
 		note_lines = "arrowEnds";
 		fileType = "tres";
 		
+		if GlobalOptions.quant_notes:
+			note_type = "pixel/default/quant";
+			note_strum = "NOTE_assets";
+			note_lines = "arrowEnds";
+			
 		note.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST;
 		strumNote.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST;
 		noteLine.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST;
 		
-	noteLine.position.x = 0.0;
-	
 	var base_path = "res://assets/images/arrows/%s/%s.%s";
+	var note_path = base_path%[note_type, note_skin, fileType];
+	var strum_path = base_path%[note_type, note_strum, fileType];
+	var line_path = base_path%[note_type, note_lines, fileType];
 	
-	note.sprite_frames = get_note_texture(base_path%[note_type, note_skin, fileType]);
-	strumNote.sprite_frames = get_note_texture(base_path%[note_type, note_strum, fileType]);
-	line.sprite_frames = get_note_texture(base_path%[note_type, note_lines, fileType]);
+	note.sprite_frames = get_note_texture(note_path);
+	strumNote.sprite_frames = get_note_texture(strum_path);
+	line.sprite_frames = get_note_texture(line_path);
 	
 	noteLine.lineTex = line.sprite_frames.get_frame_texture("%s hold"%[noteAnim], 0);
 	noteLine.noteEndTex = line.sprite_frames.get_frame_texture("%s hold end"%[noteAnim], 0);
@@ -178,6 +242,9 @@ func reload_note_type():
 	is_a_bad_note = data.get("bad", false);
 	sustainLength = data.get("sustain", sustainLength);
 	
+var quant_note_material: ShaderMaterial;
+var quant_strum_material: ShaderMaterial;
+
 func _ready():
 	ogSustain = sustainLength;
 	
@@ -211,6 +278,9 @@ func _ready():
 		
 	noteLine.modulate.a = noteAlpha;
 	
+	if GlobalOptions.quant_notes:
+		apply_quant_color();
+		
 	note.play(noteAnim);
 	
 func _process(delta: float) -> void:
@@ -218,7 +288,7 @@ func _process(delta: float) -> void:
 		return;
 		
 	if self != null:
-		var ms = (strumTime - Conductor.getSongTime);
+		var ms = strumTime - (Conductor.getSongTime + Conductor.offset);
 		can_press = ms <= 175.0 && ms >= -150.0 && isPlayer;
 		
 	if missed && !ignoreNote:
@@ -269,7 +339,13 @@ func _process(delta: float) -> void:
 				
 			miss_note();
 			
-func play_note_anim(anim):
+func play_note_anim(anim, note_material:Material = null):
+	if GlobalOptions.quant_notes:
+		if anim == "confirm":
+			strumNote.material = note_material;
+		else:
+			strumNote.material = null;
+			
 	strumNote.play(str(note_dir, anim.substr(0, 1).to_upper(), anim.substr(1, len(anim))));
 	
 var pressed_emit = false;
@@ -372,3 +448,16 @@ func swap_sing_anims(pos1, pos2):
 		pos2: pos1
 	}.get(curNoteAnim, curNoteAnim);
 	
+var quant_material:ShaderMaterial;
+func apply_quant_color():
+	random_quant_color = QUANT_COLORS.pick_random();
+	
+	quant_material = ShaderMaterial.new();
+	quant_material.shader = QUANT_SHADER;
+	
+	quant_material.set_shader_parameter("r_color", random_quant_color[0]);
+	quant_material.set_shader_parameter("g_color", random_quant_color[1]);
+	quant_material.set_shader_parameter("b_color", random_quant_color[2]);
+	
+	note.material = quant_material;
+	noteLine.set_quant_material(quant_material);

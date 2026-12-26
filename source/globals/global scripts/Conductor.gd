@@ -3,8 +3,8 @@ extends Node
 var bpm = 100;
 
 var getSongTime = 0;
+var offset = 0.0;
 var songSpeed = 0.0;
-var song_mult = 1;
 
 var crochet = (60.0 / bpm) * 1000.0;
 var stepCrochet = crochet / 4;
@@ -93,6 +93,18 @@ func mapBPMChanges():
 	
 	bpmChangeMap.append([0, 0.0, curBPM]);
 	
+	if ChartLoader.vSliceChart:
+		for change in SongData.timeChanges:
+			var beat = float(change.get("b", 0))
+			bpmChangeMap.append([int(round(beat * 4.0)), float(change.get("t", 0)), float(change.get("bpm", SongData.songBpm))])
+			
+			bpmChangeMap.sort_custom(func(a, b): return a[1] < b[1]);
+			
+			if bpmChangeMap.is_empty():
+				bpmChangeMap.append([0, 0.0, SongData.songBpm]);
+				
+			return;
+			
 	for section in SongData.songSections:
 		if section["changeBPM"]:
 			curBPM = maxf(float(section["bpm"]), 1.0);
@@ -159,7 +171,10 @@ func get_section(time):
 	var step = last_change[0] + floor((time - last_change[1]) / new_stepCrochet);
 	var new_curSection = int(floor(step / 16));
 	
-	return clamp(new_curSection, 0, SongData.songSections.size() - 1);
+	if !SongData.songSections.is_empty():
+		return clampi(new_curSection, 0, SongData.songSections.size() - 1);
+		
+	return max(0, new_curSection);
 	
 func get_section_bpm(sec):
 	var newBpm = SongData.songBpm;
@@ -181,6 +196,7 @@ func set_rating(ms):
 		GlobalOptions.goodWindow, 
 		GlobalOptions.badWindow
 	];
+	
 	for i in timingsList.size():
 		if ms <= timingsList[i]:
 			return ["Sick", "Good", "Bad"][i];

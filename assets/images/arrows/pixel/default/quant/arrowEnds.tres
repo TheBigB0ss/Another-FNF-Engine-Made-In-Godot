@@ -1,0 +1,102 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dq4di1ho7u2ep"]
+
+[ext_resource type="Texture2D" uid="uid://cx10vo2qgsbgw" path="res://assets/images/arrows/pixel/default/quant/NOTE_assetsENDS.png" id="1_0gykr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2d0br"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(7, 0, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_honhs"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(14, 6, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4foqx"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(14, 0, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eamqm"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(14, 6, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyqqo"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(7, 0, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axiyc"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(7, 6, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2qip"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(14, 0, 7, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhk4d"]
+atlas = ExtResource("1_0gykr")
+region = Rect2(7, 6, 7, 6)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2d0br")
+}],
+"loop": 1,
+"name": &"blue hold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_honhs")
+}],
+"loop": 1,
+"name": &"blue hold end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4foqx")
+}],
+"loop": 1,
+"name": &"green hold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eamqm")
+}],
+"loop": 1,
+"name": &"green hold end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyqqo")
+}],
+"loop": 1,
+"name": &"purple hold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axiyc")
+}],
+"loop": 1,
+"name": &"purple hold end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2qip")
+}],
+"loop": 1,
+"name": &"red hold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhk4d")
+}],
+"loop": 1,
+"name": &"red hold end",
+"speed": 5.0
+}]

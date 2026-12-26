@@ -7,6 +7,8 @@ var weeks_data = {};
 var characters = {};
 var camera_data = {};
 
+var timeChanges = [];
+
 var week = "";
 var song = "":
 	get:
@@ -127,34 +129,42 @@ func loadJson(new_song, difficulty = "", new_chart = null):
 	
 	song = new_song.to_lower();
 	
-	var difficultyPath = ("res://assets/songs/%s/chart/%s.json"%[new_song, new_song]) if difficulty == "" or difficulty == "normal" else ("res://assets/songs/%s/chart/%s-%s.json"%[new_song, new_song, difficulty]);
+	var basePath = "res://assets/songs/%s/chart/%s.json"%[new_song, new_song];
 	var eventsPath = "res://assets/songs/%s/chart/events.json"%[new_song];
+	var metadataPath = "res://assets/songs/%s/chart/metadata.json"%[new_song];
 	
 	var chart_data = null;
+	var meta_data = {};
 	
 	if new_chart != null:
 		chart_data = new_chart;
 	else:
-		if !FileAccess.file_exists(difficultyPath):
+		chart_data = Global.load_json(basePath);
+		
+	var is_vslice = (chart_data != null && chart_data.has("notes") && chart_data.has("scrollSpeed"))
+	
+	if !is_vslice && difficulty != "" && difficulty != "normal":
+		var difficultyPath = "res://assets/songs/%s/chart/%s-%s.json" % [new_song, new_song, difficulty];
+		
+		if new_chart == null:
+			chart_data = Global.load_json(difficultyPath);
+			
+	if chart_data == null:
+		chart_dont_exist = true
+		return
+		
+	if is_vslice:
+		meta_data = Global.load_json(metadataPath);
+		
+		if meta_data == null:
 			chart_dont_exist = true;
 			return;
 			
-		var file = FileAccess.open(difficultyPath, FileAccess.READ);
-		var json = JSON.new();
-		var error = json.parse(file.get_as_text());
-		file.close();
-		
-		if error != OK:
-			chart_dont_exist = true;
-			return;
-			
-		chart_data = json.data;
-		
 	chart_dont_exist = false;
 	chartData = chart_data;
 	
 	var loader = ChartLoader.new();
-	loader.load_chart(chartData, new_song, eventsPath);
+	loader.load_chart(chart_data, new_song, eventsPath, difficulty, meta_data);
 	
 	reload_section();
 	
@@ -199,7 +209,9 @@ func reload_section():
 		opponent_section_notes[sec].append(note);
 		
 	for event in songEvents:
-		var sec = Conductor.get_section(event[0]);
+		var event_time = float(event.get("t", 0)) if ChartLoader.vSliceChart else event[0];
+		
+		var sec = Conductor.get_section(event_time);
 		
 		if !section_events.has(sec):
 			section_events[sec] = [];

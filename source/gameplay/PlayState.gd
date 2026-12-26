@@ -205,6 +205,8 @@ func _ready():
 		
 	curHealth = health;
 	
+	game_strums.layer = 2 if GlobalOptions.notes_layer == "under" else 3;
+	
 func start_dialogue():
 	SongData.is_in_cutscene = true;
 	dialogue_box.start();
@@ -350,7 +352,7 @@ func pressedNote(note:Note):
 	
 	health = min(health + note.healthPerHit, 100.0);
 	
-	var ms = (note.strumTime - Conductor.getSongTime);
+	var ms = note.strumTime - (Conductor.getSongTime + Conductor.offset);
 	var strum = playerStrum.strumNode.get_child(note.noteData);
 	strum.strumPressed = true;
 	
@@ -487,7 +489,7 @@ func play_strum_anim(note:Note, is_opponent = false, timer = 0.0, isCPU = false)
 	if isCPU:
 		strum_target.strumNode.get_child(note.noteData).reset_arrow_anim = timer;
 		
-	strum_target.strumNode.get_child(note.noteData).play_note_anim("confirm");
+	strum_target.strumNode.get_child(note.noteData).play_note_anim("confirm", note.quant_material);
 	
 func checkPlayerDead():
 	if health > 0:
@@ -752,7 +754,7 @@ func updateScoreText():
 		scoreText.text = "BOTPLAY ON. SCORE WON'T BE SAVED";
 		return;
 		
-	scoreText.text = ('Score: %d • Misses: %d • Rating: %s [%.2f] • Rank: %s' % [int(score), int(misses), ratingName, accuracyPercent, rankName]) if GlobalOptions.updated_hud == "new hud" else ('Score: %d' % [int(score)]);
+	scoreText.text = ('Score: %s • Misses: %s • Rating: %s [%s] • Rank: %s' % [int(score), int(misses), ratingName, str(accuracyPercent, "%"), rankName]) if GlobalOptions.updated_hud == "new hud" else ('Score: %d' % [int(score)]);
 	
 	if GlobalOptions.show_ratingLabel:
 		var base_text = "Total Hits: %s\nSicks: %s\nGoods: %s\nBads: %s\nShits: %s"%[int(totalHits), int(sicks), int(goods), int(bads), int(shits)];
@@ -807,12 +809,18 @@ func setup_hud():
 			playerStrum.position.x -= 100;
 			
 		scoreText.text = "Score: %s"%[int(score)];
-		scoreText.position = Vector2(-95, -250 if GlobalOptions.down_scroll else 330.0);
+		scoreText.position = Vector2(-420, -250 if GlobalOptions.down_scroll else 330.0);
 		scoreText.scale = Vector2.ONE * 0.045;
 		
 func step_hit(_step):
-	if SongData.songSections[Conductor.curSection]["changeBPM"]:
-		Conductor.changeBpm(SongData.songSections[Conductor.curSection]["bpm"]);
+	if Conductor.curSection < 0:
+		return;
+		
+	if Conductor.curSection >= SongData.songSections.size():
+		return;
+		
+	if SongData.songSections[Conductor.curSection].get("changeBPM", false):
+		Conductor.changeBpm(SongData.songSections[Conductor.curSection].get("bpm", 100.0));
 		
 func beat_hit(beat):
 	if !GlobalOptions.screen_zoom:

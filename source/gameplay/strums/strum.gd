@@ -2,6 +2,8 @@ class_name ExtraStrum extends Node2D
 
 var notes = ["left", "down", "up", "right"];
 var strumArray = [];
+
+@export var song_multiplier = 0.45;
 @export var noteOffset = 105;
 @export var strumScale = Vector2.ONE;
 @export var note_data = {
@@ -129,7 +131,7 @@ func _process(delta):
 		if is_instance_valid(note.holdSplash):
 			note.holdSplash.global_position = strumNode.get_child(note.noteData).global_position;
 			
-		var note_y = strum_pos.y + (Conductor.getSongTime - note.strumTime) * 0.45 * Conductor.songSpeed * scroll_direction;
+		var note_y = strum_pos.y + (Conductor.getSongTime - note.strumTime) * song_multiplier * Conductor.songSpeed * scroll_direction;
 		note.position.y = strum_pos.y if note.is_pressing else note_y;
 		
 		if note.isPlayer:
@@ -260,7 +262,7 @@ func playCharacterAnim(curNote:Note, new_char):
 	
 func play_strum_anim(note:Note, timer = 0.0):
 	strumNode.get_child(note.noteData).reset_arrow_anim = timer;
-	strumNode.get_child(note.noteData).play_note_anim("confirm");
+	strumNode.get_child(note.noteData).play_note_anim("confirm", note.quant_material);
 	
 func splash_note(strum, anim):
 	var splash = preload("res://source/arrows/splashes/noteSplashes.tscn").instantiate();

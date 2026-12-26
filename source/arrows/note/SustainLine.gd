@@ -100,3 +100,8 @@ func _draw() -> void:
 func _process(_delta: float) -> void:
 	queue_redraw();
 	
+func set_quant_material(mat: Material):
+	material = mat;
+	
+	if is_instance_valid(sustainLine):
+		sustainLine.material = mat;

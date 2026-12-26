@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://i4fm6uxa3m6j"]
+
+[ext_resource type="PackedScene" uid="uid://duf3orbo6or1h" path="res://source/characters/characters_scripts/speaker/speaker.tscn" id="1_0qv3i"]
+
+[node name="node" type="Node2D" unique_id=2018131212]
+
+[node name="speaker" parent="." unique_id=1602272289 instance=ExtResource("1_0qv3i")]
+position = Vector2(104, 48)
+power = 13
