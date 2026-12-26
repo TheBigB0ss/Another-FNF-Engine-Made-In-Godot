@@ -278,7 +278,7 @@ func _ready():
 		
 	noteLine.modulate.a = noteAlpha;
 	
-	if GlobalOptions.quant_notes:
+	if GlobalOptions.quant_notes && !isChartNote:
 		apply_quant_color();
 		
 	note.play(noteAnim);

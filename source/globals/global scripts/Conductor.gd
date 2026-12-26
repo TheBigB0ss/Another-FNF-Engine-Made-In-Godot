@@ -88,30 +88,38 @@ func mapBPMChanges():
 	bpmChangeMap.clear();
 	
 	var curBPM = SongData.songBpm;
-	var totalSteps = 0;
-	var totalPos = 0.0;
 	
 	bpmChangeMap.append([0, 0.0, curBPM]);
 	
 	if ChartLoader.vSliceChart:
 		for change in SongData.timeChanges:
-			var beat = float(change.get("b", 0))
-			bpmChangeMap.append([int(round(beat * 4.0)), float(change.get("t", 0)), float(change.get("bpm", SongData.songBpm))])
+			var beat = float(change.get("b", 0.0));
+			var time = float(change.get("t", 0.0));
+			var change_bpm = float(change.get("bpm", SongData.songBpm));
 			
-			bpmChangeMap.sort_custom(func(a, b): return a[1] < b[1]);
-			
-			if bpmChangeMap.is_empty():
-				bpmChangeMap.append([0, 0.0, SongData.songBpm]);
+			if change_bpm <= 0.0:
+				continue;
 				
-			return;
+			bpmChangeMap.append([
+				int(round(beat * 4.0)),
+				time,
+				change_bpm
+			]);
 			
+		bpmChangeMap.sort_custom(func(a, b): return a[1] < b[1]);
+		
+		return;
+		
+	var totalSteps = 0;
+	var totalPos = 0.0;
+	
 	for section in SongData.songSections:
 		if section["changeBPM"]:
 			curBPM = maxf(float(section["bpm"]), 1.0);
 			bpmChangeMap.append([totalSteps, totalPos, curBPM]);
 			
 		var sectionLength = int(section["lengthInSteps"]);
-		var newStepCrochet = ((60.0 / curBPM) * 1000.0 / 4.0);
+		var newStepCrochet = ((60.0 / curBPM) * 1000.0) / 4.0;
 		
 		totalSteps += sectionLength;
 		totalPos += newStepCrochet * sectionLength;
@@ -139,42 +147,60 @@ func update_conductor(time = getSongTime) -> void:
 	crochet = (60.0 / last_change[2]) * 1000.0;
 	stepCrochet = crochet / 4;
 	
-	curStep = last_change[0] + floor((time - last_change[1]) / stepCrochet);
-	curBeat = floor(curStep / 4);
-	curSection = int(floor(curStep/16));
+	curStep = int(last_change[0] + floor((time - last_change[1]) / stepCrochet));
+	curBeat = int(floor(curStep / 4.0));
+	curSection = int(floor(curStep / 16.0));
 	
 func get_section(time):
 	bpmChangeMap.clear();
 	
-	var curBPM = bpm;
-	var totalSteps = 0;
-	var totalPos = 0.0;
-	
-	for section in SongData.songSections:
-		if section["changeBPM"]:
-			curBPM = max(float(section["bpm"]), 1.0);
-			bpmChangeMap.append([totalSteps, totalPos, curBPM]);
-			
-		var sectionLength = section["lengthInSteps"];
-		totalSteps += sectionLength;
-		totalPos += ((60.0 / curBPM) * 1000.0 / 4.0) * sectionLength;
+	if bpmChangeMap.is_empty():
+		mapBPMChanges();
 		
-	var last_change = [0, 0, bpm];
-	for i in bpmChangeMap:
-		if i[1] <= time:
-			last_change = i;
+	var last_change = bpmChangeMap[0];
+	
+	for change in bpmChangeMap:
+		if time >= change[1]:
+			last_change = change;
 		else:
 			break;
 			
-	var new_crochet = (60.0 / last_change[2]) * 1000.0;
-	var new_stepCrochet = new_crochet / 4.0;
-	var step = last_change[0] + floor((time - last_change[1]) / new_stepCrochet);
-	var new_curSection = int(floor(step / 16));
+	var current_bpm = float(last_change[2]);
+	var current_step = int(last_change[0] + floor((time - last_change[1]) / ((60000.0 / current_bpm) / 4.0)));
 	
-	if !SongData.songSections.is_empty():
-		return clampi(new_curSection, 0, SongData.songSections.size() - 1);
-		
-	return max(0, new_curSection);
+	return maxi(0, int(floor(current_step / 16.0)));
+	
+	#bpmChangeMap.clear();
+	#
+	#var curBPM = bpm;
+	#var totalSteps = 0;
+	#var totalPos = 0.0;
+	#
+	#for section in SongData.songSections:
+	#	if section["changeBPM"]:
+	#		curBPM = max(float(section["bpm"]), 1.0);
+	#		bpmChangeMap.append([totalSteps, totalPos, curBPM]);
+	#		
+	#	var sectionLength = section["lengthInSteps"];
+	#	totalSteps += sectionLength;
+	#	totalPos += ((60.0 / curBPM) * 1000.0 / 4.0) * sectionLength;
+	#	
+	#var last_change = [0, 0, bpm];
+	#for i in bpmChangeMap:
+	#	if i[1] <= time:
+	#		last_change = i;
+	#	else:
+	#		break;
+	#		
+	#var new_crochet = (60.0 / last_change[2]) * 1000.0;
+	#var new_stepCrochet = new_crochet / 4.0;
+	#var step = last_change[0] + floor((time - last_change[1]) / new_stepCrochet);
+	#var new_curSection = int(floor(step / 16));
+	#
+	#if !SongData.songSections.is_empty():
+	#	return clampi(new_curSection, 0, SongData.songSections.size() - 1);
+	#	
+	#return max(0, new_curSection);
 	
 func get_section_bpm(sec):
 	var newBpm = SongData.songBpm;

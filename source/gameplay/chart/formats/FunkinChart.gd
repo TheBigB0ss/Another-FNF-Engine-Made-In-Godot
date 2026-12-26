@@ -94,16 +94,19 @@ static func generate_sections():
 	for event in SongData.songEvents:
 		max_time = maxf(max_time, float(event.get("t", 0)));
 		
-	Conductor.mapBPMChanges();
+	print(max_time)
+	#max_time = maxf(max_time, VocalManager.songLength);
 	
-	var must_hit = false;
-	for i in range(Conductor.get_section(max_time) + 1):
+	Conductor.mapBPMChanges()
+
+	var total_sections = Conductor.get_section(max_time) + 1
+
+	for i in range(total_sections):
 		SongData.songSections.append({
 			"altAnim": false,
 			"bpm": 0.0,
 			"changeBPM": false,
 			"gfSection": false,
 			"lengthInSteps": 16.0,
-			"mustHitSection": must_hit
-		});
-		must_hit = !SongData.songSections[i]["mustHitSection"];
+			"mustHitSection": i % 2 == 1
+		})
