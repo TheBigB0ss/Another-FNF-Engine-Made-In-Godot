@@ -102,16 +102,6 @@
 		},
 		{
 			"team": "Another FNF Engine made in Godot",
-			"name": "Astra",
-			"role": "pixel note splash artist",
-			"icon": "Astra",
-			"social midia": {
-				"twitter": "https://x.com/UTAstra"
-			},
-			"bg_color": "#d000ff"
-		},
-		{
-			"team": "Another FNF Engine made in Godot",
 			"name": "Yupam",
 			"role": "Pause song 1 Composer",
 			"icon": "yupam",

@@ -99,6 +99,7 @@ func check_achievement_status(achievement):
 	match typeof(achievements[achievement]["value"]):
 		TYPE_BOOL: 
 			return achievements[achievement]["value"];
+			
 		TYPE_ARRAY:
 			return (achievements[achievement]["value"][2] or achievements[achievement]["value"][0] >= achievements[achievement]["value"][1]);
 			
@@ -129,6 +130,7 @@ func add_achievement(achievement_name, description, value, special_achievement, 
 			"secret achievement": secret_achievement,
 			"achievement index": achievement_index
 		};
+		
 		if achievementId1 != -1 && achievementId2 != -1:
 			achievements[achievement_name]["ids"] = [achievementId1, achievementId2];
 			

@@ -134,7 +134,7 @@ func update_position(time):
 	lastBeat = curBeat;
 	lastSection = curSection;
 	
-func update_conductor(time = getSongTime) -> void:
+func update_conductor(time = getSongTime):
 	var last_change = bpmChangeMap[0] if !bpmChangeMap.is_empty() else [0, 0.0, bpm];
 	for i in bpmChangeMap:
 		if time >= i[1]:
@@ -170,8 +170,6 @@ func get_section(time):
 	
 	return maxi(0, int(floor(current_step / 16.0)));
 	
-	#bpmChangeMap.clear();
-	#
 	#var curBPM = bpm;
 	#var totalSteps = 0;
 	#var totalPos = 0.0;

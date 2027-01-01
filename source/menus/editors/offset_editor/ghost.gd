@@ -14,6 +14,11 @@ func create_ghost_anim(ID = 0):
 	ghost_character.modulate.a = 0.4;
 	add_child(ghost_character);
 	
+	#if mainScene.characterGrp.get_child(0).character is AnimatedSprite2D or mainScene.characterGrp.get_child(0).character is SparrowCharacter or mainScene.characterGrp.get_child(0).character is DeadSparrowCharacter:
+	#	ghost_character.character.offset = mainScene.characterGrp.get_child(0).character.offset;
+	#elif mainScene.characterGrp.get_child(0).character is Sprite2D or mainScene.characterGrp.get_child(0).character is AtlasCharacter or mainScene.characterGrp.get_child(0).character is DeadAtlasCharacter:
+	#	ghost_character.character.position = mainScene.characterGrp.get_child(0).character.position;
+	
 func set_ghost_pose(pose_name):
 	if get_child_count() == 0:
 		return;

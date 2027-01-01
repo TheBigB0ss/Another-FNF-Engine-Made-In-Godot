@@ -32,12 +32,12 @@ func lightning(playSound = true, beat = 0):
 	Flash.flashAppears(0.3);
 	
 	if game.bf != null:
-		if game.bf.animList.has("scared") && game.bf.animation.name != "cheer":
-			game.bf._playAnim("scared");
+		if game.bf.animList.has("scared"):
+			game.bf._playAnim("scared", true);
 			
 	if game.gf != null:
 		if game.gf.animList.has("scared"):
-			game.gf._playAnim("scared");
+			game.gf._playAnim("scared", true);
 			
 func _on_spooky_bg_animation_finished() -> void:
 	lightningBgAnim.set_symbol_visible("Bitmap 5", false);

@@ -73,22 +73,36 @@ func getUserName():
 func closeGame():
 	get_tree().quit();
 	
-func changeScene(scene, useTransition = true, use_stickers = true):
+var is_changing_scene = false;
+func changeScene(scene_name, useTransition = true, use_stickers = true):
+	if is_changing_scene:
+		return;
+		
+	is_changing_scene = true;
+	
 	if useTransition:
 		Transition._is_in_transition(use_stickers);
 		await get_tree().create_timer(1.0).timeout;
-		get_tree().change_scene_to_file("res://source/%s.tscn"%[scene]);
-	else:
-		get_tree().change_scene_to_file("res://source/%s.tscn"%[scene]);
 		
-func reloadScene(useTrasition = true, use_stickers = false):
-	if useTrasition:
+	var scene = load("res://source/%s.tscn"%[scene_name]) as PackedScene;
+	if scene:
+		get_tree().change_scene_to_packed(scene);
+		
+	is_changing_scene = false;
+	
+func reloadScene(useTransition = true, use_stickers = false):
+	if is_changing_scene:
+		return;
+		
+	is_changing_scene = true;
+	
+	if useTransition:
 		Transition._is_in_transition(use_stickers);
-		await get_tree().create_timer(1.0).timeout
-		get_tree().reload_current_scene();
-	else:
-		get_tree().reload_current_scene();
+		await get_tree().create_timer(1.0).timeout;
 		
+	get_tree().reload_current_scene();
+	is_changing_scene = false;
+	
 func update_cursor(cursor):
 	Input.set_custom_mouse_cursor(load("res://assets/images/cursors/cursor-%s.png"%[cursor]), Input.CURSOR_ARROW, Vector2.ZERO);
 	

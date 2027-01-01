@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnfdgyj6x7m6g"
-path="res://.godot/imported/Astra.png-bdbecc975edb2a361421ef97d49b7521.ctex"
+uid="uid://dk2a2iv2j35ar"
+path="res://.godot/imported/holdCoverQuant.png-58fdfc00476a06b239b3808747b60391.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/credits/icons/Astra.png"
-dest_files=["res://.godot/imported/Astra.png-bdbecc975edb2a361421ef97d49b7521.ctex"]
+source_file="res://assets/images/arrows/splashes/quant/holdCoverQuant.png"
+dest_files=["res://.godot/imported/holdCoverQuant.png-58fdfc00476a06b239b3808747b60391.ctex"]
 
 [params]
 

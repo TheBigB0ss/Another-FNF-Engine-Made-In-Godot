@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="pixelsplashQuant.png">
+<SubTexture name="pixelsplashQuant note impact 20000" x="197" y="59" width="34" height="29" frameX="-7" frameY="-20" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20001" x="197" y="59" width="34" height="29" frameX="-7" frameY="-20" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20002" x="78" y="123" width="32" height="28" frameX="-10" frameY="-25" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20003" x="78" y="123" width="32" height="28" frameX="-10" frameY="-25" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20004" x="94" y="63" width="46" height="45" frameX="-3" frameY="-13" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20005" x="94" y="63" width="46" height="45" frameX="-3" frameY="-13" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20006" x="147" y="59" width="50" height="56" frameX="-2" frameY="-2" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20007" x="147" y="59" width="50" height="56" frameX="-2" frameY="-2" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20008" x="93" y="0" width="54" height="60" frameX="0" frameY="0" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20009" x="93" y="0" width="54" height="60" frameX="0" frameY="0" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20010" x="231" y="59" width="2" height="2" frameX="-4" frameY="-5" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 20011" x="231" y="59" width="2" height="2" frameX="-4" frameY="-5" frameWidth="54" frameHeight="60" />
+<SubTexture name="pixelsplashQuant note impact 10000" x="0" y="123" width="78" height="53" frameX="-10" frameY="-8" frameWidth="94" frameHeight="65" />
+<SubTexture name="pixelsplashQuant note impact 10001" x="0" y="123" width="78" height="53" frameX="-10" frameY="-8" frameWidth="94" frameHeight="65" />
+<SubTexture name="pixelsplashQuant note impact 10002" x="147" y="0" width="86" height="59" frameX="-5" frameY="-4" frameWidth="94" frameHeight="65" />
+<SubTexture name="pixelsplashQuant note impact 10003" x="147" y="0" width="86" height="59" frameX="-5" frameY="-4" frameWidth="94" frameHeight="65" />
+<SubTexture name="pixelsplashQuant note impact 10004" x="0" y="0" width="93" height="63" frameX="-1" frameY="-2" frameWidth="94" frameHeight="65" />
+<SubTexture name="pixelsplashQuant note impact 10005" x="0" y="0" width="93" height="63" frameX="-1" frameY="-2" frameWidth="94" frameHeight="65" />
+<SubTexture name="pixelsplashQuant note impact 10006" x="0" y="63" width="94" height="60" frameX="0" frameY="0" frameWidth="94" frameHeight="65" />
+<SubTexture name="pixelsplashQuant note impact 10007" x="0" y="63" width="94" height="60" frameX="0" frameY="0" frameWidth="94" frameHeight="65" />
+</TextureAtlas>

@@ -33,6 +33,10 @@ extends Node2D
 @onready var chart_info = $chart_UI/chart_objs/infos/chart_info;
 @onready var timeBar = $chart_UI/chart_objs/infos/BarSlider;
 
+@onready var metronome1 = $metronome1;
+@onready var metronome2 = $metronome2;
+var last_metronome_beat = -1.0;
+
 var curselected_note = [];
 var curselected_event = []:
 	set(value):
@@ -601,6 +605,8 @@ func _process(delta):
 			voices.seek(Conductor.getSongTime / 1000);
 			last_song_seek = Time.get_ticks_msec();
 			
+		update_metronome();
+		
 		var new_section = Conductor.get_section(Conductor.getSongTime);
 		
 		if new_section != curSection:
@@ -719,6 +725,28 @@ func _process(delta):
 					resizing_note_sustain = false;
 					resized_note = null;
 					
+func update_metronome():
+	if !%metronome.button_pressed:
+		return;
+		
+	if SongData.songSections.is_empty():
+		return;
+		
+	var section = clampi(Conductor.get_section(Conductor.getSongTime), 0, SongData.songSections.size() - 1);
+	
+	var crochet = 60000.0 / Conductor.get_section_bpm(section);
+	var beat = floori((Conductor.getSongTime - Conductor.section_start_time(section)) / crochet);
+	
+	var beat_time = Conductor.section_start_time(section) + beat * crochet;
+	
+	if beat_time > last_metronome_beat:
+		last_metronome_beat = beat_time;
+		
+		if beat % 4 == 0:
+			metronome1.play();
+		else:
+			metronome2.play();
+			
 func update_chart_info():
 	var currentPosition = maxf(Conductor.getSongTime / 1000.00, 0.0);
 	
@@ -837,13 +865,11 @@ func load_section():
 	sectionLoaded = true;
 	
 func refresh_section():
-	var sections = loadSec.keys().duplicate();
+	var sections = loadSec.keys();
 	
-	for i in sections:
-		unload_section(i);
-		
-	for i in sections:
-		load_new_section(i);
+	for sec in sections:
+		unload_section(sec);
+		load_new_section(sec);
 		
 func reload_section(end, start):
 	var timeDiference = end - start;
@@ -919,16 +945,16 @@ func unload_section(sec):
 	var notes_to_remove = loadSec[sec]["notes"];
 	var events_to_remove = loadSec[sec]["event"];
 	
-	var removedNotes = [];
+	var removedNotes = {};
 	
 	for note in notes_to_remove:
-		removedNotes.append(note);
 		if is_instance_valid(note):
+			removedNotes[note] = true;
 			note.queue_free();
 			
 	for event in events_to_remove:
-		removedNotes.append(event);
 		if is_instance_valid(event):
+			removedNotes[event] = true;
 			event.queue_free();
 			
 	arrayNotes = arrayNotes.filter(func(note): return !removedNotes.has(note));
@@ -1467,7 +1493,7 @@ func add_null_section():
 		"changeBPM": false,
 		"gfSection": false,
 		"lengthInSteps": 16.0,
-		"mustHitSection": SongData.songSections[curSection-1]["mustHitSection"],
+		"mustHitSection": !SongData.songSections[curSection-1]["mustHitSection"],
 	});
 	
 var last_mute_inst = false;
@@ -1494,9 +1520,15 @@ var undo_array = [];
 var redo_array = [];
 
 func save_history():
-	undo_array.append(SongData.get_history());
+	var snapshot = {
+		"player": SongData.playerNotes.duplicate(true),
+		"opponent": SongData.opponentNotes.duplicate(true),
+		"events": SongData.songEvents.duplicate(true)
+	};
 	
-	if undo_array.size() > 100:
+	undo_array.append(snapshot);
+	
+	while undo_array.size() > 30:
 		undo_array.pop_front();
 		
 	redo_array.clear();
@@ -1517,7 +1549,11 @@ func undo():
 	if undo_array.is_empty():
 		return;
 		
-	redo_array.append(SongData.get_history());
+	redo_array.append({
+		"player": SongData.playerNotes.duplicate(true),
+		"opponent": SongData.opponentNotes.duplicate(true),
+		"events": SongData.songEvents.duplicate(true)
+	});
 	
 	var previous_state = undo_array.pop_back();
 	restore_history(previous_state);
@@ -1526,8 +1562,15 @@ func redo():
 	if redo_array.is_empty():
 		return;
 		
-	undo_array.append(SongData.get_history());
+	undo_array.append({
+		"player": SongData.playerNotes.duplicate(true),
+		"opponent": SongData.opponentNotes.duplicate(true),
+		"events": SongData.songEvents.duplicate(true)
+	});
 	
+	while undo_array.size() > 30:
+		undo_array.pop_front();
+		
 	var next_state = redo_array.pop_back();
 	restore_history(next_state);
 	

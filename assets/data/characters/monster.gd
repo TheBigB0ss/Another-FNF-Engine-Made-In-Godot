@@ -8,5 +8,8 @@ func on_ready():
 		return;
 		
 	if parent.character is AtlasSprite:
-		parent.character.hidden_layers = ["HAT"];
-		
+		parent.character.on_symbol_create = func(symbol):
+			for layer in symbol.layers:
+				if layer.name.begins_with("HAT"):
+					layer.visible = false;
+					

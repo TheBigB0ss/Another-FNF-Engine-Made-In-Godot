@@ -203,12 +203,12 @@ func update_character_state(delta):
 		if characterState == CHARACTER_STATES.HOLDING && curAnim != curNote.curNoteAnim:
 			_playAnim(curNote.curNoteAnim);
 			
-func _process(delta):
-	characterScript.call_func("on_process", [delta]);
-	
+func _process(delta):	
 	if Engine.is_editor_hint():
 		return;
 		
+	characterScript.call_func("on_process", [delta]);
+	
 	loop_anim();
 	
 	update_character_state(delta);

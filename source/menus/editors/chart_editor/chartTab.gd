@@ -28,18 +28,21 @@ func onHelpPress(id):
 		2:
 			%mute_vocals.button_pressed = !%mute_vocals.button_pressed;
 		3:
-			%player_sound_hit.button_pressed = !%player_sound_hit.button_pressed;
+			%metronome.button_pressed = !%metronome.button_pressed;
 		4:
-			%opponent_sound_hit.button_pressed = !%opponent_sound_hit.button_pressed;
+			%player_sound_hit.button_pressed = !%player_sound_hit.button_pressed;
 		5:
-			mainScene.undo();
+			%opponent_sound_hit.button_pressed = !%opponent_sound_hit.button_pressed;
 		6:
+			mainScene.undo();
+		7:
 			mainScene.redo();
 			
-	if id > 0 && id <= 4:
+	if id > 0 && id <= 5:
 		var buttons = [
 			%mute_inst,
 			%mute_vocals,
+			%metronome,
 			%player_sound_hit,
 			%opponent_sound_hit
 		];
@@ -113,14 +116,15 @@ func _ready():
 	
 	helpTab.get_popup().add_check_item("mute inst", 1);
 	helpTab.get_popup().add_check_item("mute voices", 2);
+	helpTab.get_popup().add_check_item("enable metronome", 3);
 	helpTab.get_popup().add_separator();
 	
-	helpTab.get_popup().add_check_item("play sound when player hits", 3);
-	helpTab.get_popup().add_check_item("play sound when opponents hits", 4);
+	helpTab.get_popup().add_check_item("play sound when player hits", 4);
+	helpTab.get_popup().add_check_item("play sound when opponents hits", 5);
 	helpTab.get_popup().add_separator();
 	
-	helpTab.get_popup().add_item("Undo                         Ctrl + Z", 5);
-	helpTab.get_popup().add_item("Redo                         Ctrl + Y", 6);
+	helpTab.get_popup().add_item("Undo                         Ctrl + Z", 6);
+	helpTab.get_popup().add_item("Redo                         Ctrl + Y", 7);
 	
 	chartTab.get_popup().add_item("metadata", 0);
 	chartTab.get_popup().add_item("section", 1);

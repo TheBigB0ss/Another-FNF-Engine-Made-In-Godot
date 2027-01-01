@@ -1,6 +1,8 @@
 extends CanvasLayer
 
-@onready var debugText = $"text";
+
+@onready var panel = $PanelContainer;
+@onready var debugText = $PanelContainer/text;
 
 var mem_usage = 0;
 var mem_peak = 0;
@@ -10,11 +12,25 @@ var memPeak = 0;
 var vramPeak = 0;
 var texturePeak = 0;
 
-func _process(_delta: float) -> void:
-	debugText.visible = GlobalOptions.debugTextMode != "disable";
+func _ready():
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE;
+	debugText.mouse_filter = Control.MOUSE_FILTER_IGNORE;
 	
-	if !debugText.visible:
-		return
+	var style = StyleBoxFlat.new();
+	style.bg_color = Color(0.0, 0.0, 0.0, 0.65);
+	style.set_corner_radius_all(4);
+	style.content_margin_left = 5;
+	style.content_margin_right = 5;
+	style.content_margin_top = 3;
+	style.content_margin_bottom = 3;
+	
+	panel.add_theme_stylebox_override("panel", style);
+	
+func _process(_delta: float) -> void:
+	panel.visible = GlobalOptions.debugTextMode != "disable";
+	
+	if !panel.visible:
+		return;
 		
 	update_text();
 	

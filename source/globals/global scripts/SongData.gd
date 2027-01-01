@@ -181,7 +181,6 @@ func get_stage_shader(_stage):
 var player_section_notes = {};
 var opponent_section_notes = {};
 var section_events = {};
-
 func reload_section():
 	player_section_notes.clear();
 	opponent_section_notes.clear();

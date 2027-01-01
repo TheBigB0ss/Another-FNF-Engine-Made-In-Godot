@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="SplashesBigBoss.png">
+	<!-- Created with Adobe Animate version 20.5.1.31044 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="note impact 10000" x="5" y="5" width="296" height="239" frameX="-7" frameY="-25" frameWidth="308" frameHeight="284"/>
+	<SubTexture name="note impact 10001" x="306" y="5" width="308" height="284"/>
+	<SubTexture name="note impact 10002" x="619" y="5" width="303" height="280" frameX="0" frameY="0" frameWidth="308" frameHeight="284"/>
+	<SubTexture name="note impact 10003" x="5" y="294" width="294" height="272" frameX="-2" frameY="-3" frameWidth="308" frameHeight="284"/>
+	<SubTexture name="note impact 20000" x="304" y="294" width="161" height="213" frameX="-44" frameY="-14" frameWidth="248" frameHeight="258"/>
+	<SubTexture name="note impact 20001" x="470" y="294" width="248" height="248" frameX="0" frameY="-10" frameWidth="248" frameHeight="258"/>
+	<SubTexture name="note impact 20002" x="723" y="294" width="243" height="237" frameX="-5" frameY="-12" frameWidth="248" frameHeight="258"/>
+	<SubTexture name="note impact 20003" x="5" y="571" width="235" height="245" frameX="-11" frameY="0" frameWidth="248" frameHeight="258"/>
+</TextureAtlas>

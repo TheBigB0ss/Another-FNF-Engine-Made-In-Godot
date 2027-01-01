@@ -31,13 +31,11 @@ func init_cam():
 			main_scene.dad.camera_pos[1]
 		);
 		
-func convert_fnf_event(event):
+func convert_vSlice_events(event):
 	var value = event.get("v", {});
 	
 	var strumTime = float(event.get("strumTime", event.get("t", 0.0)));
-	var duration = float(value.get("duration", 0.0));
-	
-	var duration_ms = Conductor.beats_to_ms(duration);
+	var duration = Conductor.beats_to_ms(float(value.get("duration", 0.0)));
 	
 	var easing_name = CamTween.get_ease_name(str(value.get("ease", "linear")), str(value.get("easeDir", "InOut")));
 	
@@ -78,20 +76,20 @@ func convert_fnf_event(event):
 				
 			cameraEvents.append({
 				"strumTime": strumTime,
-				"duration": duration_ms,
+				"duration": duration,
 				"targetX": target.x,
 				"targetY": target.y,
 				"easing": easing_name
-			})
+			});
 			
 		"ZoomCamera":
 			zoomEvents.append({
 				"strumTime": strumTime,
-				"duration": duration_ms,
+				"duration": duration,
 				"target": float(value.get("zoom", 1.0)),
 				"easing": easing_name,
 				"mode": value.get("mode", "stage")
-			})
+			});
 			
 func load_camera_events() -> void:
 	cameraEvents.clear();
@@ -133,7 +131,7 @@ func load_camera_events() -> void:
 		useDefaultZoomEvent = false;
 		
 		for i in data.get("events", []):
-			convert_fnf_event(i);
+			convert_vSlice_events(i);
 			
 	cameraEvents.sort_custom(func(a, b): return a.get("strumTime", 0) < b.get("strumTime", 0));
 	zoomEvents.sort_custom(func(a, b): return a.get("strumTime", 0) < b.get("strumTime", 0));
@@ -294,4 +292,3 @@ func swap_sing_anim(anim):
 		"singLeft": "singRight",
 		"singRight": "singLeft"
 	}.get(anim, anim);
-	

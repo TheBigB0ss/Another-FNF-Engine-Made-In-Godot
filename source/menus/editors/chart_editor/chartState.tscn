@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://bdrowk7vc6nh4" path="res://assets/images/editors/chart_editor/backwards.png" id="12_6rgof"]
 [ext_resource type="Script" uid="uid://2krgul1g42qd" path="res://source/menus/editors/chart_editor/minimap.gd" id="16_eeujy"]
 [ext_resource type="Script" uid="uid://b6yq7ufdeqybn" path="res://source/menus/editors/cam_editor/selectionBox.gd" id="17_ucusq"]
+[ext_resource type="AudioStream" uid="uid://duvngtyljyvd1" path="res://assets/sounds/metronome1.ogg" id="18_6rgof"]
+[ext_resource type="AudioStream" uid="uid://c8vdam1elqt65" path="res://assets/sounds/metronome2.ogg" id="19_iepsn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_xob0g"]
 font = ExtResource("7_aeui8")
@@ -310,6 +312,11 @@ offset_top = 118.0
 offset_right = 287.0
 offset_bottom = 149.0
 text = "sound when hit (opponent)"
+
+[node name="metronome" type="CheckBox" parent="chart_UI/chart_objs/chartTab/soundWindow" unique_id=408923085]
+unique_name_in_owner = true
+offset_right = 24.0
+offset_bottom = 24.0
 
 [node name="chartWindow" type="Window" parent="chart_UI/chart_objs/chartTab" unique_id=1836088852]
 oversampling_override = 1.0
@@ -678,33 +685,13 @@ metadata/_custom_type_script = "uid://cvh168tg37tji"
 
 [node name="EnemyChart" parent="chart_UI/chart_objs/chartTab/opponentPreviewWindow" unique_id=246031562 instance=ExtResource("7_w8f1m")]
 position = Vector2(90, 131)
-scale = Vector2(0.63, 0.63)
+scale = Vector2(0.63, -0.63)
+res_mode = null
+existing_res_path = null
 export_name = null
 export_fps = null
 export_loop = null
 fps = 16.0
-anims_data = {
-"down": {
-"fps": 20.0,
-"loop": true
-},
-"idle": {
-"fps": 16.0,
-"loop": true
-},
-"left": {
-"fps": 16.0,
-"loop": true
-},
-"right": {
-"fps": 16.0,
-"loop": true
-},
-"up": {
-"fps": 16.0,
-"loop": true
-}
-}
 
 [node name="playerPreviewWindow" type="Window" parent="chart_UI/chart_objs/chartTab" unique_id=1397538122]
 oversampling_override = 1.0
@@ -717,11 +704,14 @@ metadata/_custom_type_script = "uid://cvh168tg37tji"
 
 [node name="ChartBf" parent="chart_UI/chart_objs/chartTab/playerPreviewWindow" unique_id=145860512 instance=ExtResource("6_orogo")]
 position = Vector2(34, 131)
-scale = Vector2(0.805, 0.805)
+scale = Vector2(0.805, -0.805)
+res_mode = null
+existing_res_path = null
 export_name = null
 export_fps = null
 export_loop = null
 frame = 0
+anims_data = {}
 
 [node name="minimap" type="Control" parent="chart_UI" unique_id=572628906]
 layout_mode = 3
@@ -738,6 +728,12 @@ script = ExtResource("16_eeujy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1999228188]
 position = Vector2(640, 360)
+
+[node name="metronome1" type="AudioStreamPlayer" parent="." unique_id=1713273596]
+stream = ExtResource("18_6rgof")
+
+[node name="metronome2" type="AudioStreamPlayer" parent="." unique_id=492970518]
+stream = ExtResource("19_iepsn")
 
 [connection signal="file_selected" from="FileDialog" to="." method="save_json"]
 [connection signal="file_selected" from="FileDialogEvents" to="." method="_on_file_dialog_events_file_selected"]

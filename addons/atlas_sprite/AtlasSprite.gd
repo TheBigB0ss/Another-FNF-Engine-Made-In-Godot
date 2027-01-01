@@ -111,6 +111,14 @@ var symbol_position = Vector2.ZERO;
 signal animation_finished;
 signal animation_change(anim);
 
+var on_symbol_create:Callable:
+	set(value):
+		on_symbol_create = value;
+		
+		if on_symbol_create.is_valid():
+			for symbol in symbol_data.values():
+				on_symbol_create.call(symbol);
+				
 func _ready() -> void:
 	canvas_root = RenderingServer.canvas_item_create();
 	RenderingServer.canvas_item_set_parent(canvas_root, get_canvas_item());
@@ -179,8 +187,17 @@ func reload():
 		if symbol_name.is_empty():
 			continue;
 			
+		i["layers"] = i.get("TL", {}).get("L", []);
+		for layer in i["layers"]:
+			layer["name"] = layer.get("LN", "");
+			layer["visible"] = true;
+			layer["scale"] = Vector2.ONE;
+			
 		symbol_data[symbol_name] = i;
 		
+		if on_symbol_create.is_valid():
+			on_symbol_create.call(i);
+			
 		if !visible_symbols.has(symbol_name):
 			visible_symbols[symbol_name] = true;
 			
@@ -275,10 +292,14 @@ func draw_symbol(element, layer, index, elementTransform, key = " ", current_fra
 	symbolLayers.reverse();
 	
 	for i in symbolLayers:
-		
+		if !i.get("visible", true):
+			continue
+			
 		if hide_layer(str(i.get("LN", ""))):
 			continue;
 			
+		var layerTrans = finalTrans.scaled_local(i.get("scale", Vector2.ONE));
+		
 		for fr in i.get("FR", []):
 			var fr_start = int(fr["I"]);
 			var fr_end = fr_start + int(fr["DU"]);
@@ -289,10 +310,10 @@ func draw_symbol(element, layer, index, elementTransform, key = " ", current_fra
 				for e in fr.get("E", []):
 					var data = e.get("SI", e.get("ASI"));
 					if data.has("N"):
-						create_sprite(data, keyID, newId, finalTrans, blendId, symbolColor, str(symbolID["SN"]));
+						create_sprite(data, keyID, newId, layerTrans, blendId, symbolColor, str(symbolID["SN"]));
 						
 					elif data.has("SN"):
-						draw_symbol(e, layer, newId, finalTrans, keyID, symbol_frame, ff, symbolColor);
+						draw_symbol(e, layer, newId, layerTrans, keyID, symbol_frame, ff, symbolColor);
 						
 					newId += 1;
 					
@@ -303,7 +324,7 @@ func create_sprite(data, keyID, index, spriteTransform, blendID = 0, color = nul
 	var rect = atlas[imgId]["sprite_rect"];
 	var rotated = atlas[imgId]["sprite_rotated"];
 	
-	var rid: RID;
+	var rid:RID;
 	if !symbols_elements.has(id):
 		rid = RenderingServer.canvas_item_create();
 		RenderingServer.canvas_item_set_parent(rid, canvas_root);

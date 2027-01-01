@@ -8,7 +8,15 @@ enum SCENE_TYPE {
 	ANIMATION_PLAYER = 2
 };
 
+enum RES_MODE {
+	CREATE = 0,
+	ADD = 1
+};
+
 @export var type:SCENE_TYPE = SCENE_TYPE.RES;
+@export var res_mode:RES_MODE = RES_MODE.CREATE;
+
+@export_file("*.res") var existing_res_path = ""
 
 @export var export_name = "";
 @export var export_fps = 30.0;
@@ -19,13 +27,14 @@ var create = _on_create_pressed;
 
 func _on_create_pressed() -> void:
 	if texture == null:
-		return;
+		return
 		
 	var anim = export_name if !export_name.is_empty() else name;
 	
 	match type:
 		SCENE_TYPE.RES:
-			SceneHandler.create_res_file(data_path, anim, export_loop, export_fps);
+			SceneHandler.create_res_file(data_path, anim, export_loop, export_fps, res_mode, existing_res_path);
+			
 		SCENE_TYPE.ANIMATION_PLAYER:
 			SceneHandler.create_tscn_file(data_path, anim, export_loop, export_fps);
 			

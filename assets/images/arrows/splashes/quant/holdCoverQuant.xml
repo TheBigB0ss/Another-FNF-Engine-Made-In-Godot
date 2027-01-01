@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="holdCoverQuant.png">
+	<!-- Created with Adobe Animate version 23.0.1.70 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="holdCoverQuant instância 10000" x="0" y="0" width="212" height="189" frameX="-82" frameY="-161" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10001" x="212" y="0" width="237" height="210" frameX="-78" frameY="-161" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10002" x="449" y="0" width="205" height="184" frameX="-87" frameY="-169" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10003" x="654" y="0" width="205" height="173" frameX="-87" frameY="-169" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10004" x="859" y="0" width="188" height="192" frameX="-96" frameY="-146" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10005" x="1047" y="0" width="188" height="192" frameX="-96" frameY="-146" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10006" x="1235" y="0" width="279" height="311" frameX="-65" frameY="-70" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10007" x="1514" y="0" width="349" height="385" frameX="-27" frameY="-9" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10008" x="0" y="385" width="377" height="417" frameX="-13" frameY="0" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10009" x="377" y="385" width="400" height="425" frameX="0" frameY="-6" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10010" x="777" y="385" width="386" height="407" frameX="-2" frameY="-22" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10011" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10012" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10013" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10014" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10015" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10016" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10017" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10018" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+	<SubTexture name="holdCoverQuant instância 10019" x="1163" y="385" width="0" height="0" frameX="316" frameY="149" frameWidth="400" frameHeight="431"/>
+</TextureAtlas>

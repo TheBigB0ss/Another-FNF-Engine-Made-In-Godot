@@ -335,11 +335,12 @@ var ratingColors = {
 	"Sick": Color.CYAN,
 	"Good": Color.FOREST_GREEN,
 	"Bad": Color.DARK_RED,
-	"Shit": Color.DARK_RED
+	"Shit": Color(0.332, 0.0, 0.0, 1.0)
 };
+
 func pressedNote(note:Note):
 	if note.isSustain && (GlobalOptions.splash_type != 'disable' && GlobalOptions.splash_type != 'splashes'):
-		var splash = splash_note(playerStrum.strumNode.get_child(note.noteData), "holdCover%s"%[note.noteAnim] if !SongData.isPixelStage else "holdpixelCover");
+		var splash = splash_note(note, playerStrum.strumNode.get_child(note.noteData), ("holdCover%s"%[note.noteAnim] if !GlobalOptions.quant_notes else "holdCoverquant") if !SongData.isPixelStage else "holdpixelCover");
 		note.holdSplash = splash;
 		
 	ScriptLoader.call_func("on_note_hit", [note]);
@@ -377,7 +378,13 @@ func pressedNote(note:Note):
 	rating_spr.pop_up_rating(rating_data[rating]["RatingID"]);
 	
 	if rating == "Sick" && (GlobalOptions.splash_type != 'disable' && GlobalOptions.splash_type != 'covers'):
-		splash_note(strum, ("note impact %s %s"%[randi_range(1, 2), note.noteAnim]) if !SongData.isPixelStage else "pixelsplashes%s %s"%[randi_range(1, 2), note.noteAnim]);
+		var splash_anim = "";
+		if GlobalOptions.quant_notes:
+			splash_anim = ("pixel note impact %s" % [randi_range(1, 2)] if SongData.isPixelStage else "note impact %s" % [randi_range(1, 2)])
+		else:
+			splash_anim = ("pixelsplash%s %s" % [randi_range(1, 2), note.noteAnim] if SongData.isPixelStage else "note impact %s %s" % [randi_range(1, 2), note.noteAnim])
+			
+		splash_note(note, strum, splash_anim)
 		
 	totalHits += 1;
 	combo += 1;
@@ -407,7 +414,7 @@ func pressedNote(note:Note):
 	
 func opponentNotePressed(note:Note):
 	if note.isSustain && (GlobalOptions.splash_type != 'disable' && GlobalOptions.splash_type != 'splashes') && !Global.is_on_mobile && !GlobalOptions.middle_scroll:
-		var splash = splash_note(opponentStrum.strumNode.get_child(note.noteData), "holdCover%s"%[note.noteAnim] if !SongData.isPixelStage else "holdpixelCover");
+		var splash = splash_note(note, opponentStrum.strumNode.get_child(note.noteData), ("holdCover%s"%[note.noteAnim] if !GlobalOptions.quant_notes else "holdCoverquant") if !SongData.isPixelStage else "holdpixelCover");
 		note.holdSplash = splash;
 		
 	ScriptLoader.call_func("on_opponent_hit", [note]);
@@ -739,10 +746,16 @@ func finishSong():
 	if SongData.isOnChartMode && curSong != "test" && curSong != "monster":
 		Global.changeScene("menus/editors/chart_editor/chartState", true, false);
 		
-func splash_note(strum, anim):
+func splash_note(note, strum, anim):
 	var splash = preload("res://source/arrows/splashes/noteSplashes.tscn").instantiate();
+	
+	if GlobalOptions.quant_notes:
+		splash.material = note.quant_material.duplicate();
+		
 	splash.play_splash(strum.global_position.x, strum.global_position.y, anim);
+	
 	note_splashes.add_child(splash);
+	
 	return splash;
 	
 func updateScoreText():

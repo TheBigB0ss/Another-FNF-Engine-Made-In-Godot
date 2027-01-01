@@ -157,7 +157,7 @@ func _process(delta):
 		opponentNotePressed(note);
 		
 		if note.manyHits > 0:
-			continue
+			continue;
 			
 		if note.sustainLength <= 0:
 			note.is_pressing = false;

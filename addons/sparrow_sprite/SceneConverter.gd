@@ -1,6 +1,6 @@
 class_name SceneHandler extends Node
 
-static func create_res_file(data_path, anim, have_loop, fps):
+static func create_res_file(data_path, anim, have_loop, fps, mode = 0, ogPath = ""):
 	var frames_data = get_extension(data_path);
 	
 	if frames_data.is_empty():
@@ -8,10 +8,15 @@ static func create_res_file(data_path, anim, have_loop, fps):
 		
 	var texture_path = data_path.get_basename() + ".png";
 	
-	var anim_spriteFrames = SpriteFrames.new();
+	var anim_spriteFrames:SpriteFrames;
 	
-	for i in anim_spriteFrames.get_animation_names():
-		anim_spriteFrames.remove_animation(i);
+	if mode == 1 && !ogPath.is_empty():
+		if ResourceLoader.exists(ogPath):
+			anim_spriteFrames = load(ogPath) as SpriteFrames;
+			
+	if anim_spriteFrames == null:
+		anim_spriteFrames = SpriteFrames.new();
+		anim_spriteFrames.remove_animation("default");
 		
 	for anim_name in frames_data:
 		var frames = frames_data[anim_name];
@@ -47,8 +52,14 @@ static func create_res_file(data_path, anim, have_loop, fps):
 	var packed_scene = PackedScene.new();
 	packed_scene.pack(node);
 	
-	ResourceSaver.save(packed_scene, "res://%s.tscn"%[anim], ResourceSaver.FLAG_COMPRESS);
-	ResourceSaver.save(anim_spriteFrames, "res://%s.res"%[anim], ResourceSaver.FLAG_COMPRESS);
+	var save_path = ogPath;
+	if save_path.begins_with("uid://"):
+		save_path = ResourceUID.get_id_path(ResourceUID.text_to_id(save_path));
+		
+	if mode != 1:
+		ResourceSaver.save(packed_scene, "res://%s.tscn"%[anim], ResourceSaver.FLAG_COMPRESS);
+		
+	ResourceSaver.save(anim_spriteFrames, save_path if mode == 1 && !save_path.is_empty() else "res://%s.res"%[anim], ResourceSaver.FLAG_COMPRESS);
 	
 static func create_tscn_file(data_path, anim, have_loop, fps):
 	var frames_data = get_extension(data_path);

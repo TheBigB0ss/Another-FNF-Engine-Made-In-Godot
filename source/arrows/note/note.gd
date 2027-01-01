@@ -245,14 +245,13 @@ var quant_strum_material: ShaderMaterial;
 
 func _ready():
 	ogSustain = sustainLength;
+	isSustain = (sustainLength > 0.0);
 	
 	scale = Vector2.ONE * (0.25 if isChartNote else 0.65);
 	 
 	add_child(strumNote);
 	add_child(noteLine);
 	add_child(note);
-	
-	isSustain = (sustainLength > 0.0);
 	
 	if isSustain:
 		noteLine.length = sustainLength;
@@ -310,7 +309,7 @@ func _process(delta: float) -> void:
 						if GlobalOptions.isUsingBot:
 							holdSplash.queue_free();
 						else:
-							holdSplash.play_splash(holdSplash.position.x, holdSplash.position.y, "finishpixelCover" if SongData.isPixelStage else "finishCover%s"%[noteAnim]);
+							holdSplash.play_splash(holdSplash.position.x, holdSplash.position.y, ("finishpixelCover" if SongData.isPixelStage else "finishCover%s"%[noteAnim]));
 							
 						holdSplash = null;
 			else:
@@ -356,6 +355,9 @@ func pressed(character = null):
 	if !character.is_player or character.curCharacter == "tankman":
 		curNoteAnim = swap_sing_anims("singLeft", "singRight");
 		
+	var altAnim = "-alt" if ((is_altAnim or SongData.songSections[Conductor.curSection]["altAnim"]) && character.animList.has(curNoteAnim + "-alt")) else "";
+	curNoteAnim += altAnim;
+	
 	character.curNote = self;
 	
 	emitPress(false);
@@ -381,6 +383,9 @@ func opponent_pressed(character = null):
 	if character.is_player && character.curCharacter != "tankman" && character.curCharacter != "pico":
 		curNoteAnim = swap_sing_anims("singLeft", "singRight");
 		
+	var altAnim = "-alt" if ((is_altAnim or SongData.songSections[Conductor.curSection]["altAnim"]) && character.animList.has(curNoteAnim + "-alt")) else "";
+	curNoteAnim += altAnim;
+	
 	character.curNote = self;
 	
 	emitPress(true);
@@ -440,12 +445,6 @@ func destroy_note():
 		
 	queue_free();
 	
-func swap_sing_anims(pos1, pos2):
-	return {
-		pos1: pos2,
-		pos2: pos1
-	}.get(curNoteAnim, curNoteAnim);
-	
 var quant_material:ShaderMaterial;
 func apply_quant_color():
 	random_quant_color = QUANT_COLORS.pick_random();
@@ -459,3 +458,9 @@ func apply_quant_color():
 	
 	note.material = quant_material;
 	noteLine.set_quant_material(quant_material);
+	
+func swap_sing_anims(pos1, pos2):
+	return {
+		pos1: pos2,
+		pos2: pos1
+	}.get(curNoteAnim, curNoteAnim);

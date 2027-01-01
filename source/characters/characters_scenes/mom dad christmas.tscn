@@ -708,7 +708,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_t83ir")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Christmas Idle",
 "speed": 22.0
 }, {
@@ -758,7 +758,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kmsgb")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Down Note Dad",
 "speed": 22.0
 }, {
@@ -808,7 +808,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_h4j1a")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Down Note Mom",
 "speed": 22.0
 }, {
@@ -861,7 +861,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bwtqg")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Left Note Dad",
 "speed": 22.0
 }, {
@@ -911,7 +911,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ctgwh")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Left Note Mom",
 "speed": 22.0
 }, {
@@ -964,7 +964,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l7gpi")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Right Note Dad",
 "speed": 22.0
 }, {
@@ -1014,7 +1014,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8ln7n")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Right Note Mom",
 "speed": 22.0
 }, {
@@ -1061,7 +1061,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rbtio")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Up Note Dad",
 "speed": 22.0
 }, {
@@ -1108,16 +1108,30 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uni17")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Parent Up Note Mom",
 "speed": 22.0
 }]
 
 [node name="mom dad christmas" type="Node2D" unique_id=720612566]
 script = ExtResource("1_mr8m0")
-anim_type = 3
 json_path = "res://assets/data/characters/mom dad christmas.json"
+healthBar_Color = Color(0.6862745, 0.4, 0.80784315, 1)
+anims_timer = {
+"idle dance": [2, 5, false],
+"singDown": [2, 5, false],
+"singDown-alt": [2, 5, false],
+"singLeft": [2, 5, false],
+"singLeft-alt": [2, 5, false],
+"singRight": [2, 5, false],
+"singRight-alt": [2, 5, false],
+"singUp": [2, 5, false],
+"singUp-alt": [2, 5, false]
+}
+anim_type = 3
+have_death_animation = false
+idle_type = 1
 
 [node name="character" type="AnimatedSprite2D" parent="." unique_id=90482259]
 sprite_frames = SubResource("SpriteFrames_siiq5")
-animation = &"Parent Right Note Mom"
+animation = &"Parent Up Note Mom"

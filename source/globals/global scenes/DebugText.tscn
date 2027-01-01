@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bhcuymjm6sl5s"]
 
 [ext_resource type="Script" uid="uid://eqmc6lp87nlh" path="res://source/globals/global scenes/DebugText.gd" id="1_af4iq"]
-[ext_resource type="FontFile" uid="uid://d1v51eqb2c10v" path="res://assets/fonts/vcr.ttf" id="2_ctrrb"]
+[ext_resource type="FontFile" uid="uid://l6y8l4wdoje4" path="res://assets/fonts/Inconsolata-Black.ttf" id="2_af4iq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7m8fr"]
-font_size = 48
-shadow_size = 13
+font = ExtResource("2_af4iq")
+font_size = 13
+shadow_size = 9
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(0.275, 0.315)
 
@@ -14,13 +15,16 @@ process_mode = 3
 layer = 45
 script = ExtResource("1_af4iq")
 
-[node name="text" type="Label" parent="." unique_id=1796035034]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=653356967]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 44.0
+offset_bottom = 41.0
+
+[node name="text" type="Label" parent="PanelContainer" unique_id=1796035034]
 texture_filter = 1
-offset_right = 0.9999993
-offset_bottom = 43.0
-scale = Vector2(0.37, 0.37)
+layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_ctrrb")
 theme_override_font_sizes/font_size = 410
 label_settings = SubResource("LabelSettings_7m8fr")
